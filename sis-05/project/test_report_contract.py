@@ -24,4 +24,3 @@ class ReportContractTests(unittest.TestCase):
         handler.do_GET(request)
         self.assertEqual(statuses, [400])
         self.assertEqual(calls, [])
-
