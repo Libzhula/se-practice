@@ -159,8 +159,10 @@ def make_handler(tracker):
                 if url.path == '/api/state':
                     return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
                 if url.path == '/api/report':
-                    q = parse_qs(url.query)
-                    return self.reply(200, tracker.report(q.get('from', [''])[0], q.get('to', [''])[0]))
+                    q = parse_qs(url.query, keep_blank_values=True)
+                    if len(q.get('from', [])) != 1 or len(q.get('to', [])) != 1:
+                        raise Problem('Передайте один параметр from и один параметр to.')
+                    return self.reply(200, tracker.report(q['from'][0], q['to'][0]))
                 self.reply(404, {'error': 'Не найдено.'})
             except Problem as exc:
                 self.reply(exc.status, {'error': str(exc)})

@@ -1,0 +1,49 @@
+python3 -m unittest -v
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /style.css HTTP/1.1" 200 -
+ok
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /missing HTTP/1.1" 404 -
+ok
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+ok
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+ok
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/state HTTP/1.1" 200 -
+ok
+test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
+test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
+test_cross_midnight_clips_both_boundaries (test_app.TrackerTests.test_cross_midnight_clips_both_boundaries) ... ok
+test_empty_report_includes_zero_total_employees (test_app.TrackerTests.test_empty_report_includes_zero_total_employees) ... ok
+test_entry_touching_period_boundary_has_no_overlap (test_app.TrackerTests.test_entry_touching_period_boundary_has_no_overlap) ... ok
+test_independent_employee_timers (test_app.TrackerTests.test_independent_employee_timers) ... ok
+test_invalid_input_and_missing_employee (test_app.TrackerTests.test_invalid_input_and_missing_employee) ... ok
+test_invalid_periods (test_app.TrackerTests.test_invalid_periods) ... ok
+test_repeated_start_and_stop (test_app.TrackerTests.test_repeated_start_and_stop) ... ok
+test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_entry_is_clipped_to_period_end) ... ok
+test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.543s
+
+OK
+node --check static/app.js
+node --check static/employee.js
