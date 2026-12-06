@@ -2,11 +2,13 @@
   "scope": "real user-selected desktop screenshot via supported Screenshot portal",
   "source": "/home/alexandr/Apps/codex/csci-2208/week-12/week-12/evidence/local-calc/smart-campus-calc.ods",
   "candidate": "/tmp/csci-portal-week-12-vi_0g3qg/calc-window.png",
-  "status": "CAPTURED — visual verification pending",
+  "status": "VERIFIED: real Calc UI-region screenshot",
   "portal_response": 0,
   "visual_verification": "Verified by assistant: real Calc UI region with row/column headers, selected input and live results; not a PDF rendering.",
   "user_attachment": "codex-clipboard-sN1Lex.png",
   "matches_portal_bytes": false,
   "captured_file_mtime_utc": "2026-12-06T14:37:59.100552+00:00",
-  "saved_as": "evidence/lowcode-form.png"
+  "saved_as": "evidence/lowcode-form.png",
+  "portal_capture_status_at_return": "CAPTURED — visual verification pending",
+  "matches_decoded_pixels": true
 }

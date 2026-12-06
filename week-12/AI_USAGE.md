@@ -13,4 +13,6 @@ Date:
 
 Follow-up: genuine user-selected Calc UI-region screenshot obtained through the supported desktop Screenshot portal, visually verified and stored as evidence/lowcode-form.png. It shows T7 and B1/B2. An earlier candidate depicting chat was rejected and never added to the assignment. This is a new follow-up capture.
 
-The user also supplied the Smart Campus capture as a chat attachment; it is byte-identical to the verified portal output.
+The user also supplied the Smart Campus capture as a chat attachment; its file encoding differs from the portal output. The image was visually checked as a real Calc UI capture.
+
+Image verification: the attachment and portal PNG use different file encodings but have identical decoded RGB pixels; the stored screenshot is the user attachment, unchanged.
