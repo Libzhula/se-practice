@@ -166,6 +166,10 @@ def make_handler(tracker):
                 self.reply(404, {'error': 'Не найдено.'})
             except Problem as exc:
                 self.reply(exc.status, {'error': str(exc)})
+            except sqlite3.Error as exc:
+                self.log_error('Storage failure (%s)', type(exc).__name__)
+                status = 503 if isinstance(exc, sqlite3.OperationalError) else 500
+                self.reply(status, {'error': 'Хранилище недоступно. Проверьте состояние перед повтором.'})
 
         def do_POST(self):
             try:
@@ -194,6 +198,10 @@ def make_handler(tracker):
                 self.reply(404, {'error': 'Не найдено.'})
             except Problem as exc:
                 self.reply(exc.status, {'error': str(exc)})
+            except sqlite3.Error as exc:
+                self.log_error('Storage failure (%s)', type(exc).__name__)
+                status = 503 if isinstance(exc, sqlite3.OperationalError) else 500
+                self.reply(status, {'error': 'Хранилище недоступно. Проверьте состояние перед повтором.'})
 
     return Handler
 
