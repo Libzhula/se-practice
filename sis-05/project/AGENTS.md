@@ -10,11 +10,11 @@ Tempo is a local demo time tracker. Python's standard library serves a vanilla J
 
 ## Setup
 
-Use Python 3.10+ and SQLite with RETURNING support, Node only for JS syntax checks.
+Use Python 3.11+ and SQLite with RETURNING support, Node 22+ for JS behavior and syntax checks.
 
 ## Safe commands
 
-Run `make test` and `make check-js` from project. To try locally, point `python3 app.py --db /tmp/tempo-demo.sqlite3` at fictional test data and keep the loopback bind. There is no separate build.
+Run `make test test-js check-js` from project. To try locally, point `python3 app.py --db /tmp/tempo-demo.sqlite3` at fictional test data and keep the loopback bind. There is no separate build.
 
 ## Coding conventions
 

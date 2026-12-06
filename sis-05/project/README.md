@@ -60,20 +60,20 @@ snapshots; elapsed timers tick every second.
 
 ```bash
 python3 -m unittest -v
+node test_frontend_timeout.cjs
 node --check static/app.js
 node --check static/employee.js
 ```
 
-Node is optional and used only for the JavaScript syntax checks.
+Node 22+ runs the frontend behavior tests and JavaScript syntax checks. Python checks can be run independently.
 
-**16 domain/HTTP tests pass locally on Python 3.12.14.** They cover the HTTP flow,
+The unchanged imported baseline had **16 domain/HTTP tests**. Coursework adds two report-contract and two storage-failure tests, for **20 Python tests**, plus **12 JavaScript behavior tests**. Current local results are recorded in the course report and evidence. The original baseline was tested on Python 3.12.14. They cover the HTTP flow,
 shared personal/team state, concurrent starts, repeated stops, independent
 employee timers, restart persistence, empty reports, invalid requests, active
 and completed cross-midnight tasks, and exact report boundaries. Tests create
 and clean up their own temporary databases.
 
-GitHub Actions is configured to run the suite on Python 3.11, 3.12 and 3.13 plus
-both JavaScript syntax checks. No CI result is claimed before the first push.
+The course repository now has a root workflow `.github/workflows/sis-05-checks.yml` for Python 3.11, 3.12 and 3.13, the JavaScript behavior tests and both syntax checks. The nested original workflow is preserved as baseline source. No hosted CI result is claimed before an authorized push.
 The original UI was manually tried by the applicant; browser verification of
 the redesigned dashboard and personal screen remains outstanding.
 

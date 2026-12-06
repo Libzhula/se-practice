@@ -1,0 +1,34 @@
+name: Tempo coursework checks
+
+on:
+  push:
+    paths:
+      - 'sis-05/project/**'
+      - '.github/workflows/sis-05-checks.yml'
+  pull_request:
+    paths:
+      - 'sis-05/project/**'
+      - '.github/workflows/sis-05-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project-checks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    defaults:
+      run:
+        working-directory: sis-05/project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: make test test-js check-js

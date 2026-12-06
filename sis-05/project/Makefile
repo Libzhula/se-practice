@@ -1,4 +1,4 @@
-.PHONY: run demo test check-js
+.PHONY: run demo test test-js check-js
 
 run:
 	python3 app.py
@@ -9,6 +9,9 @@ demo:
 
 test:
 	python3 -m unittest -v
+
+test-js:
+	node test_frontend_timeout.cjs
 
 check-js:
 	node --check static/app.js
