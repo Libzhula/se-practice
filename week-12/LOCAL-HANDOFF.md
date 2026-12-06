@@ -9,7 +9,7 @@ Deadline: 6 December 23:59 Almaty. Branch week-12. Local chronology is reconstru
 3. Real Calc window screenshot is NOT RUN: desktop API AccessDenied, see evidence/local-calc/screenshot.log. Open evidence/local-calc/smart-campus-calc.ods and save an ordinary window screenshot to evidence/lowcode-form.png. Do not use imported-preparation/calc-result-render.png as a window capture.
 4. §7: no original phase timing exists. Repeat a genuine timed build if required, label it repeated and time phases as you go; do not reconstruct minutes. Fill your unresolved-defect count and measured/impression judgments yourself.
 5. §8–9: inspect both implementations, check at least three actual AI claims and set labels; prepared labels were cleared. §9.4: choose and justify your recommendation. The imported comparison exchange is labelled as supplied history, not a new student exchange.
-6. §10: write 80–150 words yourself. Supply name/group/student ID, complete AI_USAGE.md and sign/date.
+6. §10: write 80–150 words yourself. Confirm the identity copied from root README, complete AI_USAGE.md and sign/date.
 7. Update counts and known_fails after personal edits; run official check_comparison.py and validate_submission.py. A structural checker may find the imported raster PNG by wildcard; that does not turn it into a genuine Calc screenshot.
 
 ## Files to open
@@ -17,3 +17,5 @@ Deadline: 6 December 23:59 Almaty. Branch week-12. Local chronology is reconstru
 app/validation.js (duration and clock parsing), app/availability.js (ordered rules and strict overlap), app/main.js (plain-text output and unchanged bookings), app/availability.test.js (11 cases), lowcode/formulas.txt and the native ODS (B5:B8 inputs, B11:B13 outputs, A16:C17 fixtures).
 
 PR title: Week 12 — Code-Based vs Low-Code
+
+Identity fields were copied from the existing root README.md at main 3909192, not inferred from Git identity. Confirm they remain current before signing.

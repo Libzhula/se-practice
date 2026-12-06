@@ -1,7 +1,7 @@
 # Week 12 — Lab report
 
-**Name:**
-**Group:**
+**Name:** Alexandr Vainshtok
+**Group:** Monday 16:00-19:00
 **Date:** 2026-12-06
 
 Local reconstruction and repeated verification by Codex on 2026-12-06. Not the original development timeline or student personal analysis. Prepared implementations will be imported after this contract commit.
