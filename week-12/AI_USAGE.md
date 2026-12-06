@@ -3,3 +3,10 @@
 - Actual evidence: Node generated test output, Chromium interaction captures and outputs, native Calc recalculation CSVs, formula source, and a PNG rendered by Calc. No screenshot is claimed to predate development. No actual student commit, file decision, reflection or phase timing is represented here.
 - All data are fictional; no app, real account, network service, or GitHub PR was published. No exploit payloads or scanning performed.
 - Student: review each change, complete your own reflection and report decisions, record any additional real prompts and measurements, then rerun both instructor checkers.
+
+## Local reconstruction — 2026-12-06
+
+Codex local app, GPT-6, created worktree week-12 from main, committed an empty start and real empty-page screenshot, froze contract and T1–T8 before transferring either prepared implementation. The screenshot records this reconstruction, not original development. Codex ran 11 Node tests, browser T1–T8 and sequential Calc cases on one open ODS copy; original workbook SHA-256 was unchanged. GNOME refused the window screenshot (AccessDenied); no rendered PDF is substituted. Current logs use local-* names; imported earlier evidence is isolated under imported-preparation/. Full development phase timing is NOT RUN; only repeat verification elapsed seconds were captured. Personal verdicts, file decisions, claim labels, recommendation, reflection and signature remain the student's work. This is not a student read-only review.
+
+Signed: 
+Date: 

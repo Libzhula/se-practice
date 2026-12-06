@@ -1,0 +1,223 @@
+{
+  "mode": "week12",
+  "started": "2026-12-06T14:23:08.821671+00:00",
+  "scope": "repeated local verification; one open document, sequential input changes",
+  "source_sha256": "b5c6008bef214478003148cfd9908335562b425104e3c580e91423cf90f3e596",
+  "rows": [
+    {
+      "id": "T1",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 60,
+        "roomBlocked": "No",
+        "now": "09:00"
+      },
+      "expected": "available",
+      "actual": "available",
+      "isAvailable": 1.0,
+      "message": "Room A-101 is available.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T2",
+      "input": {
+        "start": "10:30",
+        "durationMinutes": 60,
+        "roomBlocked": "No",
+        "now": "09:00"
+      },
+      "expected": "overlap",
+      "actual": "overlap",
+      "isAvailable": 0.0,
+      "message": "There is an overlapping booking.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T3",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 60,
+        "roomBlocked": "Yes",
+        "now": "09:00"
+      },
+      "expected": "room_blocked",
+      "actual": "room_blocked",
+      "isAvailable": 0.0,
+      "message": "Room A-101 is blocked.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T4",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 0,
+        "roomBlocked": "No",
+        "now": "09:00"
+      },
+      "expected": "invalid_time",
+      "actual": "invalid_time",
+      "isAvailable": 0.0,
+      "message": "Use HH:MM and a positive whole-minute duration ending by 24:00.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T5",
+      "input": {
+        "start": "11:30",
+        "durationMinutes": 121,
+        "roomBlocked": "No",
+        "now": "09:00"
+      },
+      "expected": "too_long",
+      "actual": "too_long",
+      "isAvailable": 0.0,
+      "message": "Maximum duration is 120 minutes.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T6",
+      "input": {
+        "start": "08:00",
+        "durationMinutes": 30,
+        "roomBlocked": "No",
+        "now": "09:00"
+      },
+      "expected": "past_time",
+      "actual": "past_time",
+      "isAvailable": 0.0,
+      "message": "Choose a start time later than now.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T7",
+      "input": {
+        "start": "13:00",
+        "durationMinutes": 60,
+        "roomBlocked": "No",
+        "now": "09:00"
+      },
+      "expected": "available",
+      "actual": "available",
+      "isAvailable": 1.0,
+      "message": "Room A-101 is available.",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "T8",
+      "expected": "unchanged",
+      "actual": "unchanged",
+      "booking_rows": [
+        [
+          "B1",
+          "10:00",
+          "11:00"
+        ],
+        [
+          "B2",
+          "14:00",
+          "15:00"
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "extra-duration-abc",
+      "actual": "invalid_time",
+      "verdict": "PASS"
+    },
+    {
+      "id": "extra-duration--5",
+      "actual": "invalid_time",
+      "verdict": "PASS"
+    },
+    {
+      "id": "extra-duration-1.5",
+      "actual": "invalid_time",
+      "verdict": "PASS"
+    }
+  ]
+}
