@@ -1,0 +1,14 @@
+{
+  "workflow_runs": [
+    {
+      "id": 47665402301,
+      "name": "Tempo coursework checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/Libzhula/se-practice/actions/runs/47665402301/jobs",
+      "logs_url": "https://api.github.com/repos/Libzhula/se-practice/actions/runs/47665402301/logs",
+      "workflow_id": 443104007
+    }
+  ]
+}

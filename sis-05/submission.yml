@@ -35,11 +35,11 @@ counts:                         # the checker prints these under --json "measure
   exchanges: 3
 
 decision:
-  pattern:                      # applied | not-warranted   from report.md 4.3
-  level:                        # 0 | 1 | 2 | 3   from report.md 7.2
+  pattern: not-warranted
+  level: 0
   top_two: [R3, R5]
   mitigated: [R3, R5]
-  release:                      # go | conditional | no-go
+  release: go
 
 checker:                        # from your LAST run of python tests/check_sis.py
   pass: 17
@@ -58,5 +58,5 @@ honesty:
   baseline_unchanged: yes
   review_was_read_only: yes
   runs_unedited: yes
-  no_secrets_or_personal_data:  # yes | no   nothing real in sis-05/
-  ai_usage_disclosed: no
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

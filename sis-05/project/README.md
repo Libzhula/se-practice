@@ -73,9 +73,8 @@ employee timers, restart persistence, empty reports, invalid requests, active
 and completed cross-midnight tasks, and exact report boundaries. Tests create
 and clean up their own temporary databases.
 
-The course repository now has a root workflow `.github/workflows/sis-05-checks.yml` for Python 3.11, 3.12 and 3.13, the JavaScript behavior tests and both syntax checks. The nested original workflow is preserved as baseline source. No hosted CI result is claimed before an authorized push.
-The original UI was manually tried by the applicant; browser verification of
-the redesigned dashboard and personal screen remains outstanding.
+The course repository now has a root workflow `.github/workflows/sis-05-checks.yml` for Python 3.11, 3.12 and 3.13, the JavaScript behavior tests and both syntax checks. The nested original workflow is preserved as baseline source. Hosted run [47665402301](https://github.com/Libzhula/se-practice/actions/runs/47665402301) passed for Python 3.11, 3.12 and 3.13 after the authorized coursework push; each job ran 20 Python tests, 12 JS tests and syntax checks.
+The original snapshot described manual applicant checks. The coursework assistant subsequently ran a fresh-copy Chromium smoke test through employee creation, start/stop across both views and a pending-request timeout; exact results are in ../evidence/post-review-browser.json. This is assistant verification, not a claim that the student personally reran it.
 
 ## Architecture
 
@@ -141,17 +140,6 @@ Built with ChatGPT Work using GPT-6.1 for implementation, tests and code review.
 Actual input excerpts, identified issues, corrections and verification limits
 are documented in [AI_USAGE.md](AI_USAGE.md).
 
-## Publish the repository
+## Original standalone publishing helper
 
-With Git, GitHub CLI (`gh`) and an authenticated account:
-
-```bash
-bash publish.sh
-```
-
-The script runs the tests, creates the initial Git commit and publishes a new
-**public** repository named `tempo-time-tracker` in the signed-in account. A
-different name can be passed as an argument. It refuses to run if an `origin`
-remote already exists. If Git needs an author identity, configure your own
-`user.name` and `user.email` and rerun the script. Database and environment files
-are ignored and are not included in the initial commit.
+`publish.sh` is preserved from the original project and was not executed for this coursework. Do not run it from the course checkout: its local `.git` directory check does not safely recognize a parent repository or a worktree. `AGENTS.md` forbids its use for this assignment. Coursework publishing uses an ordinary push to the existing `Libzhula/se-practice` remote only after explicit user authorization; creating a PR, merging or submitting in Teams requires separate authorization.

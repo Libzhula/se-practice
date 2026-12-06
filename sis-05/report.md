@@ -4,7 +4,7 @@
 **Group:** Monday 16:00-19:00
 **Date:** 2026-12-06
 
-Technical preparation by Codex with actual student priorities, criteria and declared risk labels/scores. This is still a draft awaiting the student pattern/readiness/release decisions, residual scores, own reflection and signature. The student explicitly has not independently inspected source or rerun tests; supplied-evidence judgments must not be presented as independent verification. Imported historical evidence is under evidence/imported-preparation and is not a new run.
+Technical preparation by Codex with actual student priorities, criteria and declared risk labels/scores. Student pattern/readiness/release decisions, residual scores and own reflection have now been provided verbatim. Signature and independent source/diff verification remain unperformed. The student explicitly has not independently inspected source or rerun tests; supplied-evidence judgments must not be presented as independent verification. Imported historical evidence is under evidence/imported-preparation and is not a new run.
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -156,27 +156,106 @@ Where each topic is in the file (the heading, or the line).
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+Student statement: «Проблема заключается в дублировании небольшой части логики двух интерфейсов.»
+
+Assistant source references: project/static/app.js and project/static/employee.js each contain duration formatting and API helpers. This locates the maintainability problem; it does not claim a current behavioral mismatch.
 
 ### 4.2 The pattern I evaluated
 
-<!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+Student explanation, verbatim: «Strategy мог бы быть полезен при наличии нескольких алгоритмов обработки, а Adapter при необходимости унификации разных интерфейсов. Сейчас такой потребности нет.»
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
-<!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+Student-authored reasoning, verbatim:
+
+Пока не вижу необходимости применять Strategy или Adapter. Проблема заключается в дублировании небольшой части логики двух интерфейсов. Strategy мог бы быть полезен при наличии нескольких алгоритмов обработки, а Adapter при необходимости унификации разных интерфейсов. Сейчас такой потребности нет. При дальнейшем росте проекта достаточно вынести общую логику в отдельный JS-модуль. Не считаю правильным усложнять архитектуру ради применения паттерна.
+
+Assistant factual structure comparison: before and after, both standalone scripts retain duration() and api(); no Strategy/Adapter or shared module was introduced. Separate storage/timeout mitigations changed error behavior, not that structure. Full original student text is preserved in evidence/student-decisions-and-reflection.md.
 
 ### 4.4 The acceptance criteria still hold
 
-The real output of the same checks, run after the decision:
+Actual checks rerun after the student supplied the no-pattern decision. The assistant performed this run; no personal student execution is claimed. AC1/AC2 behavior regressions passed, and AC3 root CI was independently exercised by GitHub on the earlier pushed commit.
 
 ```text
-(paste here)
+python3 -m unittest -v
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /style.css HTTP/1.1" 200 -
+ok
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /missing HTTP/1.1" 404 -
+ok
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+ok
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+ok
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/state HTTP/1.1" 200 -
+ok
+test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
+test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
+test_cross_midnight_clips_both_boundaries (test_app.TrackerTests.test_cross_midnight_clips_both_boundaries) ... ok
+test_empty_report_includes_zero_total_employees (test_app.TrackerTests.test_empty_report_includes_zero_total_employees) ... ok
+test_entry_touching_period_boundary_has_no_overlap (test_app.TrackerTests.test_entry_touching_period_boundary_has_no_overlap) ... ok
+test_independent_employee_timers (test_app.TrackerTests.test_independent_employee_timers) ... ok
+test_invalid_input_and_missing_employee (test_app.TrackerTests.test_invalid_input_and_missing_employee) ... ok
+test_invalid_periods (test_app.TrackerTests.test_invalid_periods) ... ok
+test_repeated_start_and_stop (test_app.TrackerTests.test_repeated_start_and_stop) ... ok
+test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_entry_is_clipped_to_period_end) ... ok
+test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
+test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
+test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... ok
+test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.638s
+
+OK
+node test_frontend_timeout.cjs
+✔ R4 app.js: cancels stalled request with understandable feedback (12.175264ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.640701ms)
+✔ R4 app.js: successful request clears its timeout (1.232187ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.708253ms)
+✔ R4 app.js: HTTP error keeps the server message (0.720326ms)
+✔ R4 app.js: UI controls recover after a timed-out action (6.278875ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (3.237658ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (4.439016ms)
+✔ R4 employee.js: successful request clears its timeout (1.175859ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (1.105006ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.860762ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.867034ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.643395
+node --check static/app.js
+node --check static/employee.js
 ```
 
----
+Source: evidence/post-pattern-project.log.
 
 ## 5. Task 4 — read-only AI risk review
 
@@ -275,32 +354,32 @@ R4 scores 4; R6 and R7 score 2. R3 and R5 are therefore the top two by the stude
 
 ### 7.1 The rows
 
+The rows below are assistant-documented technical facts. The student explicitly selected the resulting formal level 0 without independently inspecting source; no independent audit is claimed.
 `yes` or `no`, and the evidence (README §10).
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command |  | make test: 20 Python tests; make test-js: 12 JS tests; post-review-final-project.log. |
-| 1b | Lint or type check |  | make check-js is syntax validation only; no dedicated lint or type-check configuration. |
-| 1c | Build or run from a clean copy |  | python3 app.py documented; automated HTTP tests start local servers; post-review-browser.json proves CLI startup and a real Chromium timer flow from a clean tracked-file copy. |
-| 1d | Pinned dependencies |  | No third-party application packages; Python/SQLite/Node runtime requirements in project/README.md and AGENTS.md. |
-| 2a | README accurate |  | Own project README updated for 20 Python + 12 JS tests and exact commands; teacher README unchanged. |
-| 2b | Reproducible setup |  | No application package installation required; actual local checks and runtime evidence available. |
-| 2c | `AGENTS.md` with safe commands and forbidden actions |  | project/AGENTS.md includes all seven headings, safe commands and four prohibitions. |
-| 3a | CI |  | Root .github/workflows/sis-05-checks.yml configured and parsed; hosted execution NOT RUN. |
-| 3b | Logging an agent can read |  | HTTP error logging and JSON error responses; R3 tests check safe output/log behavior. |
-| 3c | Security safeguards |  | Parameterized SQL, textContent rendering and ordinary invalid-input tests; no platform audit or automated secret scanner configured. |
-| 3d | Review gate before merge |  | AGENTS.md requires human review before push/release; protected merge settings NOT RUN. |
+| 1a | Tests, one command | yes | make test: 20 Python tests; make test-js: 12 JS tests; post-review-final-project.log. |
+| 1b | Lint or type check | no | make check-js is syntax validation only; no dedicated lint or type-check configuration. |
+| 1c | Build or run from a clean copy | yes | python3 app.py documented; automated HTTP tests start local servers; post-review-browser.json proves CLI startup and a real Chromium timer flow from a clean tracked-file copy. |
+| 1d | Pinned dependencies | yes | No third-party application packages; Python/SQLite/Node runtime requirements in project/README.md and AGENTS.md. |
+| 2a | README accurate | yes | Project-owned README now distinguishes baseline/current tests, actual hosted/browser checks and the forbidden standalone publishing helper; teacher README unchanged. |
+| 2b | Reproducible setup | yes | No application package installation required; actual local checks and runtime evidence available. |
+| 2c | `AGENTS.md` with safe commands and forbidden actions | yes | project/AGENTS.md includes all seven headings, safe commands and four prohibitions. |
+| 3a | CI | yes | Root workflow configured; GitHub run 47665402301 succeeded for Python 3.11, 3.12 and 3.13; exact job logs saved. |
+| 3b | Logging an agent can read | yes | HTTP error logging and JSON error responses; R3 tests check safe output/log behavior. |
+| 3c | Security safeguards | no | Input validation exists and application packages are absent, but project CI does not configure a dedicated secret scanner/platform audit; this row is conservatively no. |
+| 3d | Review gate before merge | yes | project/AGENTS.md explicitly forbids merging branches or PRs without human approval; hosted branch protection settings were not inspected. |
 
 ### 7.2 The level and the missing evidence
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
+**Level:** 0
 
-**Missing evidence for the next level:**
+Student conclusion, verbatim: «Фиксируем уровень 0 согласно формальным критериям аудита. Отсутствие отдельного линтера и type checker считаю пробелом для следующего уровня.»
 
-<!-- Name the rows and what would have to exist. -->
--
+Level 1 has only 3/4 yes because row 1b is no. The rule requires 4/4 at this level, so the higher-level test/CI evidence does not raise the overall result above 0.
 
----
+**Missing evidence for the next level:** a configured lint or type-check command that runs on this project, documented in AGENTS.md and the root workflow, with actual successful output. node --check is syntax validation only.
 
 ## 8. Task 7 — two mitigations and verification
 
@@ -310,7 +389,7 @@ R4 scores 4; R6 and R7 score 2. R3 and R5 are therefore the top two by the stude
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-Assistant implemented the student-prioritized storage-failure handling after the actual read-only review. The student declared confirmed based on the supplied injected-error evidence; independent source inspection/personal rerun remain unperformed. Both GET and POST now return safe JSON: 503 for OperationalError, 500 for other SQLite errors; internal database details are not returned or logged. SQL behavior, schema, dependencies and git identity were not changed. Student diff acceptance/rejection is pending.
+Assistant implemented the student-prioritized storage-failure handling after the actual read-only review. The student declared confirmed based on the supplied injected-error evidence; independent source inspection/personal rerun remain unperformed. Both GET and POST now return safe JSON: 503 for OperationalError, 500 for other SQLite errors; internal database details are not returned or logged. SQL behavior, schema, dependencies and git identity were not changed. Student authorized continued changes and GO based on supplied results; personal source/diff inspection remains unperformed.
 
 The focused failing run uses injected errors, not a real database lock:
 
@@ -440,7 +519,7 @@ OK
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-Assistant created a course-root workflow with the project working directory, Python 3.11/3.12/3.13 matrix, Node 22, read-only repository permission and make test test-js check-js. It runs on every push and PR, including documentation-only changes. The nested original workflow is preserved. No hosted result was claimed before push authorization. Student personal acceptance/rejection and residual scoring remain pending.
+Assistant created a course-root workflow with the project working directory, Python 3.11/3.12/3.13 matrix, Node 22, read-only repository permission and make test test-js check-js. It runs on every push and PR, including documentation-only changes. The nested original workflow is preserved. No hosted result was claimed before push authorization. Residual scoring and the no-pattern decision were supplied later by the student; independent source/diff inspection remains unperformed.
 
 The local configuration test failed before the fix on actual earlier Git revision b4864f9, not on a fabricated old hosted run:
 
@@ -811,39 +890,39 @@ Additional R5 mitigation: root .github/workflows/sis-05-checks.yml, with project
 
 ### 8.3 The final checks
 
-Real post-review final run by the assistant; 20 Python tests and 12 JavaScript tests.
+Latest actual project checks rerun after the student no-pattern decision: 20 Python tests, 12 JavaScript tests and both syntax checks.
 
 ```text
 python3 -m unittest -v
-test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /employee?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /employee.js HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /app.js HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /style.css HTTP/1.1" 200 -
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /style.css HTTP/1.1" 200 -
 ok
-test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 415 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 403 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=oops HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /missing HTTP/1.1" 404 -
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /missing HTTP/1.1" 404 -
 ok
-test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 409 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 20:17:22] "GET /api/state HTTP/1.1" 200 -
 ok
 test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
 test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
@@ -862,22 +941,22 @@ test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFa
 test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.593s
+Ran 20 tests in 0.638s
 
 OK
 node test_frontend_timeout.cjs
-✔ R4 app.js: cancels stalled request with understandable feedback (6.875373ms)
-✔ R4 app.js: timed-out POST is never retried automatically (1.64097ms)
-✔ R4 app.js: successful request clears its timeout (7.653898ms)
-✔ R4 app.js: malformed JSON keeps existing error feedback (0.86529ms)
-✔ R4 app.js: HTTP error keeps the server message (0.714034ms)
-✔ R4 app.js: UI controls recover after a timed-out action (0.919683ms)
-✔ R4 employee.js: cancels stalled request with understandable feedback (1.671198ms)
-✔ R4 employee.js: timed-out POST is never retried automatically (0.723932ms)
-✔ R4 employee.js: successful request clears its timeout (1.769123ms)
-✔ R4 employee.js: malformed JSON keeps existing error feedback (5.279537ms)
-✔ R4 employee.js: HTTP error keeps the server message (0.580541ms)
-✔ R4 employee.js: UI controls recover after a timed-out action (0.834853ms)
+✔ R4 app.js: cancels stalled request with understandable feedback (12.175264ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.640701ms)
+✔ R4 app.js: successful request clears its timeout (1.232187ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.708253ms)
+✔ R4 app.js: HTTP error keeps the server message (0.720326ms)
+✔ R4 app.js: UI controls recover after a timed-out action (6.278875ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (3.237658ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (4.439016ms)
+✔ R4 employee.js: successful request clears its timeout (1.175859ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (1.105006ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.860762ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.867034ms)
 ℹ tests 12
 ℹ suites 0
 ℹ pass 12
@@ -885,12 +964,12 @@ node test_frontend_timeout.cjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 37.30319
+ℹ duration_ms 61.643395
 node --check static/app.js
 node --check static/employee.js
 ```
 
-NOT RUN: hosted CI, the configured Python 3.11/3.12/3.13 CI matrix, public deployment, large-report load/memory benchmark, actual disk-full or locked-database fault injection, platform security audit. Storage error tests inject exceptions; JS unit tests control timeout callbacks. Earlier review and baseline logs are retained with their actual older counts. No original development timing was reconstructed.
+NOT RUN: public deployment, large-report load/memory benchmark, actual disk-full or locked-database fault injection, platform security audit. Storage error tests inject exceptions; JS unit tests control timeout callbacks. Earlier review and baseline logs are retained with their actual older counts. No original development timing was reconstructed.
 
 Additional actual post-review browser run from a clean copy:
 
@@ -904,19 +983,22 @@ PASS: browser page errors = 0.
 
 The 10095 ms observation concerns an intercepted pending GET in a real browser; it does not measure a real network outage. Browser screenshots are post-review-ui.png and post-review-timeout.png.
 
+
+Hosted CI is now verified for pushed commit 64f891de1eb53b1185bc907c9f68cd66cb9899fd: [Tempo coursework checks #1](https://github.com/Libzhula/se-practice/actions/runs/47665402301), conclusion success. The three jobs for Python 3.11, 3.12 and 3.13 each ran 20 Python tests, 12 JS tests and syntax checks successfully. Exact GitHub job logs and API results are saved as evidence/github-ci-*. This occurred after the student residual/release text was written; that original text is unchanged.
+
 ### 8.4 Updated scores and what remains
 
-Before values are the student's final assessment. Residual L/I must come from the student; they are not inferred automatically from a passing test.
+Before values are the student's final assessment. Residual L/I below were supplied by the student verbatim; they are not inferred automatically from a passing test. The original CI explanation predates the later hosted confirmation.
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| R3 | 2 | 3 | 6 | | | | R3-storage-before.log, R3-storage-after.log; safe JSON boundary checks. |
-| R5 | 3 | 2 | 6 | | | | R5-ci-before.log and R5-ci-after.log; hosted run recorded separately after push. |
-| R4 | 2 | 2 | 4 | | | | Corrected R4 red/green and post-review-browser.json; intercepted GET recovered after 10095 ms. |
+| R3 | 2 | 3 | 6 | 1 | 2 | 2 | Student residual choice; R3 safe-response regression passed. |
+| R5 | 3 | 2 | 6 | 2 | 2 | 4 | Student choice made before hosted CI confirmation; retained conservatively. Later hosted proof is recorded separately. |
+| R4 | 2 | 2 | 4 | 1 | 2 | 2 | Student residual choice; 12 JS tests and intercepted-browser timeout check passed. |
 
 **Remaining limitations and trade-offs:**
 
-No real locked/disk-full database or load benchmark was run. The UI still duplicates helper responsibilities. Application timeout cannot prove whether a write completed, so it advises checking state and performs no automatic POST retry. The application remains a fictional loopback-only demo without authorization. Student independent source verification and personal release decision remain unperformed.
+No real locked/disk-full database or load benchmark was run. The UI still duplicates helper responsibilities. Application timeout cannot prove whether a write completed, so it advises checking state and performs no automatic POST retry. The application remains a fictional loopback-only demo without authorization. Student independent source verification remains unperformed; the student separately supplied GO for the local demo based on the provided evidence.
 
 ## 9. Tasks 8–9 — background-agent safeguards and the release decision
 
@@ -937,29 +1019,29 @@ Assistant-authored hypothetical design, supplied for student inspection; no back
 
 ### 9.2 Release decision
 
-**Decision:** GO / CONDITIONAL / NO-GO
+**Decision:** GO
 
-<!-- Keep one word above. GO is not allowed while any confirmed risk still scores 6 or more.
-     Then 80-150 words: the test evidence, the register, the readiness level. Name at least two
-     risk IDs. -->
+Считаю, что проект готов к локальной демонстрации. Основные обнаруженные проблемы были исправлены, а предоставленные результаты автоматических тестов показывают отсутствие обнаруженных регрессий. Оставшиеся риски не являются блокирующими для текущего сценария использования. При этом я не считаю успешное прохождение тестов доказательством полного отсутствия ошибок. Объем тестирования должен соответствовать масштабу проекта и потенциальным последствиям отказа. Для локального приложения нет необходимости применять те же требования, что и для production-системы с большим количеством пользователей. Перед публичным развертыванием потребуется дополнительная проверка безопасности, авторизации, производительности и выполнения CI на GitHub. На данном этапе принимаю существующие ограничения и считаю дальнейшую разработку допустимой.
 
-<!-- Write your justification below this line -->
-
----
+Technical cross-references to the student residual table: R3 and R5; R4 was additionally mitigated. The GO is restricted to the fictional loopback demo. Student independent source verification has not been performed; no public-deployment approval is implied.
 
 ## 10. AI reflection
 
-<!-- 200-300 words, in your own words, without the assistant. Answer all four:
-     1. Which assistant and model did you use, and what context did it receive?
-     2. One useful AI suggestion, and one inaccurate, weak or unverified one.
-     3. What did you personally check, and how did the tests change your decisions?
-     4. Did AGENTS.md improve the process? What should improve next?
-     Worthless: "The AI was very helpful and saved me a lot of time."
-     Worth everything: "Claude (claude-sonnet-5-5) got the README, AGENTS.md and the diff. Its R1,
-     eval on the shares field, was right: test_R1 failed before the fix. Its claim that the tests
-     were flaky was unsupported: ten runs, ten passes." -->
+<!-- Student-authored text, inserted verbatim; assistant did not expand or rewrite it. -->
 
 <!-- Write your reflection below this line -->
+
+В рамках данной работы я использовал Codex как агента разработки, которому делегировал анализ существующего проекта Tempo, выявление рисков, реализацию исправлений и тестирование. Дополнительно использовал ChatGPT для обсуждения инженерных решений и определения приоритетов.
+
+Наиболее полезным результатом работы AI считаю выявление проблем, которые не обязательно проявляются при обычном использовании приложения. Например, обработка ошибок SQLite и отсутствие таймаута сетевых запросов. Агент не только обнаружил потенциальные проблемы, но и воспроизвел соответствующие сценарии с помощью тестов.
+
+При этом не все результаты ревью одинаково убедительны. Например, отсутствие ограничения размера отчета действительно может стать проблемой, но без нагрузочного тестирования сложно оценить ее реальное влияние. Я также не проводил самостоятельный повторный запуск тестов и основывал свои решения на предоставленных результатах. По отчету агента успешно прошли 20 Python-тестов и 12 JS-тестов.
+
+AGENTS.md в данном проекте выполняет роль постоянного контекста и набора ограничений для агента. Считаю такой подход эффективнее повторения одних и тех же инструкций в каждом запросе.
+
+В целом я считаю, что при использовании AI основная задача разработчика постепенно смещается от непосредственной реализации к определению требований, ограничений и критериев приемки. Ручная проверка каждого действия агента снижает преимущества автоматизации. Вместо этого стоит развивать воспроизводимые и независимые механизмы проверки результата.
+
+Следующим улучшением проекта я бы сделал расширение автоматической верификации, включая интеграционные тесты, проверку отказов и полноценный CI. Это позволит делегировать агенту больше ответственности, сохраняя контроль над качеством результата и не увеличивая объем ручной работы.
 
 ---
 

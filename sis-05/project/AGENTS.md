@@ -26,4 +26,4 @@ Prefer a focused diff and a test that fails before the fix. Report what you actu
 
 ## Forbidden actions
 
-Do not read or write secrets or use real employee data. Do not deploy to production or expose this app on the network. Do not run destructive commands or remove existing user data. Do not add or upgrade dependencies without human review. Do not run publish.sh for this assignment. Stop for user review before a push or any public release.
+Do not read or write secrets or use real employee data. Do not deploy to production or expose this app on the network. Do not run destructive commands or remove existing user data. Do not add or upgrade dependencies without human review. Do not run publish.sh for this assignment. Stop for user review before a push or any public release. Never merge a branch or pull request without explicit human approval.

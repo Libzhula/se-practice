@@ -4,8 +4,10 @@ Actual project checks pass: 20 Python tests, 12 JS behavior tests, both JS synta
 
 Student supplied the actual read-only request, priorities and final risk labels/scores. The student explicitly did not inspect source independently or personally rerun tests. That limitation remains visible in the report and declarations; no independent reproduction is claimed.
 
-Still awaiting student: pattern decision and reasons; readiness audit judgments; residual risk scores; release decision and 80–150-word justification; own 200–300-word reflection; disclosure confirmations and signature. No assistant-written reflection or signature will be substituted.
+Student pattern decision, residual scores, GO justification and own reflection have now been supplied verbatim. Student also supplied readiness level 0, additional ChatGPT model GPT-6.2 and fictional-data confirmation. Still awaiting student: signature and the independent source/diff inspection required by the assignment. No assistant-written reflection or signature will be substituted.
 
-Known parser limitations: L7 recognizes English no-edit wording only, while the preserved actual Russian prompt explicitly forbids changes. L10 expects both removed and added diff lines, while R3 is a legitimate additions-only mitigation; remaining residual scores are also not supplied yet. Neither prompt, diff nor teacher checker is falsified to clear those checks.
+Known parser limitations: L7 recognizes English no-edit wording only, while the preserved actual Russian prompt explicitly forbids changes. L10 expects both removed and added diff lines, while R3 is a legitimate additions-only mitigation; student residual scores are now supplied. Neither prompt, diff nor teacher checker is falsified to clear those checks.
 
 Push of sis-05 was explicitly authorized after the student assessment. PR creation/merge and Teams submission remain unauthorized.
+
+Hosted CI now passed on Python 3.11/3.12/3.13 for pushed commit 64f891d (run 47665402301); exact logs are in evidence. The student assessment explicitly remains based on supplied evidence rather than personal source inspection/retesting.

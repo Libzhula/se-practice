@@ -27,3 +27,13 @@ Student-authored read-only prompt and exact answer are now saved under evidence/
 New fixes: R3 safe storage JSON (c70ff18), R4 10-second timeout/no automatic retry (b4864f9); root workflow (a2216e6). Post-review final checks: 20 Python + 12 JS tests, both syntax checks. Hosted CI is NOT RUN. There are now three authentic documentary AI exchanges; these do not stand in for student reflection or approval.
 
 The numeric scores put R3 and R5 at 6, R4 at 4, R6/R7 at 2. No student-confirmed top two or residual scores yet. Student pattern decision, audit judgments, release decision, own reflection and signature still remain.
+
+## Student decisions and hosted verification
+
+The student supplied the no-pattern decision, residual scores R3=2/R4=2/R5=4, GO justification and their own reflection, preserved in student-decisions-and-reflection.md. These are inserted verbatim. Source inspection/personal test rerun remain explicitly unperformed. Readiness judgment, disclosure confirmation and signature remain pending.
+
+Authorized push succeeded for sis-05 (64f891d). Hosted Actions run 47665402301 passed on Python 3.11/3.12/3.13 with 20 Python + 12 JS tests per job. Evidence includes actual logs and API responses. No PR or Teams action was authorized or performed. Further branch updates remain within the authorized sis-05 push scope.
+
+## Final student inputs
+
+Level 0, additional ChatGPT GPT-6.2 and fictional-data confirmation are saved in student-audit-and-disclosure.txt. Report contains the exact student pattern, GO and 224-word reflection; residual R3/R4/R5 scores are 2/2/4. Signature remains blank and independent source/diff inspection remains explicitly unperformed. Two structural checker limitations remain (English-only prohibition regex and additions-only diff detection); teacher tools are unchanged.
