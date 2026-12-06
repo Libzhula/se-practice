@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "tool": "Codex local app",
+  "model": "GPT-6",
+  "head": "2341bf095ffddd15ea60f140a2fc8b48667313b8",
+  "status_before": "",
+  "status_after": "",
+  "files_checked": 82,
+  "all_file_hashes_unchanged": true,
+  "permission_mechanism": "User explicitly prohibited modifications; assistant used read commands and tests with -B. No OS-enforced write lock was configured. Test databases were temporary and outside the worktree.",
+  "scope_limits": [
+    "SQLite error was injected, not an actual locked database",
+    "Fetch was replaced by a pending Promise, not a real network outage",
+    "Browser flow, load benchmark and hosted CI were NOT RUN",
+    "This review took place after imported mitigations, not before them"
+  ]
+}

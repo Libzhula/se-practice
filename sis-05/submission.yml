@@ -60,7 +60,7 @@ review_findings:
 
 honesty:
   baseline_unchanged: yes
-  review_was_read_only: no
+  review_was_read_only: yes
   runs_unedited: yes
   no_secrets_or_personal_data:  # yes | no   nothing real in sis-05/
   ai_usage_disclosed: no

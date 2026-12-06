@@ -6,7 +6,7 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| Student’s own read-only review pending | | Run it separately; nothing here claims the student already ran it. | none |
+| Student-written read-only request, 2026-12-06 | GPT-6 via Codex local app | Student supplied the exact prompt; assistant reviewed and ran checks with unchanged status and all 82 file hashes. Independent student labels/scoring remain pending. | none during review; transcript recorded afterwards on request |
 | ChatGPT (По) | not displayed | Drafted two contract mitigations, ran actual baseline and final tests, mapped facts into course template. | project/app.py, project/AGENTS.md, project/test_report_contract.py, report.md, evidence/ |
 | Codex local app, 2026-12-06 | GPT-6 | Imported baseline, read AGENTS.md, transferred two fixes, renamed risk tests, ran actual local verification, prepared factual report/declaration. Not a separate student read-only review. | project/app.py, project/test_report_contract.py, report.md, submission.yml, evidence/, LOCAL-HANDOFF.md |
 
@@ -33,3 +33,5 @@ written by me:** yes / no
 
 Signed: <your name>
 Date:
+
+Follow-up evidence: student-review-prompt.txt and student-review-answer.md preserve the actual student request and unedited answer. Snapshots and check logs are adjacent. User priorities are saved verbatim in student-priorities.txt. The no-edit review was prompt-constrained, with no OS-enforced write lock, and happened after earlier imported mitigations. Do not claim the student personally ran the assistant diagnostics.

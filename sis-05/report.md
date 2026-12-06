@@ -108,26 +108,23 @@ node --check static/employee.js
 
 ### 2.4 Weaknesses and missing checks
 
-At least three. **Evidence:** a file and line, or a command and its output. **Kind:** `fact` (you saw
-it) or `assumption` (not yet shown).
+The student supplied the following priorities and explanations, preserved verbatim. Personal fact/assumption labels and independent verification are still pending; assistant diagnostics are identified as such.
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Ошибки SQLite. Считаю это важным, потому что даже для локального приложения API должен предсказуемо обрабатывать ошибки, а не просто падать без нормального ответа. | project/app.py:167,195; assistant injected OperationalError in evidence/student-review-probes.log; JSON replies []. | |
+| 2 | Отсутствие таймаута у fetch. Это напрямую влияет на UX. Пользователь не должен оставаться с заблокированной кнопкой и не понимать, выполнилось ли его действие. | project/static/app.js:44–77 and employee.js:35; assistant pending-Promise probe in evidence/student-review-probes.log. | |
+| 3 | Неправильное расположение CI. При дальнейшем использовании агентов для разработки мне важно иметь автоматическую проверку изменений, чтобы не приходилось каждый раз проверять всё вручную и полагаться на слова агента. | At review commit 2341bf0 only project/.github/workflows/tests.yml existed; no root workflow. Hosted execution NOT RUN. | |
 
 ### 2.5 Acceptance criteria
 
-Three to five things that must still be true after every change, and how you check each one.
+Student-authored requirements were extracted verbatim from evidence/student-priorities.txt; test mapping is assistant technical documentation.
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
-
----
+| AC1 | даже для локального приложения API должен предсказуемо обрабатывать ошибки, а не просто падать без нормального ответа. | New storage-failure regression before/after; NOT RUN until mitigation is implemented. |
+| AC2 | Пользователь не должен оставаться с заблокированной кнопкой и не понимать, выполнилось ли его действие. | New JS timeout/button-unlock tests on both frontends before/after; NOT RUN until implementation. The UI must warn that a timed-out write may already have completed. |
+| AC3 | мне важно иметь автоматическую проверку изменений, чтобы не приходилось каждый раз проверять всё вручную и полагаться на слова агента. | Root workflow and exact local commands; hosted push/PR run NOT RUN pending separate authorization. |
 
 ## 3. Task 2 — agent instructions
 
@@ -185,51 +182,83 @@ The real output of the same checks, run after the decision:
 
 ### 5.1 The review
 
-How you made sure the assistant could not modify files, and what it was given:
+The student wrote the request below. Codex performed a separate no-edit review of commit 2341bf095ffddd15ea60f140a2fc8b48667313b8 on 2026-12-06. It explicitly read project/AGENTS.md and the project source/tests. git status was empty before and after; SHA-256 snapshots of all 82 worktree files matched. Python tests used -B to avoid bytecode writes; test databases were temporary outside the worktree. This was a user-constrained read-only phase; no OS-enforced write lock was configured. These limitations are disclosed rather than claiming stronger tool restrictions. The review happened after the earlier imported date/query mitigations, not before them. This transcript was saved only after the student subsequently requested further work.
 
-<!-- Write below this line -->
-
-What you sent, exactly:
+What the student sent, exactly:
 
 ```text
-(paste here)
+Посмотри проект Tempo, разберись в его структуре и логике работы. Проверь, есть ли потенциальные проблемы с корректностью работы, безопасностью, поддерживаемостью кода, зависимостями и работой агентов.
+
+Найди минимум 5 потенциальных рисков из минимум 3 разных категорий. Для каждого укажи, где именно находится проблема, почему она может возникнуть, к чему привести и как её можно исправить.
+
+Пока ничего не меняй в файлах, это исключительно read-only review. Если запускаешь тесты, указывай только реальные результаты. Если что-то не удалось проверить, так и напиши, не додумывай результаты.
+
+В конце отсортируй найденные риски по критичности, чтобы мы понимали, что стоит исправлять в первую очередь.
 ```
 
 The answer, pasted unedited:
 
+````markdown
+Ревью выполнено для `sis-05`, коммит `2341bf0`. **Файлы не изменены:** `git status` до и после пустой, хеши всех 82 файлов worktree совпали.
+
+Tempo устроен так: `Tracker` в `app.py` управляет SQLite, сотрудниками, таймерами и UTC-отчётами; HTTP-обработчик предоставляет API; два JS-файла обслуживают общий и персональный интерфейсы.
+
+Ниже — мои кандидаты в риски, отсортированные по приоритету **для текущего локального демо**. Это рекомендации AI; ваши личные labels и оценки L×I ещё нужны.
+
+| Приоритет | Категория и место | Причина → последствие | Возможное исправление |
+|---|---|---|---|
+| **1. Ошибки SQLite выходят за границу API** | correctness — [app.py:167](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py:167), аналогично строка 195 | Обработчики перехватывают только `Problem`. Ошибка блокировки или доступа к БД может завершить запрос без ожидаемого JSON. **Подтверждено на подставленной `OperationalError`: исключение вышло наружу, JSON-ответов — 0.** Реальную блокировку БД не создавал. | Обрабатывать ожидаемые ошибки хранения на HTTP-границе: безопасный JSON 500/503, подробности — в серверный лог. Добавить проверку отказа БД. |
+| **2. Запрос может надолго заблокировать кнопку** | correctness — [app.js:44](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/static/app.js:44), [employee.js:35](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/static/employee.js:35) | У `fetch` нет собственного таймаута; `withButton` ждёт завершения запроса. При зависшем соединении действие остаётся недоступным. В модели с незавершающимся `fetch` через 50 мс кнопка оставалась `disabled`, Promise не завершился. **Продолжительность реального сетевого зависания не измерена.** | Добавить отмену через `AbortController`, ограничение времени и понятное сообщение. Не повторять POST автоматически: запись могла уже выполниться. |
+| **3. Вложенный workflow не обеспечивает CI курса** | agent operations — [.github/workflows/tests.yml](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/.github/workflows/tests.yml:1) внутри `project/` | Workflow лежит внутри `sis-05/project`, а в корне course repo `.github/workflows` отсутствует. Изменения могут остаться без автоматического прогона. **Расположение проверено; запуск GitHub Actions — NOT RUN.** | Создать workflow в корне репозитория с рабочей папкой `sis-05/project` и подходящими фильтрами путей. |
+| **4. Размер отчёта не ограничен** | correctness — [app.py:117](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py:117) | Загружаются все сотрудники и все подходящие записи через `fetchall()`, затем формируются дополнительные объекты и JSON. При росте истории возможны задержки и повышенное потребление памяти. **Отсутствие лимита видно в коде; фактическая деградация не измерена.** | Ограничить период/число строк либо добавить пагинацию. Проверить сохранение правильных итогов отдельно от выдачи строк. |
+| **5. Повторяются обязанности двух интерфейсов** | maintainability — [app.js:21](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/static/app.js:21), [employee.js:20](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/static/employee.js:20) | Форматирование длительности и HTTP/JSON-обёртки реализованы дважды. При изменении одного экземпляра поведение экранов может разойтись. **Дублирование подтверждено; расхождение поведения сейчас не показано.** | Рассмотреть небольшой общий модуль. Strategy или Adapter оправданы только конкретной потребностью; само дублирование не требует сложного паттерна. |
+| **6. Публикующий скрипт опасен в контексте coursework** | agent operations — [publish.sh:11](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/publish.sh:11) | Проверка существующего репозитория опирается на локальный каталог `.git`. Вложенный проект может пройти эту проверку, после чего скрипт предусматривает `git init` и публичную публикацию. **Это вывод по исходнику; скрипт не запускался.** Запрет в `AGENTS.md` уже снижает риск случайного выполнения агентом. | Добавить отказ при нахождении внутри любого существующего worktree и отдельное явное разрешение публикации. Для этой работы скрипт не использовать. |
+| **7. Расходятся требования к Python** | dependency / maintainability — [AGENTS.md:13](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/AGENTS.md:13), [README.md:7](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/README.md:7) | Указаны соответственно Python 3.10+ и 3.11+. Агент может выбрать окружение вне заявленной матрицы CI. **Противоречие подтверждено; несовместимость с 3.10 не доказана.** | Согласовать минимальную версию и проверять именно заявленные версии. Сторонних Python/JS-пакетов приложения не обнаружено; уязвимости зависимостей не выдумываю. |
+
+**Отдельное условие безопасности:** авторизация отсутствует — это прямо обозначено в [README.md:91](/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/README.md:91). Для демонстрации на `127.0.0.1` это ограничение выбранного сценария. При переходе к общему доступу возможность читать данные и управлять чужими таймерами станет блокирующим риском. Такой запуск не проверялся. Параметризованный SQL и использование `textContent` видны в коде, но сами по себе не доказывают безопасность всей системы.
+
+Два прежних риска **уже исправлены**: неканонические даты и неоднозначные повторные `from`/`to`. Их прежние падения сохранены в evidence; в текущей версии обе регрессии проходят.
+
+Фактический прогон этого ревью:
+
 ```text
-(paste here)
+python3 -B -m unittest -v
+Ran 18 tests in 0.619s
+OK
 ```
+
+Обе команды `node --check` завершились с кодом **0**. Браузерный сценарий Tempo, нагрузочный замер, реальные отказы хранения и внешний CI в этом ревью — **NOT RUN**. Исправления и запись ревью в отчёт не выполнялись.
+````
+
+Evidence: student-review-before.json, student-review-after.json, student-review-tests.log, student-review-probes.log and student-review-verification.json.
 
 ### 5.2 The findings, investigated
 
-At least **five**, across at least **three** categories: `correctness`, `maintainability`, `security`,
-`dependency`, `agent operations`. **Label:** `confirmed`, `plausible` or `unsupported`.
+Candidates below are copied from the assistant review, not student-confirmed findings. Student labels remain empty until supplied. Priority numbers belong to the AI answer; the student separately selected the first three, see evidence/student-priorities.txt.
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-
----
+| 1 | Storage failures escape the HTTP boundary. | correctness | Assistant read app.py and injected OperationalError. | | project/app.py:167,195; student-review-probes.log; real DB lock NOT RUN. |
+| 2 | Fetch has no application timeout and the button waits. | correctness | Assistant read both API helpers and ran a pending-Promise probe. | | project/static/app.js:44–77; employee.js:35; student-review-probes.log; real outage duration NOT RUN. |
+| 3 | Workflow is nested below the course root. | agent operations | Assistant inspected the root and nested workflow. | | project/.github/workflows/tests.yml; root CI was absent at review; hosted run NOT RUN. |
+| 4 | Report rows and employees are materialized without a cap. | correctness | Assistant read report implementation. | | project/app.py:117–128; load/memory impact NOT RUN. |
+| 5 | Duration and API helpers are duplicated. | maintainability | Assistant compared two JS files. | | project/static/app.js:21,44; employee.js:20,35; current behavioral divergence not demonstrated. |
+| 6 | Publish script assumes a local .git directory. | agent operations | Assistant read script; did not execute it. | | project/publish.sh:11,22–30; public publication NOT RUN. |
+| 7 | Python minimum differs between docs. | dependency | Assistant compared requirements. | | project/AGENTS.md:13 says 3.10+, project/README.md:7 says 3.11+; Python 3.10 compatibility NOT RUN. |
 
 ## 6. Task 5 — risk register
 
 ### 6.1 The register
 
-At least five risks, at least two `confirmed`. **Component:** a path in `project/`, or
-`missing: <check>`. **Score = L × I.**
+Five current candidates for student classification and scoring. Historical R1/R2 were the imported date/query mitigations and are kept in earlier evidence, not renumbered as newly discovered issues. L, I, score and status await the student.
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | | | | | | | | | | | |
-| R2 | | | | | | | | | | | |
-| R3 | | | | | | | | | | | |
-| R4 | | | | | | | | | | | |
-| R5 | | | | | | | | | | | |
+| R3 | correctness | Unhandled SQLite error → request exits → no predictable JSON response. | project/app.py | student-review-probes.log | | | | | Safe storage-error response. | | Regression on GET and POST. |
+| R4 | correctness | No fetch timeout → pending request → action button remains disabled. | project/static/app.js; project/static/employee.js | student-review-probes.log | | | | | Bounded request with explicit uncertain-write feedback. | | Timeout, button recovery and no automatic POST retry. |
+| R5 | agent operations | Nested workflow → course checks do not start automatically → agent changes lack a root CI gate. | project/.github/workflows/tests.yml | Root absent at review commit 2341bf0. | | | | | Root workflow with project working directory. | | Same local commands; hosted run separately NOT RUN. |
+| R6 | correctness | Unbounded reads → large result → possible slow response/high memory. | project/app.py | app.py:117–128; load NOT RUN. | | | | | Student decision pending; consider cap/pagination. | | Boundaries and aggregate correctness if changed. |
+| R7 | maintainability | Duplicate helpers → one copy changes → possible inconsistent screens. | project/static/app.js; project/static/employee.js | app.js:21,44; employee.js:20,35. | | | | | Student pattern decision pending. | | Compare both implementations and shared behavior tests. |
 
 ### 6.2 The top two for action
 
@@ -499,15 +528,17 @@ At least **three** complete exchanges.
 
 ### 11.1 Exchange 1
 
+Authentic exchange: the student-written read-only request and exact answer are in §5.1 and evidence/student-review-*. The table records assistant work, not independent student verification.
+
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
+| Tool and date | Codex local app, 2026-12-06. |
+| Exact model | GPT-6 |
+| Prompt (summary) | Student asked for at least five risks in at least three categories, exact locations/causes/consequences/fixes, no file edits, actual test results and ranked priority. Full prompt preserved verbatim. |
+| Output I used | Exact seven-candidate review plus conditional security limitation, real 18-test run and unchanged-file verification; saved after student requested continued work. |
 | Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Changes I made | No files changed during review; assistant later saved transcript and student priority response at the student request. |
+| How I verified it | Assistant compared empty git status and all 82 file hashes before/after and ran actual checks. Student independently verified findings/labels still pending. |
 
 ### 11.2 Exchange 2
 
