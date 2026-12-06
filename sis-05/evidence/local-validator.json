@@ -1,8 +1,8 @@
 {
-  "ok": false,
+  "ok": true,
   "counts": {
-    "PASS": 12,
-    "FAIL": 2,
+    "PASS": 14,
+    "FAIL": 0,
     "ERROR": 0
   },
   "total": 14,
@@ -59,25 +59,25 @@
       "id": "D9",
       "title": "checker numbers match a run made now",
       "verdict": "PASS",
-      "message": "declared 17/6/0, a run now gives 17/6/0"
+      "message": "declared 21/2/0, a run now gives 21/2/0"
     },
     {
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: 8897f1e"
+      "message": "checker.commit: 6e4e3d0"
     },
     {
       "id": "D11",
       "title": "known_fails lists exactly what still fails",
       "verdict": "PASS",
-      "message": "known_fails matches the checker: ['L6', 'L7', 'L9', 'L10', 'L13', 'L14']"
+      "message": "known_fails matches the checker: ['L7', 'L10']"
     },
     {
       "id": "D12",
       "title": "counts and decisions match report.md",
-      "verdict": "FAIL",
-      "message": "decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.release must be one of: go | conditional | no-go"
+      "verdict": "PASS",
+      "message": "counts and decisions filled and match"
     },
     {
       "id": "D13",
@@ -88,8 +88,8 @@
     {
       "id": "D14",
       "title": "honesty block answered",
-      "verdict": "FAIL",
-      "message": "must be yes or no: no_secrets_or_personal_data"
+      "verdict": "PASS",
+      "message": "honesty block answered"
     }
   ],
   "declared": {
@@ -104,19 +104,15 @@
       "origin": "own",
       "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
     },
-    "commit": "8897f1e",
+    "commit": "6e4e3d0",
     "checker": {
-      "pass": 17,
-      "fail": 6,
+      "pass": 21,
+      "fail": 2,
       "error": 0
     },
     "known_fails": [
-      "L6",
       "L7",
-      "L9",
-      "L10",
-      "L13",
-      "L14"
+      "L10"
     ],
     "counts": {
       "findings": "5",

@@ -1097,10 +1097,6 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 
 | Check | Why it stays |
 | --- | --- |
-| L6 | section 4.1: the problem, located (15+ words); 4.2: the pattern you evaluated (15+ words); 4.3: one decision after **Decision:** - applied or not warranted; 4.3: why, and before / after (20+ words); 4.4: the real output of the checks after the decision |
-| L7 | English-only prohibition regex does not recognize the actual Russian no-edit request. The exact student prompt remains unchanged; no invented English sentence was added. |
-| L9 | section 7.1: yes / no and the evidence for rows 1a, 1b, 1c, 1d, 2a, 2b, 2c, 3a, 3b, 3c, 3d; 7.2: the level as one digit after **Level:**; 7.2: the missing evidence for the next level (10+ words) |
-| L10 | section 8.1: the diff; 8.4: R3 needs six numbers and the evidence; 8.4: R5 needs six numbers and the evidence (+1 more) |
-| L13 | section 9.2: one decision after **Decision:** - GO, CONDITIONAL or NO-GO; 0 words, the task asks for 80-150; name two or more risk IDs from your register |
-| L14 | section 10: 0 words, the task asks for 200-300 |
+| L7 | The English-only regex does not recognize the exact Russian no-edit request. Prompt, unchanged-file snapshots and actual no-edit result are preserved; no invented English addition or checker edit is used. |
+| L10 | R3 is a valid additions-only patch, but the checker requires both removed and added lines. Actual diff and original checker are preserved. |
 
