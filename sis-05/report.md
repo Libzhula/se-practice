@@ -1099,6 +1099,6 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 
 | Check | Why it stays |
 | --- | --- |
-| L7 | The English-only regex does not recognize the exact Russian no-edit request. Prompt, unchanged-file snapshots and actual no-edit result are preserved; no invented English addition or checker edit is used. |
-| L10 | R3 is a valid additions-only patch, but the checker requires both removed and added lines. Actual diff and original checker are preserved. |
+| L7 | English-only regex misses the exact Russian no-edit instruction; actual prompt and unchanged-file evidence are preserved. |
+| L10 | Valid additions-only R3 diff is not recognized because the checker requires removed and added lines; actual diff and checker remain unchanged. |
 
