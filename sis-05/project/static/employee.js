@@ -33,19 +33,32 @@ function message(text, error = false) {
 }
 
 async function api(path, body) {
-  let response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeoutMessage = 'Запрос не завершился вовремя. Действие могло выполниться: обновите состояние перед повтором.';
   try {
-    response = await fetch(path, body === undefined ? {} : {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    });
-  } catch {
-    throw new Error('Нет связи с сервером. Проверьте, запущено ли приложение.');
+    let response;
+    try {
+      response = await fetch(path, body === undefined ? { signal: controller.signal } : {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+    } catch {
+      throw new Error(controller.signal.aborted ? timeoutMessage : 'Нет связи с сервером. Проверьте, запущено ли приложение.');
+    }
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(controller.signal.aborted ? timeoutMessage : 'Сервер вернул неожиданный ответ. Обновите страницу.');
+    }
+    if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
+    return data;
+  } finally {
+    clearTimeout(timeout);
   }
-  let data;
-  try { data = await response.json(); }
-  catch { throw new Error('Сервер вернул неожиданный ответ. Обновите страницу.'); }
-  if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
-  return data;
 }
 
 function rememberDraft() {
