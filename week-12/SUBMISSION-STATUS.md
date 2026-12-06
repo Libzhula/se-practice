@@ -6,4 +6,4 @@ Known FAIL L7: original whole-minute phase timings for both builds were not reco
 
 The prescribed implementation prompt was actually sent after import and is labelled as a later follow-up, not an original pre-build exchange. Original comparison exchange is separately attributed to supplied preparation. Teacher README/checkers are unchanged. The referenced SETUP.md PR-description template was not available in the provided materials.
 
-The student authorized push and PR creation for week-12. Merge and Teams submission are not authorized. AI_USAGE.md signature is still blank; signature permission for SIS 05 has not been reused.
+The student authorized push and PR creation for week-12. Merge and Teams submission are not authorized. Student separately authorized the Week 12 typed signature; AI_USAGE.md now contains Alexandr Vainshtok, dated 2026-12-06.
