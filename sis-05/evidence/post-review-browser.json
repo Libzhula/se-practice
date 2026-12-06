@@ -1,0 +1,12 @@
+{
+  "source_head": "a2216e6b6fffe82928741edb7229085b1b01c3af",
+  "timestamp": "2026-12-06T15:02:22.449Z",
+  "scope": "New post-review smoke test from fresh tracked-file copy; pending GET is intercepted by Playwright, not a measured real network outage.",
+  "results": [
+    "PASS: CLI starts from a fresh copy of tracked project files; database is temporary.",
+    "PASS: overview creates a fictional employee and starts a timer.",
+    "PASS: personal view reads the same active timer, stops it and displays its history.",
+    "PASS: intercepted pending browser GET aborts after 10095 ms; button unlocks; no automatic retry (1 request).",
+    "PASS: browser page errors = 0."
+  ]
+}

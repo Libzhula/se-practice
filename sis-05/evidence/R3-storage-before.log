@@ -1,0 +1,79 @@
+test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... 
+  test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='OperationalError') ... ERROR
+  test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='DatabaseError') ... ERROR
+test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... 
+  test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='OperationalError') ... ERROR
+  test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='DatabaseError') ... ERROR
+
+======================================================================
+ERROR: test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='OperationalError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 39, in test_R3_get_storage_failure_returns_safe_json
+    self.exercise('GET', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 160, in do_GET
+    return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
+                                         ~~~~~~~~~~~~~~~~~^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.OperationalError: internal database details must not be returned
+
+======================================================================
+ERROR: test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='DatabaseError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 39, in test_R3_get_storage_failure_returns_safe_json
+    self.exercise('GET', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 160, in do_GET
+    return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
+                                         ~~~~~~~~~~~~~~~~~^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.DatabaseError: internal database details must not be returned
+
+======================================================================
+ERROR: test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='OperationalError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 44, in test_R3_post_storage_failure_returns_safe_json
+    self.exercise('POST', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 191, in do_POST
+    return self.reply(201, tracker.start(data.get('employee_id'), data.get('description')))
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.OperationalError: internal database details must not be returned
+
+======================================================================
+ERROR: test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='DatabaseError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 44, in test_R3_post_storage_failure_returns_safe_json
+    self.exercise('POST', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 191, in do_POST
+    return self.reply(201, tracker.start(data.get('employee_id'), data.get('description')))
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.DatabaseError: internal database details must not be returned
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (errors=4)

@@ -1,0 +1,3 @@
+Python 3.12.16
+v24.22.3
+The red log omits transient filesystem paths; reported failure text and counts are unchanged. Baseline and final ordinary test runs are preserved as observed. The checker files are instructor originals.

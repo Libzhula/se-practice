@@ -1,0 +1,35 @@
+test_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_reject_noncanonical_dates_before_read) ... FAIL
+test_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_report_query_must_contain_single_from_and_to) ... FAIL
+
+======================================================================
+FAIL: test_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_reject_noncanonical_dates_before_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    app.Tracker.report(tracker, "20261029", "2026-10-29")
+    now = self.now()
+          ^^^^^^^^^^
+    self.fail("invalid input reached the report clock")
+AssertionError: invalid input reached the report clock
+
+======================================================================
+FAIL: test_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_report_query_must_contain_single_from_and_to)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    self.assertEqual(statuses, [400])
+AssertionError: Lists differ: [200] != [400]
+
+First differing element 0:
+200
+400
+
+- [200]
+?  ^
+
++ [400]
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

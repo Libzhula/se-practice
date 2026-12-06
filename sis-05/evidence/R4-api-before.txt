@@ -1,0 +1,38 @@
+FILE: project/static/app.js
+async function api(path, body) {
+  let response;
+  try {
+    response = await fetch(path, body === undefined ? {} : {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error('Нет связи с сервером. Проверьте, запущено ли приложение, и повторите действие.');
+  }
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('Сервер вернул неожиданный ответ. Обновите страницу.');
+  }
+  if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
+  return data;
+}
+
+FILE: project/static/employee.js
+async function api(path, body) {
+  let response;
+  try {
+    response = await fetch(path, body === undefined ? {} : {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error('Нет связи с сервером. Проверьте, запущено ли приложение.');
+  }
+  let data;
+  try { data = await response.json(); }
+  catch { throw new Error('Сервер вернул неожиданный ответ. Обновите страницу.'); }
+  if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
+  return data;
+}

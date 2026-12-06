@@ -1,0 +1,129 @@
+{
+  "ok": true,
+  "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "ERROR": 0
+  },
+  "total": 14,
+  "rows": [
+    {
+      "id": "D1",
+      "title": "schema and assignment",
+      "verdict": "PASS",
+      "message": "schema 1, assignment sis-05"
+    },
+    {
+      "id": "D2",
+      "title": "student.name and student.group",
+      "verdict": "PASS",
+      "message": "name and group filled"
+    },
+    {
+      "id": "D3",
+      "title": "student.student_id",
+      "verdict": "PASS",
+      "message": "student.student_id: 24B070505"
+    },
+    {
+      "id": "D4",
+      "title": "student.github",
+      "verdict": "PASS",
+      "message": "student.github: Libzhula"
+    },
+    {
+      "id": "D5",
+      "title": "assistant.tool",
+      "verdict": "PASS",
+      "message": "assistant.tool: Codex local app (imported ChatGPT preparation separately disclosed)"
+    },
+    {
+      "id": "D6",
+      "title": "assistant.model is an exact model name or not displayed",
+      "verdict": "PASS",
+      "message": "assistant.model: GPT-6"
+    },
+    {
+      "id": "D7",
+      "title": "project: name, language, origin, baseline commit",
+      "verdict": "PASS",
+      "message": "Tempo (python, own) from 4dde655c4804f339c801c3caaff7faaa73ed015f"
+    },
+    {
+      "id": "D8",
+      "title": "checker numbers add up",
+      "verdict": "PASS",
+      "message": "pass + fail + error = 23"
+    },
+    {
+      "id": "D9",
+      "title": "checker numbers match a run made now",
+      "verdict": "PASS",
+      "message": "declared 21/2/0, a run now gives 21/2/0"
+    },
+    {
+      "id": "D10",
+      "title": "checker.commit",
+      "verdict": "PASS",
+      "message": "checker.commit: 2356d8a"
+    },
+    {
+      "id": "D11",
+      "title": "known_fails lists exactly what still fails",
+      "verdict": "PASS",
+      "message": "known_fails matches the checker: ['L7', 'L10']"
+    },
+    {
+      "id": "D12",
+      "title": "counts and decisions match report.md",
+      "verdict": "PASS",
+      "message": "counts and decisions filled and match"
+    },
+    {
+      "id": "D13",
+      "title": "review_findings: three, each naming what it is about",
+      "verdict": "PASS",
+      "message": "3 review findings"
+    },
+    {
+      "id": "D14",
+      "title": "honesty block answered",
+      "verdict": "PASS",
+      "message": "honesty block answered"
+    }
+  ],
+  "declared": {
+    "student_id": "24B070505",
+    "github": "Libzhula",
+    "group": "Monday 16:00-19:00",
+    "tool": "Codex local app (imported ChatGPT preparation separately disclosed)",
+    "model": "GPT-6",
+    "project": {
+      "name": "Tempo",
+      "language": "python",
+      "origin": "own",
+      "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
+    },
+    "commit": "2356d8a",
+    "checker": {
+      "pass": 21,
+      "fail": 2,
+      "error": 0
+    },
+    "known_fails": [
+      "L7",
+      "L10"
+    ],
+    "counts": {
+      "findings": "5",
+      "risks": "5",
+      "risks_confirmed": "4",
+      "exchanges": "3"
+    },
+    "findings": [
+      "R3: Student prioritizes predictable API error handling; SQLite evidence is assistant-run and personally unverified, student later declared confirmed based on supplied evidence, without personal rerun/source inspection.",
+      "R4: Student prioritizes recovery from blocked UI; corrected timeout regression evidence is provided and student later declared confirmed based on supplied evidence, without personal rerun/source inspection.",
+      "R5: Student prioritizes an automatic gate for agent changes; root CI is now configured, hosted execution is NOT RUN, and student later declared confirmed based on supplied evidence, without personal source inspection."
+    ]
+  }
+}

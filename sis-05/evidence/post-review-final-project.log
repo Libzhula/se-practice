@@ -1,0 +1,74 @@
+python3 -m unittest -v
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /style.css HTTP/1.1" 200 -
+ok
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /missing HTTP/1.1" 404 -
+ok
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+ok
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+ok
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
+ok
+test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
+test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
+test_cross_midnight_clips_both_boundaries (test_app.TrackerTests.test_cross_midnight_clips_both_boundaries) ... ok
+test_empty_report_includes_zero_total_employees (test_app.TrackerTests.test_empty_report_includes_zero_total_employees) ... ok
+test_entry_touching_period_boundary_has_no_overlap (test_app.TrackerTests.test_entry_touching_period_boundary_has_no_overlap) ... ok
+test_independent_employee_timers (test_app.TrackerTests.test_independent_employee_timers) ... ok
+test_invalid_input_and_missing_employee (test_app.TrackerTests.test_invalid_input_and_missing_employee) ... ok
+test_invalid_periods (test_app.TrackerTests.test_invalid_periods) ... ok
+test_repeated_start_and_stop (test_app.TrackerTests.test_repeated_start_and_stop) ... ok
+test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_entry_is_clipped_to_period_end) ... ok
+test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
+test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
+test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... ok
+test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.593s
+
+OK
+node test_frontend_timeout.cjs
+✔ R4 app.js: cancels stalled request with understandable feedback (6.875373ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.64097ms)
+✔ R4 app.js: successful request clears its timeout (7.653898ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.86529ms)
+✔ R4 app.js: HTTP error keeps the server message (0.714034ms)
+✔ R4 app.js: UI controls recover after a timed-out action (0.919683ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (1.671198ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (0.723932ms)
+✔ R4 employee.js: successful request clears its timeout (1.769123ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (5.279537ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.580541ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.834853ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.30319
+node --check static/app.js
+node --check static/employee.js

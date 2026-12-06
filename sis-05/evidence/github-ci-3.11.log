@@ -1,0 +1,312 @@
+﻿2026-12-06T15:11:44.7461052Z Current runner version: '2.338.2'
+2026-12-06T15:11:44.7487616Z ##[group]Runner Image Provisioner
+2026-12-06T15:11:44.7488864Z Hosted Compute Agent
+2026-12-06T15:11:44.7489525Z Version: 20261111.635
+2026-12-06T15:11:44.7490167Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T15:11:44.7490959Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T15:11:44.7491639Z Worker ID: {640be461-3bef-474d-9f08-a9a90aa59fda}
+2026-12-06T15:11:44.7492454Z Region: centralus
+2026-12-06T15:11:44.7493027Z Cloud: Azure
+2026-12-06T15:11:44.7493562Z ##[endgroup]
+2026-12-06T15:11:44.7496002Z ##[group]Operating System
+2026-12-06T15:11:44.7496665Z Ubuntu
+2026-12-06T15:11:44.7497219Z 26.04.1
+2026-12-06T15:11:44.7497811Z LTS
+2026-12-06T15:11:44.7498653Z ##[endgroup]
+2026-12-06T15:11:44.7499273Z ##[group]Runner Image
+2026-12-06T15:11:44.7499913Z Image: ubuntu-26.04
+2026-12-06T15:11:44.7500538Z Version: 20261129.15.1
+2026-12-06T15:11:44.7501829Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T15:11:44.7503395Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T15:11:44.7504408Z ##[endgroup]
+2026-12-06T15:11:44.7505555Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T15:11:44.7508086Z Contents: read
+2026-12-06T15:11:44.7508807Z Metadata: read
+2026-12-06T15:11:44.7509470Z ##[endgroup]
+2026-12-06T15:11:44.7511750Z Secret source: Actions
+2026-12-06T15:11:44.7512802Z Cache mode: write
+2026-12-06T15:11:44.7513911Z Prepare workflow directory
+2026-12-06T15:11:44.7928337Z Prepare all required actions
+2026-12-06T15:11:44.7976542Z Getting action download info
+2026-12-06T15:11:45.0385104Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T15:11:45.1307079Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T15:11:45.1883123Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-06T15:11:45.3613845Z Complete job name: project-checks (3.11)
+2026-12-06T15:11:45.4497306Z ##[group]Run actions/checkout@v4
+2026-12-06T15:11:45.4498410Z with:
+2026-12-06T15:11:45.4498930Z   repository: Libzhula/se-practice
+2026-12-06T15:11:45.4502988Z   token: ***
+2026-12-06T15:11:45.4503429Z   ssh-strict: true
+2026-12-06T15:11:45.4503881Z   ssh-user: git
+2026-12-06T15:11:45.4504334Z   persist-credentials: true
+2026-12-06T15:11:45.4504836Z   clean: true
+2026-12-06T15:11:45.4505295Z   sparse-checkout-cone-mode: true
+2026-12-06T15:11:45.4505835Z   fetch-depth: 1
+2026-12-06T15:11:45.4506281Z   fetch-tags: false
+2026-12-06T15:11:45.4506746Z   show-progress: true
+2026-12-06T15:11:45.4507220Z   lfs: false
+2026-12-06T15:11:45.4507649Z   submodules: false
+2026-12-06T15:11:45.4508243Z   set-safe-directory: true
+2026-12-06T15:11:45.4508761Z   allow-unsafe-pr-checkout: false
+2026-12-06T15:11:45.4509566Z ##[endgroup]
+2026-12-06T15:11:45.7013762Z Syncing repository: Libzhula/se-practice
+2026-12-06T15:11:45.7016352Z ##[group]Getting Git version info
+2026-12-06T15:11:45.7017345Z Working directory is '/home/runner/work/se-practice/se-practice'
+2026-12-06T15:11:45.7018732Z [command]/usr/bin/git version
+2026-12-06T15:11:45.7019683Z git version 2.56.1
+2026-12-06T15:11:45.7041419Z ##[endgroup]
+2026-12-06T15:11:45.7057430Z Temporarily overriding HOME='/home/runner/work/_temp/2f2a3cbd-0bc2-49f8-9cb7-557834ebf941' before making global git config changes
+2026-12-06T15:11:45.7059865Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T15:11:45.7062365Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/se-practice/se-practice
+2026-12-06T15:11:45.7149120Z Deleting the contents of '/home/runner/work/se-practice/se-practice'
+2026-12-06T15:11:45.7153087Z ##[group]Initializing the repository
+2026-12-06T15:11:45.7179231Z [command]/usr/bin/git init /home/runner/work/se-practice/se-practice
+2026-12-06T15:11:45.7239376Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T15:11:45.7241854Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T15:11:45.7269173Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T15:11:45.7274719Z hint: call:
+2026-12-06T15:11:45.7275743Z hint:
+2026-12-06T15:11:45.7276856Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T15:11:45.7278323Z hint:
+2026-12-06T15:11:45.7279556Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T15:11:45.7281365Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T15:11:45.7282833Z hint:
+2026-12-06T15:11:45.7284019Z hint: 	git branch -m <name>
+2026-12-06T15:11:45.7285096Z hint:
+2026-12-06T15:11:45.7286333Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T15:11:45.7288829Z Initialized empty Git repository in /home/runner/work/se-practice/se-practice/.git/
+2026-12-06T15:11:45.7292696Z [command]/usr/bin/git remote add origin https://github.com/Libzhula/se-practice
+2026-12-06T15:11:45.7310234Z ##[endgroup]
+2026-12-06T15:11:45.7311587Z ##[group]Disabling automatic garbage collection
+2026-12-06T15:11:45.7316036Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T15:11:45.7351899Z ##[endgroup]
+2026-12-06T15:11:45.7353370Z ##[group]Setting up auth
+2026-12-06T15:11:45.7361064Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T15:11:45.7395035Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T15:11:45.7869075Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T15:11:45.7922178Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T15:11:45.8312610Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T15:11:45.8355097Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T15:11:45.8645205Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T15:11:45.8686204Z ##[endgroup]
+2026-12-06T15:11:45.8687629Z ##[group]Fetching the repository
+2026-12-06T15:11:45.8697739Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +64f891de1eb53b1185bc907c9f68cd66cb9899fd:refs/remotes/origin/sis-05
+2026-12-06T15:11:46.3115651Z From https://github.com/Libzhula/se-practice
+2026-12-06T15:11:46.3117441Z  * [new ref]         64f891de1eb53b1185bc907c9f68cd66cb9899fd -> origin/sis-05
+2026-12-06T15:11:46.3121561Z ##[endgroup]
+2026-12-06T15:11:46.3123217Z ##[group]Determining the checkout info
+2026-12-06T15:11:46.3131594Z ##[endgroup]
+2026-12-06T15:11:46.3133135Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T15:11:46.3186682Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T15:11:46.3219460Z ##[group]Checking out the ref
+2026-12-06T15:11:46.3233636Z [command]/usr/bin/git checkout --progress --force -B sis-05 refs/remotes/origin/sis-05
+2026-12-06T15:11:46.3382736Z Switched to a new branch 'sis-05'
+2026-12-06T15:11:46.3386530Z branch 'sis-05' set up to track 'origin/sis-05'.
+2026-12-06T15:11:46.3394128Z ##[endgroup]
+2026-12-06T15:11:46.3441350Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T15:11:46.3466080Z 64f891de1eb53b1185bc907c9f68cd66cb9899fd
+2026-12-06T15:11:46.3930988Z ##[group]Run actions/setup-python@v5
+2026-12-06T15:11:46.3932278Z with:
+2026-12-06T15:11:46.3933128Z   python-version: 3.11
+2026-12-06T15:11:46.3934106Z   check-latest: false
+2026-12-06T15:11:46.3945396Z   token: ***
+2026-12-06T15:11:46.3946552Z   update-environment: true
+2026-12-06T15:11:46.3947605Z   allow-prereleases: false
+2026-12-06T15:11:46.3948946Z   freethreaded: false
+2026-12-06T15:11:46.3949888Z ##[endgroup]
+2026-12-06T15:11:46.5352081Z ##[group]Installed versions
+2026-12-06T15:11:46.5491158Z (node:2507) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T15:11:46.5495878Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T15:11:46.5498917Z Successfully set up CPython (3.11.18)
+2026-12-06T15:11:46.5501914Z ##[endgroup]
+2026-12-06T15:11:46.5859141Z ##[group]Run actions/setup-node@v4
+2026-12-06T15:11:46.5860246Z with:
+2026-12-06T15:11:46.5861035Z   node-version: 22
+2026-12-06T15:11:46.5861879Z   always-auth: false
+2026-12-06T15:11:46.5862735Z   check-latest: false
+2026-12-06T15:11:46.5873187Z   token: ***
+2026-12-06T15:11:46.5873963Z env:
+2026-12-06T15:11:46.5874939Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:46.5876740Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T15:11:46.5878742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:46.5880301Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:46.5881873Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:46.5883454Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T15:11:46.5884791Z ##[endgroup]
+2026-12-06T15:11:46.7403460Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-06T15:11:46.7408035Z (node:2515) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T15:11:46.7411678Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T15:11:46.7413885Z ##[group]Environment details
+2026-12-06T15:11:47.1426380Z node: v22.23.5
+2026-12-06T15:11:47.1427106Z npm: 10.9.9
+2026-12-06T15:11:47.1427629Z yarn: 1.22.22
+2026-12-06T15:11:47.1429611Z ##[endgroup]
+2026-12-06T15:11:47.1598579Z ##[group]Run make test test-js check-js
+2026-12-06T15:11:47.1599248Z [36;1mmake test test-js check-js[0m
+2026-12-06T15:11:47.1647470Z shell: /usr/bin/bash -e {0}
+2026-12-06T15:11:47.1648322Z env:
+2026-12-06T15:11:47.1648862Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:47.1649595Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T15:11:47.1650335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:47.1651001Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:47.1651667Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T15:11:47.1652344Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T15:11:47.1652945Z ##[endgroup]
+2026-12-06T15:11:47.1768962Z python3 -m unittest -v
+2026-12-06T15:11:47.4862221Z test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET / HTTP/1.1" 200 -
+2026-12-06T15:11:47.4870261Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /employee?id=1 HTTP/1.1" 200 -
+2026-12-06T15:11:47.4878040Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /employee.js HTTP/1.1" 200 -
+2026-12-06T15:11:47.4885385Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /app.js HTTP/1.1" 200 -
+2026-12-06T15:11:47.4893047Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /style.css HTTP/1.1" 200 -
+2026-12-06T15:11:47.4896075Z ok
+2026-12-06T15:11:47.4901971Z test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 415 -
+2026-12-06T15:11:47.4909367Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 400 -
+2026-12-06T15:11:47.4917670Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 400 -
+2026-12-06T15:11:47.4925817Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 400 -
+2026-12-06T15:11:47.4932773Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 403 -
+2026-12-06T15:11:47.4940331Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/report?from=oops HTTP/1.1" 400 -
+2026-12-06T15:11:47.4946702Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /missing HTTP/1.1" 404 -
+2026-12-06T15:11:47.4951569Z ok
+2026-12-06T15:11:47.4974081Z test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 201 -
+2026-12-06T15:11:47.4995609Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/start HTTP/1.1" 201 -
+2026-12-06T15:11:47.5007043Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/start HTTP/1.1" 409 -
+2026-12-06T15:11:47.5027346Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/stop HTTP/1.1" 200 -
+2026-12-06T15:11:47.5038692Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+2026-12-06T15:11:47.5040866Z ok
+2026-12-06T15:11:47.5062851Z test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/employees HTTP/1.1" 201 -
+2026-12-06T15:11:47.5083012Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/start HTTP/1.1" 201 -
+2026-12-06T15:11:47.5094012Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/state HTTP/1.1" 200 -
+2026-12-06T15:11:47.5105355Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+2026-12-06T15:11:47.5126397Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "POST /api/stop HTTP/1.1" 200 -
+2026-12-06T15:11:47.5137181Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/state HTTP/1.1" 200 -
+2026-12-06T15:11:47.5148843Z 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+2026-12-06T15:11:47.5151282Z ok
+2026-12-06T15:11:47.5160573Z test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 15:11:47] "GET /api/state HTTP/1.1" 200 -
+2026-12-06T15:11:47.5163091Z ok
+2026-12-06T15:11:48.0273674Z test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
+2026-12-06T15:11:48.0456278Z test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
+2026-12-06T15:11:48.0574568Z test_cross_midnight_clips_both_boundaries (test_app.TrackerTests.test_cross_midnight_clips_both_boundaries) ... ok
+2026-12-06T15:11:48.0656784Z test_empty_report_includes_zero_total_employees (test_app.TrackerTests.test_empty_report_includes_zero_total_employees) ... ok
+2026-12-06T15:11:48.0763022Z test_entry_touching_period_boundary_has_no_overlap (test_app.TrackerTests.test_entry_touching_period_boundary_has_no_overlap) ... ok
+2026-12-06T15:11:48.0928015Z test_independent_employee_timers (test_app.TrackerTests.test_independent_employee_timers) ... ok
+2026-12-06T15:11:48.1006854Z test_invalid_input_and_missing_employee (test_app.TrackerTests.test_invalid_input_and_missing_employee) ... ok
+2026-12-06T15:11:48.1073512Z test_invalid_periods (test_app.TrackerTests.test_invalid_periods) ... ok
+2026-12-06T15:11:48.1193059Z test_repeated_start_and_stop (test_app.TrackerTests.test_repeated_start_and_stop) ... ok
+2026-12-06T15:11:48.1280391Z test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_entry_is_clipped_to_period_end) ... ok
+2026-12-06T15:11:48.1380403Z test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
+2026-12-06T15:11:48.1382537Z test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
+2026-12-06T15:11:48.1389759Z test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
+2026-12-06T15:11:48.1391100Z test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... ok
+2026-12-06T15:11:48.1392408Z test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... ok
+2026-12-06T15:11:48.1393469Z 
+2026-12-06T15:11:48.1393739Z ----------------------------------------------------------------------
+2026-12-06T15:11:48.1394155Z Ran 20 tests in 0.667s
+2026-12-06T15:11:48.1394315Z 
+2026-12-06T15:11:48.1394408Z OK
+2026-12-06T15:11:48.1507767Z node test_frontend_timeout.cjs
+2026-12-06T15:11:48.2019594Z TAP version 13
+2026-12-06T15:11:48.2037332Z # Subtest: R4 app.js: cancels stalled request with understandable feedback
+2026-12-06T15:11:48.2042588Z ok 1 - R4 app.js: cancels stalled request with understandable feedback
+2026-12-06T15:11:48.2043222Z   ---
+2026-12-06T15:11:48.2043566Z   duration_ms: 2.744756
+2026-12-06T15:11:48.2043951Z   type: 'test'
+2026-12-06T15:11:48.2044183Z   ...
+2026-12-06T15:11:48.2045516Z # Subtest: R4 app.js: timed-out POST is never retried automatically
+2026-12-06T15:11:48.2047424Z ok 2 - R4 app.js: timed-out POST is never retried automatically
+2026-12-06T15:11:48.2048183Z   ---
+2026-12-06T15:11:48.2048530Z   duration_ms: 1.620332
+2026-12-06T15:11:48.2048906Z   type: 'test'
+2026-12-06T15:11:48.2049152Z   ...
+2026-12-06T15:11:48.2049760Z # Subtest: R4 app.js: successful request clears its timeout
+2026-12-06T15:11:48.2051863Z ok 3 - R4 app.js: successful request clears its timeout
+2026-12-06T15:11:48.2052947Z   ---
+2026-12-06T15:11:48.2053329Z   duration_ms: 1.369282
+2026-12-06T15:11:48.2053709Z   type: 'test'
+2026-12-06T15:11:48.2054034Z   ...
+2026-12-06T15:11:48.2054868Z # Subtest: R4 app.js: malformed JSON keeps existing error feedback
+2026-12-06T15:11:48.2056093Z ok 4 - R4 app.js: malformed JSON keeps existing error feedback
+2026-12-06T15:11:48.2056664Z   ---
+2026-12-06T15:11:48.2057003Z   duration_ms: 0.94558
+2026-12-06T15:11:48.2057371Z   type: 'test'
+2026-12-06T15:11:48.2057620Z   ...
+2026-12-06T15:11:48.2058321Z # Subtest: R4 app.js: HTTP error keeps the server message
+2026-12-06T15:11:48.2059362Z ok 5 - R4 app.js: HTTP error keeps the server message
+2026-12-06T15:11:48.2059893Z   ---
+2026-12-06T15:11:48.2060574Z   duration_ms: 0.804887
+2026-12-06T15:11:48.2060997Z   type: 'test'
+2026-12-06T15:11:48.2061335Z   ...
+2026-12-06T15:11:48.2061929Z # Subtest: R4 app.js: UI controls recover after a timed-out action
+2026-12-06T15:11:48.2063332Z ok 6 - R4 app.js: UI controls recover after a timed-out action
+2026-12-06T15:11:48.2063888Z   ---
+2026-12-06T15:11:48.2064214Z   duration_ms: 1.252755
+2026-12-06T15:11:48.2064578Z   type: 'test'
+2026-12-06T15:11:48.2064895Z   ...
+2026-12-06T15:11:48.2065780Z # Subtest: R4 employee.js: cancels stalled request with understandable feedback
+2026-12-06T15:11:48.2069875Z ok 7 - R4 employee.js: cancels stalled request with understandable feedback
+2026-12-06T15:11:48.2070679Z   ---
+2026-12-06T15:11:48.2071045Z   duration_ms: 1.716161
+2026-12-06T15:11:48.2071427Z   type: 'test'
+2026-12-06T15:11:48.2071881Z   ...
+2026-12-06T15:11:48.2072575Z # Subtest: R4 employee.js: timed-out POST is never retried automatically
+2026-12-06T15:11:48.2073673Z ok 8 - R4 employee.js: timed-out POST is never retried automatically
+2026-12-06T15:11:48.2074386Z   ---
+2026-12-06T15:11:48.2074763Z   duration_ms: 0.824964
+2026-12-06T15:11:48.2075246Z   type: 'test'
+2026-12-06T15:11:48.2075610Z   ...
+2026-12-06T15:11:48.2076289Z # Subtest: R4 employee.js: successful request clears its timeout
+2026-12-06T15:11:48.2077256Z ok 9 - R4 employee.js: successful request clears its timeout
+2026-12-06T15:11:48.2078159Z   ---
+2026-12-06T15:11:48.2078530Z   duration_ms: 0.816698
+2026-12-06T15:11:48.2078908Z   type: 'test'
+2026-12-06T15:11:48.2079233Z   ...
+2026-12-06T15:11:48.2084570Z # Subtest: R4 employee.js: malformed JSON keeps existing error feedback
+2026-12-06T15:11:48.2085660Z ok 10 - R4 employee.js: malformed JSON keeps existing error feedback
+2026-12-06T15:11:48.2086288Z   ---
+2026-12-06T15:11:48.2086631Z   duration_ms: 0.906627
+2026-12-06T15:11:48.2087011Z   type: 'test'
+2026-12-06T15:11:48.2087334Z   ...
+2026-12-06T15:11:48.2088090Z # Subtest: R4 employee.js: HTTP error keeps the server message
+2026-12-06T15:11:48.2089243Z ok 11 - R4 employee.js: HTTP error keeps the server message
+2026-12-06T15:11:48.2089799Z   ---
+2026-12-06T15:11:48.2090126Z   duration_ms: 0.650397
+2026-12-06T15:11:48.2090500Z   type: 'test'
+2026-12-06T15:11:48.2090823Z   ...
+2026-12-06T15:11:48.2091486Z # Subtest: R4 employee.js: UI controls recover after a timed-out action
+2026-12-06T15:11:48.2092413Z ok 12 - R4 employee.js: UI controls recover after a timed-out action
+2026-12-06T15:11:48.2093007Z   ---
+2026-12-06T15:11:48.2093334Z   duration_ms: 0.943876
+2026-12-06T15:11:48.2093705Z   type: 'test'
+2026-12-06T15:11:48.2094025Z   ...
+2026-12-06T15:11:48.2101161Z 1..12
+2026-12-06T15:11:48.2101640Z # tests 12
+2026-12-06T15:11:48.2102130Z # suites 0
+2026-12-06T15:11:48.2102656Z # pass 12
+2026-12-06T15:11:48.2103242Z # fail 0
+2026-12-06T15:11:48.2103672Z # cancelled 0
+2026-12-06T15:11:48.2104153Z # skipped 0
+2026-12-06T15:11:48.2104664Z # todo 0
+2026-12-06T15:11:48.2105226Z # duration_ms 28.508909
+2026-12-06T15:11:48.2170964Z node --check static/app.js
+2026-12-06T15:11:48.2403293Z node --check static/employee.js
+2026-12-06T15:11:48.2729740Z Post job cleanup.
+2026-12-06T15:11:48.3956403Z (node:2602) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T15:11:48.3957279Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T15:11:48.4151896Z Post job cleanup.
+2026-12-06T15:11:48.5526809Z (node:2610) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T15:11:48.5528391Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T15:11:48.5721302Z Post job cleanup.
+2026-12-06T15:11:48.6641399Z [command]/usr/bin/git version
+2026-12-06T15:11:48.6689952Z git version 2.56.1
+2026-12-06T15:11:48.6736073Z Temporarily overriding HOME='/home/runner/work/_temp/57e100ef-8b4a-4355-ad1b-912c86f23505' before making global git config changes
+2026-12-06T15:11:48.6737810Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T15:11:48.6742566Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/se-practice/se-practice
+2026-12-06T15:11:48.6787387Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T15:11:48.6825040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T15:11:48.7145047Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T15:11:48.7172198Z http.https://github.com/.extraheader
+2026-12-06T15:11:48.7184995Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T15:11:48.7230433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T15:11:48.7570165Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T15:11:48.7597833Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T15:11:48.8018793Z Cleaning up orphan processes
+2026-12-06T15:11:48.8430241Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

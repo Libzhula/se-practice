@@ -1,0 +1,9 @@
+{
+  "before_source_commit": "c70ff181cc934e385ed454a4097308ac9dcb1030",
+  "before_run_directory": "/tmp/tempo-r4-red-yps01cjo",
+  "test_command": "node test_frontend_timeout.cjs",
+  "test_fixture_correction": "Added inert setAttribute/removeAttribute DOM methods to button stub. Initial harness logs retained separately; the corrected harness then ran on the unchanged Git source and current fixed source.",
+  "before_result": "4 pass, 8 fail, no harness unhandled rejection",
+  "after_result": "12 pass, 0 fail",
+  "timing_scope": "Timeout callbacks are controlled in tests; this is not a real 10-second network outage measurement."
+}

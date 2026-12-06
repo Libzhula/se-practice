@@ -1,0 +1,42 @@
+✔ R4 app.js: cancels stalled request with understandable feedback (2.62169ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.592368ms)
+✔ R4 app.js: successful request clears its timeout (1.248346ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.816748ms)
+✔ R4 app.js: HTTP error keeps the server message (0.753297ms)
+✖ R4 app.js: UI controls recover after a timed-out action (1.18141ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (0.892292ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (1.54063ms)
+✔ R4 employee.js: successful request clears its timeout (0.718622ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (0.714525ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.578486ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.88076ms)
+ℹ Error: Test "R4 app.js: UI controls recover after a timed-out action" at test_frontend_timeout.cjs:75:3 generated asynchronous activity after the test ended. This activity created the error "TypeError: button.setAttribute is not a function" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.464236
+
+✖ failing tests:
+
+test at test_frontend_timeout.cjs:75:3
+✖ R4 app.js: UI controls recover after a timed-out action (1.18141ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_frontend_timeout.cjs:89:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

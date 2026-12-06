@@ -1,0 +1,8 @@
+{
+  "source": "Provided Downloads archive, compared byte for byte; not fetched externally",
+  "unchanged": {
+    "README.md": "8f5aba267ad1090ec7cf62e6921bf80a7ebca8c6f855977b915f68cbdaf2aad3",
+    "tests/check_sis.py": "e552601d80525bcd2ecd9231853b563e813095df75786388ed5c7c60328af097",
+    "tests/validate_submission.py": "fbb97422a020828dd3f7f63b0facea60d65a21c70651873e19e394e1d30275a9"
+  }
+}

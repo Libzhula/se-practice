@@ -1,0 +1,168 @@
+✖ R4 app.js: cancels stalled request with understandable feedback (2.424726ms)
+✖ R4 app.js: timed-out POST is never retried automatically (1.330001ms)
+✖ R4 app.js: successful request clears its timeout (1.433888ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (1.010245ms)
+✔ R4 app.js: HTTP error keeps the server message (0.749982ms)
+✖ R4 app.js: UI controls recover after a timed-out action (0.830093ms)
+✖ R4 employee.js: cancels stalled request with understandable feedback (1.395996ms)
+✖ R4 employee.js: timed-out POST is never retried automatically (0.6172ms)
+✖ R4 employee.js: successful request clears its timeout (0.686631ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (0.721938ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.677715ms)
+✖ R4 employee.js: UI controls recover after a timed-out action (0.858256ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 4
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.5411
+
+✖ failing tests:
+
+test at test_frontend_timeout.cjs:39:3
+✖ R4 app.js: cancels stalled request with understandable feedback (2.424726ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:42:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:47:3
+✖ R4 app.js: timed-out POST is never retried automatically (1.330001ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:50:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:57:3
+✖ R4 app.js: successful request clears its timeout (1.433888ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:75:3
+✖ R4 app.js: UI controls recover after a timed-out action (0.830093ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:89:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:39:3
+✖ R4 employee.js: cancels stalled request with understandable feedback (1.395996ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:42:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:47:3
+✖ R4 employee.js: timed-out POST is never retried automatically (0.6172ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:50:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:57:3
+✖ R4 employee.js: successful request clears its timeout (0.686631ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:75:3
+✖ R4 employee.js: UI controls recover after a timed-out action (0.858256ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:89:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

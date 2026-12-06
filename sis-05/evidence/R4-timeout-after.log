@@ -1,0 +1,20 @@
+✔ R4 app.js: cancels stalled request with understandable feedback (2.468148ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.460058ms)
+✔ R4 app.js: successful request clears its timeout (1.157413ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.718111ms)
+✔ R4 app.js: HTTP error keeps the server message (0.843809ms)
+✔ R4 app.js: UI controls recover after a timed-out action (0.92311ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (1.476179ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (0.658788ms)
+✔ R4 employee.js: successful request clears its timeout (4.149106ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (0.658779ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.569429ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.773476ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21.561983
