@@ -9,7 +9,7 @@ PASS   D6   assistant.model is an exact model name or not displayed  assistant.m
 PASS   D7   project: name, language, origin, baseline commit         Tempo (python, own) from 4dde655c4804f339c801c3caaff7faaa73ed015f
 PASS   D8   checker numbers add up                                   pass + fail + error = 23
 PASS   D9   checker numbers match a run made now                     declared 12/11/0, a run now gives 12/11/0
-PASS   D10  checker.commit                                           checker.commit: 1ea5372
+PASS   D10  checker.commit                                           checker.commit: e13dc17
 PASS   D11  known_fails lists exactly what still fails               known_fails matches the checker: ['L3', 'L4', 'L6', 'L7', 'L8', 'L9', 'L10', 'L12', 'L13', 'L14', 'L15']
 FAIL   D12  counts and decisions match report.md                     decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.top_two must be a list of two risk IDs, e.g. [R1, R3]; decision.release must be one of: go | conditional | no-go
 FAIL   D13  review_findings: three, each naming what it is about     review_findings needs 3 or more lines, each naming a risk ID, an AC, a readiness row or a file (found 0, 0 too thin)

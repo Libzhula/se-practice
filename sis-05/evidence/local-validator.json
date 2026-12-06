@@ -65,7 +65,7 @@
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: 1ea5372"
+      "message": "checker.commit: e13dc17"
     },
     {
       "id": "D11",
@@ -104,7 +104,7 @@
       "origin": "own",
       "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
     },
-    "commit": "1ea5372",
+    "commit": "e13dc17",
     "checker": {
       "pass": 12,
       "fail": 11,
