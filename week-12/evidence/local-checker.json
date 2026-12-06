@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 12,
-    "FAIL": 6,
+    "PASS": 17,
+    "FAIL": 1,
     "ERROR": 0
   },
   "total": 18,
@@ -64,8 +64,8 @@
     {
       "id": "L4",
       "title": "report 4: three parts in app/ files, run commands, the prompt as sent, files decided",
-      "verdict": "FAIL",
-      "message": "section 4.4: every changed file with accept / modify / reject and why"
+      "verdict": "PASS",
+      "message": "three parts located, the prompt as sent, 9 file(s) decided"
     },
     {
       "id": "L5",
@@ -76,14 +76,14 @@
     {
       "id": "L6",
       "title": "report 6: T1-T8 on both sides, expected as in the README, honest verdicts",
-      "verdict": "FAIL",
-      "message": "section 6: T1: code verdict, low-code verdict; T2: code verdict, low-code verdict; T3: code verdict, low-code verdict (+5 more)"
+      "verdict": "PASS",
+      "message": "T1-T8 on both sides; code 8/8, low-code 8/8 PASS"
     },
     {
       "id": "L7",
       "title": "report 7: minutes per phase, counts as in 6, review and versioning, measured and impression",
       "verdict": "FAIL",
-      "message": "section 7.1: whole minutes for both builds in setup; 7.1: whole minutes for both builds in implementation; 7.1: whole minutes for both builds in debugging (+3 more)"
+      "message": "section 7.1: whole minutes for both builds in setup; 7.1: whole minutes for both builds in implementation; 7.1: whole minutes for both builds in debugging (+1 more)"
     },
     {
       "id": "L8",
@@ -100,34 +100,34 @@
     {
       "id": "L10",
       "title": "report 9.2-9.3: the comparison prompt as sent, the answer, 3+ claims labelled",
-      "verdict": "FAIL",
-      "message": "section 9.3: 3+ claims with what you checked and a label (found 0)"
+      "verdict": "PASS",
+      "message": "prompt as sent, answer pasted, 3 claims labelled"
     },
     {
       "id": "L11",
       "title": "report 9.4: the recommendation, 40+ words",
-      "verdict": "FAIL",
-      "message": "section 9.4: one answer after **Recommended:** - code-based or low-code; why, 40+ words (found 0)"
+      "verdict": "PASS",
+      "message": "code-based recommended, 70 words"
     },
     {
       "id": "L12",
       "title": "report 10: the reflection, 80-150 words, naming a test case",
-      "verdict": "FAIL",
-      "message": "section 10: 0 words, the task asks for 80-150; name at least one test case (T1-T8)"
+      "verdict": "PASS",
+      "message": "97 words, a test case named"
     }
   ],
   "measured": {
     "app_files": 8,
     "starting_point": "new",
     "baseline_commit": "39dc265797473a5a8361c7a1a5c700c2ff30a763",
-    "cases": 0,
-    "code_pass": 0,
-    "lowcode_pass": 0,
+    "cases": 8,
+    "code_pass": 8,
+    "lowcode_pass": 8,
     "lowcode_simulated": 0,
     "code_failing": [],
     "minutes": {},
-    "claims_checked": 0,
-    "recommended": null,
-    "reflection_words": 0
+    "claims_checked": 3,
+    "recommended": "code-based",
+    "reflection_words": 97
   }
 }

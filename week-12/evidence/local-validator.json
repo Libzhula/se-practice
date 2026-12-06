@@ -1,8 +1,8 @@
 {
-  "ok": false,
+  "ok": true,
   "counts": {
-    "PASS": 12,
-    "FAIL": 2,
+    "PASS": 14,
+    "FAIL": 0,
     "ERROR": 0
   },
   "total": 14,
@@ -59,31 +59,31 @@
       "id": "D9",
       "title": "checker numbers match a run made now",
       "verdict": "PASS",
-      "message": "declared 12/6/0, a run now gives 12/6/0"
+      "message": "declared 17/1/0, a run now gives 17/1/0"
     },
     {
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: fcd36a2"
+      "message": "checker.commit: ce18976"
     },
     {
       "id": "D11",
       "title": "known_fails lists exactly what still fails",
       "verdict": "PASS",
-      "message": "known_fails matches the checker: ['L4', 'L6', 'L7', 'L10', 'L11', 'L12']"
+      "message": "known_fails matches the checker: ['L7']"
     },
     {
       "id": "D12",
       "title": "counts and the recommendation match lab-report.md",
-      "verdict": "FAIL",
-      "message": "decision.recommended must be one of: code-based | low-code"
+      "verdict": "PASS",
+      "message": "counts and the recommendation match"
     },
     {
       "id": "D13",
       "title": "review_findings: three, each naming what it is about",
-      "verdict": "FAIL",
-      "message": "review_findings needs 3 or more lines, each naming a test case, an SC, a reason code or a file (found 0, 0 too thin)"
+      "verdict": "PASS",
+      "message": "3 review findings"
     },
     {
       "id": "D14",
@@ -104,26 +104,25 @@
       "lowcode_builder": "LibreOffice Calc",
       "lowcode_plan": "free (local LibreOffice desktop)"
     },
-    "commit": "fcd36a2",
+    "commit": "ce18976",
     "checker": {
-      "pass": 12,
-      "fail": 6,
+      "pass": 17,
+      "fail": 1,
       "error": 0
     },
     "known_fails": [
-      "L4",
-      "L6",
-      "L7",
-      "L10",
-      "L11",
-      "L12"
+      "L7"
     ],
     "counts": {
-      "code_pass": "0",
-      "lowcode_pass": "0",
+      "code_pass": "8",
+      "lowcode_pass": "8",
       "lowcode_simulated": "0",
-      "claims_checked": "0"
+      "claims_checked": "3"
     },
-    "findings": []
+    "findings": [
+      "T7 and T8: student confirms matching adjacent-slot results and unchanged bookings from the supplied expected/observed table; tests were not personally rerun.",
+      "lowcode/smart-campus-calc.ods: absence of sheet protection is confirmed from package inspection; actual editing-induced failure remains plausible and was not reproduced.",
+      "app/README.md: only Chromium and Calc were exercised; lack of Excel or Sheets verification is confirmed and does not imply incompatibility."
+    ]
   }
 }

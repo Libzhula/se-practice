@@ -350,12 +350,7 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 
 | Check | Why it stays |
 | --- | --- |
-| L4 | section 4.4: every changed file with accept / modify / reject and why |
-| L6 | section 6: T1: code verdict, low-code verdict; T2: code verdict, low-code verdict; T3: code verdict, low-code verdict (+5 more) |
-| L7 | section 7.1: whole minutes for both builds in setup; 7.1: whole minutes for both builds in implementation; 7.1: whole minutes for both builds in debugging (+3 more) |
-| L10 | section 9.3: 3+ claims with what you checked and a label (found 0) |
-| L11 | section 9.4: one answer after **Recommended:** - code-based or low-code; why, 40+ words (found 0) |
-| L12 | section 10: 0 words, the task asks for 80-150; name at least one test case (T1-T8) |
+| L7 | Original setup/implementation/debugging/testing phase timings for both builds were not recorded. Repeat verification seconds are preserved separately and are not substituted for development time; no speed ranking is claimed. |
 
 ## 10. Reflection
 
