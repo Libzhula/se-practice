@@ -6,6 +6,8 @@
 
 Local reconstruction and repeated verification by Codex on 2026-12-06. Not the original development timeline or student personal analysis. Prepared implementations will be imported after this contract commit.
 
+Student final decisions, recommendation and reflection were supplied in chat and copied verbatim or mapped faithfully into the tables. The student compared provided results, did not rerun tests and did not inspect each file separately.
+
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
 
@@ -138,19 +140,21 @@ Exact logs: evidence/implementation-followup-node.log and implementation-followu
 
 ### 4.4 Every changed file, decided
 
-**Decision:** `accept`, `modify` or `reject`.
+Student accepted the proposed accept/modify decisions and their reasons, based on supplied results, without inspecting each file separately. No reject decision was requested. Exact student statement: evidence/student-final-decisions.md.
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| app/index.html | Imported prepared implementation; inspect actual source/diff. | | |
-| app/styles.css | Imported prepared implementation; inspect actual source/diff. | | |
-| app/main.js | Imported prepared implementation; inspect actual source/diff. | | |
-| app/availability.js | Imported prepared implementation; inspect actual source/diff. | | |
-| app/validation.js | Imported prepared implementation; inspect actual source/diff. | | |
-| app/availability.test.js | Imported suite; later strengthened T8 to all T1–T7 and added rule-priority/end-of-day boundaries. 13 tests now pass. | | |
-| app/baseline.html | Imported prepared implementation; inspect actual source/diff. | | |
-| package.json | Imported prepared implementation; inspect actual source/diff. | | |
-| app/README.md | Added exact run/test commands, module responsibilities and limitations in the actual prescribed-prompt follow-up. | | |
+| app/index.html | Form controls and decision/reason/message output. | accept | Required inputs and output were exercised in Chromium. |
+| app/styles.css | Responsive visual layout. | accept | Desktop/narrow checks found no horizontal overflow. |
+| app/main.js | UI input and plain-text rendering. | accept | Presentation stays separate from deterministic rules. |
+| app/availability.js | Fixed fictional fixtures and ordered availability result. | accept | T1–T8 match, including strict adjacency and unchanged bookings. |
+| app/validation.js | Time, duration and ordered input validation. | accept | Contract validation and priority tests pass. |
+| app/availability.test.js | 13 tests, stronger full-sequence T8 and boundary/priority cases. | accept | Actual suite passes; no simulated result is counted as a shared acceptance pass. |
+| app/baseline.html | Label auxiliary empty-page reconstruction explicitly. | modify | Avoid implying original development chronology; wording now corrected. |
+| package.json | ES modules and built-in Node test script; no app dependencies. | accept | Minimal configuration for the actual implementation. |
+| app/README.md | Commands, structure and limitations. | accept | Documents actual local run/test commands and scope. |
+
+Additional low-code decisions: accept native ODS and formulas.txt for the local demo with editable-cell limitations; modify lowcode/README.md to distinguish the genuine later UI screenshot from the historical print rendering. That documentation fix is now applied.
 
 ### 4.5 Desktop and narrow screens
 
@@ -207,19 +211,19 @@ Codex opened the real ODS in GUI Calc and changed B5:B8 sequentially in one docu
 
 ## 6. Task 5 — the identical tests
 
-**Input** and **Expected** were frozen in local commit 0979eaf before either prepared build was transferred. Observed outputs below are the repeated local verification; student verdict cells intentionally remain blank. **Verdict:**
+**Input** and **Expected** were frozen in local commit 0979eaf before either prepared build was transferred. Observed outputs below are the repeated local verification; student supplied PASS verdicts after comparing expected/observed values in the provided table; tests were not personally rerun. **Verdict:**
 `PASS`, `FAIL`, `SIMULATED` or `NOT RUN`.
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · available | available |  | available |  |
-| T2 | 10:30, 60 min | Unavailable · overlap | overlap |  | overlap |  |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · room_blocked | room_blocked |  | room_blocked |  |
-| T4 | 11:30, 0 min | validation error · invalid_time | invalid_time |  | invalid_time |  |
-| T5 | 11:30, 121 min | validation error · too_long | too_long |  | too_long |  |
-| T6 | 08:00, 30 min | validation error · past_time | past_time |  | past_time |  |
-| T7 | 13:00, 60 min, ends when B2 starts | Available · available | available |  | available |  |
-| T8 | run T1–T7, then inspect the bookings | still exactly B1 and B2 · unchanged | unchanged |  | unchanged |  |
+| T1 | 11:30, 60 min | Available · available | available | PASS | available | PASS |
+| T2 | 10:30, 60 min | Unavailable · overlap | overlap | PASS | overlap | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · room_blocked | room_blocked | PASS | room_blocked | PASS |
+| T4 | 11:30, 0 min | validation error · invalid_time | invalid_time | PASS | invalid_time | PASS |
+| T5 | 11:30, 121 min | validation error · too_long | too_long | PASS | too_long | PASS |
+| T6 | 08:00, 30 min | validation error · past_time | past_time | PASS | past_time | PASS |
+| T7 | 13:00, 60 min, ends when B2 starts | Available · available | available | PASS | available | PASS |
+| T8 | run T1–T7, then inspect the bookings | still exactly B1 and B2 · unchanged | unchanged | PASS | unchanged | PASS |
 
 ---
 
@@ -242,8 +246,10 @@ Whole minutes, timed as you went.
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | 0/8 student verdicts; 8/8 output matches observed | 0/8 student verdicts; 8/8 output matches observed |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 | 0 |
+
+Counts above mean no observed unresolved mismatches in the fixed T1–T8 contract, not proof that all defects are absent. Workbook edit permissions remain a security limitation; portability is untested.
 
 ### 7.3 Review, export and version control
 
@@ -255,14 +261,12 @@ Whole minutes, timed as you went.
 
 ### 7.4 Measured or impression
 
-**Kind:** `measured` or `impression`. At least one of each.
+Student preference and measured observations are kept separate. No build-speed advantage is inferred.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
-
----
+| Both implementations produced matching expected results for all eight shared cases; raw outputs are in implementation-followup-browser.log and local-calc/results.json. | measured |
+| «считаю код более удобным для дальнейшей разработки» — student preference, based on testing, version control and separation rather than a measured maintenance or scaling benchmark. | impression |
 
 ## 8. Task 7 — the security review
 
@@ -290,7 +294,7 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | 0/8 student verdicts pending | 0/8 student verdicts pending | All 8 outputs matched in actual repeated local browser and single-document Calc runs; evidence/local-browser-week12.log and evidence/local-calc/results.json. |
+| Functional tests | 8/8 | 8/8 | All 8 outputs matched in actual repeated local browser and single-document Calc runs; evidence/local-browser-week12.log and evidence/local-calc/results.json. |
 | Build and repair time | not measured | not measured | There is no valid initial timing comparison. |
 | Customization | HTML/CSS and JavaScript | Form layout and cell formulas | Compare app/ and lowcode/formulas.txt. |
 | Security controls | Local-only app, text output | Local file, formulas editable | Code rendering review and unprotected editable sheet. |
@@ -324,19 +328,21 @@ The answer, unedited:
 
 ### 9.3 Its claims, checked
 
-**Label:** `confirmed`, `plausible` or `unsupported`.
+Student classifications are based on supplied evidence, not a personal rerun or per-file inspection. The workbook claim is split by scope within its evidence cell to preserve the student distinction.
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| The rules agree at the tested boundaries. | Open evidence/local-browser-week12.log and evidence/local-calc/results.json, personally check T7 and T8. | |
-| Workbook edits could alter fixed data. | Inspect sheet protection in lowcode/smart-campus-calc.ods; personally verify on a disposable copy. | |
-| Portability beyond the tested environments is unknown. | Only Chromium and Calc evidence exists; no Excel or Sheets run. Classify this actual uncertainty yourself; do not confuse it with a claim of compatibility. | |
+| The rules agree at the tested boundaries. | Student compared the supplied expected/observed table: T1–T8 match, including adjacency T7 and unchanged bookings T8. Scope is these eight cases only. | confirmed |
+| Workbook edits could alter fixed data. | Student accepts confirmed absence of sheet protection from ODS inspection; an actual editing-induced failure was not exercised, so that consequence remains plausible. | plausible |
+| Portability beyond the tested environments is unknown. | Evidence covers Chromium and Calc only; Excel/Sheets verification is absent. This confirms missing evidence, not incompatibility. | confirmed |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+<!-- Write below this line -->
+
+Выбираю code-based реализацию. Несмотря на одинаковые результаты обеих реализаций в T1–T8, считаю код более удобным для дальнейшей разработки. Он позволяет автоматизировать тестирование, отслеживать изменения через Git и отделять бизнес-логику от интерфейса. Также браузерное приложение не требует конкретного редактора электронных таблиц. Low-code подход подходит для быстрого создания локальных инструментов, но в данном случае я предпочитаю проверяемость и возможности дальнейшего развития. Сравнивать скорость разработки объективно не могу из-за отсутствия первоначальных замеров.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -353,12 +359,10 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 
 ## 10. Reflection
 
-<!-- 80-150 words, in your own words, without the assistant: what the AI produced, what it got
-     wrong, and what you verified yourself. Name at least one test case (T1...).
-     Worthless: "Low-code was easier but code is more flexible. AI helped a lot."
-     Worth everything: "The builder's AI wrote the overlap rule with <=, so T7 (13:00, 60 min) came
-     back Unavailable; I fixed the expression to <. The comparison answer said the builder 'encrypts
-     all data', which I marked unsupported: nothing on the free plan's settings page says so. Setup
-     took 34 minutes against 6." -->
+<!-- Student-authored text, copied verbatim. -->
 
 <!-- Write your reflection below this line -->
+
+В рамках работы я делегировал AI создание двух реализаций приложения, подготовку тестов и сравнение результатов. Наиболее полезным считаю автоматизированную проверку одинаковых бизнес-правил в разных средах. Например, в T7 обе реализации корректно обработали соседние интервалы без пересечения, а T8 показал неизменность существующих bookings.
+
+Самостоятельно я сверил ожидаемые и фактические результаты в предоставленной таблице, но не повторял запуск тестов и не проверял каждый файл отдельно. Слабым местом считаю отсутствие проверки совместимости workbook с другими редакторами и отсутствие исходных замеров времени разработки. В дальнейшем предпочел бы заранее определить критерии приемки и автоматизировать их проверку, чтобы сравнение реализаций было более объективным.

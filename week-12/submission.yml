@@ -35,7 +35,7 @@ counts:
   claims_checked: 0
 
 decision:
-  recommended:         # code-based | low-code   from §9.4
+  recommended: code-based
 
 checker:
   # Numbers from YOUR last run of: python tests/check_comparison.py
@@ -50,13 +50,9 @@ checker:
   known_fails: [L4, L6, L7, L10, L11, L12]
 
 review_findings:
-  # Three or more facts the comparison taught you. One line each, and each one names what it is
-  # about: a test case (T1-T8), a criterion (SC1-SC6), a reason code, or a file.
-  # Worthless:        "Low-code was easier but less flexible"
-  # Worth everything: "T8: the builder appended every check to the bookings table, so the data changed - FAIL"
-  -
-  -
-  -
+  - T7 and T8: student confirms matching adjacent-slot results and unchanged bookings from the supplied expected/observed table; tests were not personally rerun.
+  - lowcode/smart-campus-calc.ods: absence of sheet protection is confirmed from package inspection; actual editing-induced failure remains plausible and was not reproduced.
+  - app/README.md: only Chromium and Calc were exercised; lack of Excel or Sheets verification is confirmed and does not imply incompatibility.
 
 honesty:
   contract_before_build: yes
@@ -64,4 +60,4 @@ honesty:
   simulated_never_passed: yes
   only_own_systems_tested: yes
   outputs_unedited: yes
-  ai_usage_disclosed: no
+  ai_usage_disclosed: yes

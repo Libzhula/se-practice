@@ -23,3 +23,5 @@ Identity fields were copied from the existing root README.md at main 3909192, no
 ## Actual prescribed-prompt follow-up
 
 The real student implementation request and assistant answer are now in report §4.3 and evidence/implementation-followup-*. Current Node suite has 13 tests, with stronger full-sequence T8, rule precedence and 24:00/equal-now boundaries. Actual browser T1–T8 repeated successfully. No booking rules or Calc source changed. app/README.md was added. Student decisions for every file and the remaining personal judgments/reflection are still required. This later exchange is not backdated to initial development.
+
+Final Week 12 student choices are in evidence/student-final-decisions.md: file decisions approved, both suites 8/8, scoped labels, code-based recommendation and own 97-word reflection. Documentation/baseline wording fixed. L7 retains missing original phase timing; no measurements invented. Push/PR authorized for week-12; signature remains blank, merge/Teams not authorized.
