@@ -65,7 +65,7 @@
       "id": "L4",
       "title": "report 4: three parts in app/ files, run commands, the prompt as sent, files decided",
       "verdict": "FAIL",
-      "message": "section 4.3: the deck's implementation prompt, word for word, with [environment] replaced; 4.3: the answer (30+ words); 4.4: every changed file with accept / modify / reject and why"
+      "message": "section 4.4: every changed file with accept / modify / reject and why"
     },
     {
       "id": "L5",
@@ -117,7 +117,7 @@
     }
   ],
   "measured": {
-    "app_files": 7,
+    "app_files": 8,
     "starting_point": "new",
     "baseline_commit": "39dc265797473a5a8361c7a1a5c700c2ff30a763",
     "cases": 0,
