@@ -1,0 +1,1 @@
+Starting point: new. Local reconstruction from supplied preparation, 2026-12-06. No prior Smart Campus, tests or booking data here. No initial development timing claimed. Codex performs the local reconstruction; human review remains pending.
