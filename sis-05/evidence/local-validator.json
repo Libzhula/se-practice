@@ -59,25 +59,25 @@
       "id": "D9",
       "title": "checker numbers match a run made now",
       "verdict": "PASS",
-      "message": "declared 16/7/0, a run now gives 16/7/0"
+      "message": "declared 17/6/0, a run now gives 17/6/0"
     },
     {
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: d3b8a3e"
+      "message": "checker.commit: 8897f1e"
     },
     {
       "id": "D11",
       "title": "known_fails lists exactly what still fails",
       "verdict": "PASS",
-      "message": "known_fails matches the checker: ['L6', 'L7', 'L8', 'L9', 'L10', 'L13', 'L14']"
+      "message": "known_fails matches the checker: ['L6', 'L7', 'L9', 'L10', 'L13', 'L14']"
     },
     {
       "id": "D12",
       "title": "counts and decisions match report.md",
       "verdict": "FAIL",
-      "message": "decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.top_two must be a list of two risk IDs, e.g. [R1, R3]; decision.release must be one of: go | conditional | no-go"
+      "message": "decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.release must be one of: go | conditional | no-go"
     },
     {
       "id": "D13",
@@ -104,16 +104,15 @@
       "origin": "own",
       "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
     },
-    "commit": "d3b8a3e",
+    "commit": "8897f1e",
     "checker": {
-      "pass": 16,
-      "fail": 7,
+      "pass": 17,
+      "fail": 6,
       "error": 0
     },
     "known_fails": [
       "L6",
       "L7",
-      "L8",
       "L9",
       "L10",
       "L13",
@@ -122,13 +121,13 @@
     "counts": {
       "findings": "5",
       "risks": "5",
-      "risks_confirmed": "0",
+      "risks_confirmed": "4",
       "exchanges": "3"
     },
     "findings": [
-      "R3: Student prioritizes predictable API error handling; SQLite evidence is assistant-run and personally unverified, so the current student label remains plausible.",
-      "R4: Student prioritizes recovery from blocked UI; corrected timeout regression evidence is provided and the student label remains plausible pending inspection.",
-      "R5: Student prioritizes an automatic gate for agent changes; root CI is now configured, hosted execution is NOT RUN, and the student label remains plausible."
+      "R3: Student prioritizes predictable API error handling; SQLite evidence is assistant-run and personally unverified, student later declared confirmed based on supplied evidence, without personal rerun/source inspection.",
+      "R4: Student prioritizes recovery from blocked UI; corrected timeout regression evidence is provided and student later declared confirmed based on supplied evidence, without personal rerun/source inspection.",
+      "R5: Student prioritizes an automatic gate for agent changes; root CI is now configured, hosted execution is NOT RUN, and student later declared confirmed based on supplied evidence, without personal source inspection."
     ]
   }
 }

@@ -8,10 +8,10 @@ PASS   D5   assistant.tool                                           assistant.t
 PASS   D6   assistant.model is an exact model name or not displayed  assistant.model: GPT-6
 PASS   D7   project: name, language, origin, baseline commit         Tempo (python, own) from 4dde655c4804f339c801c3caaff7faaa73ed015f
 PASS   D8   checker numbers add up                                   pass + fail + error = 23
-PASS   D9   checker numbers match a run made now                     declared 16/7/0, a run now gives 16/7/0
-PASS   D10  checker.commit                                           checker.commit: d3b8a3e
-PASS   D11  known_fails lists exactly what still fails               known_fails matches the checker: ['L6', 'L7', 'L8', 'L9', 'L10', 'L13', 'L14']
-FAIL   D12  counts and decisions match report.md                     decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.top_two must be a list of two risk IDs, e.g. [R1, R3]; decision.release must be one of: go | conditional | no-go
+PASS   D9   checker numbers match a run made now                     declared 17/6/0, a run now gives 17/6/0
+PASS   D10  checker.commit                                           checker.commit: 8897f1e
+PASS   D11  known_fails lists exactly what still fails               known_fails matches the checker: ['L6', 'L7', 'L9', 'L10', 'L13', 'L14']
+FAIL   D12  counts and decisions match report.md                     decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.release must be one of: go | conditional | no-go
 PASS   D13  review_findings: three, each naming what it is about     3 review findings
 FAIL   D14  honesty block answered                                   must be yes or no: no_secrets_or_personal_data
 ------------------------------------------------------------------------------

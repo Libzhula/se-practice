@@ -31,7 +31,7 @@ project:                        # exactly as in report.md section 1
 counts:                         # the checker prints these under --json "measured"
   findings: 5
   risks: 5
-  risks_confirmed: 0
+  risks_confirmed: 4
   exchanges: 3
 
 decision:
@@ -42,12 +42,12 @@ decision:
   release:                      # go | conditional | no-go
 
 checker:                        # from your LAST run of python tests/check_sis.py
-  pass: 16
-  fail: 7
+  pass: 17
+  fail: 6
   error: 0
-  commit: d3b8a3e
+  commit: 8897f1e
                                 # (normally the commit just before you commit this file — that is fine)
-  known_fails: [L6, L7, L8, L9, L10, L13, L14]
+  known_fails: [L6, L7, L9, L10, L13, L14]
 
 review_findings:
   - R3: Student prioritizes predictable API error handling; SQLite evidence is assistant-run and personally unverified, student later declared confirmed based on supplied evidence, without personal rerun/source inspection.
