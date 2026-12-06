@@ -1,0 +1,2 @@
+Exit 1
+Error: GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: ScreenshotWindow is not allowed

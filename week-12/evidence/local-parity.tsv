@@ -1,0 +1,9 @@
+case	expected	browser_observed	calc_observed	machine_comparison
+T1	available	available	available	MATCH
+T2	overlap	overlap	overlap	MATCH
+T3	room_blocked	room_blocked	room_blocked	MATCH
+T4	invalid_time	invalid_time	invalid_time	MATCH
+T5	too_long	too_long	too_long	MATCH
+T6	past_time	past_time	past_time	MATCH
+T7	available	available	available	MATCH
+T8	unchanged	unchanged	unchanged	MATCH

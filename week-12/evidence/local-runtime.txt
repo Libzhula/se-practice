@@ -1,0 +1,14 @@
+Local verification environment; not the original preparation environment.
+Linux-7.0.0-44-generic-x86_64-with-glibc2.43
+$ node --version
+v24.21.0
+
+exit=0
+$ python3 --version
+Python 3.14.4
+
+exit=0
+$ libreoffice --version
+LibreOffice 26.2.6.3 620(Build:3)
+(process:36): dconf-CRITICAL **: 19:30:12.677: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+exit=0

@@ -1,0 +1,9 @@
+T1	available	PASS
+T2	overlap	PASS
+T3	room_blocked	PASS
+T4	invalid_time	PASS
+T5	too_long	PASS
+T6	past_time	PASS
+T7	available	PASS
+T8	unchanged: B1: 10:00–11:00; B2: 14:00–15:00	PASS
+page errors: 0

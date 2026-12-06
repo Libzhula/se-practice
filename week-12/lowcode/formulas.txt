@@ -1,0 +1,7 @@
+D5: =IFERROR(IF(ISNUMBER(B5),IF(AND(B5>=0,B5<1),ROUND(B5*1440,0),-1),IF(AND(LEN(B5)=5,MID(B5,3,1)=":",TEXT(VALUE(LEFT(B5,2)),"00")=LEFT(B5,2),TEXT(VALUE(RIGHT(B5,2)),"00")=RIGHT(B5,2),VALUE(LEFT(B5,2))<24,VALUE(RIGHT(B5,2))<60),VALUE(LEFT(B5,2))*60+VALUE(RIGHT(B5,2)),-1)),-1)
+D6: =IFERROR(IF(ISNUMBER(B8),IF(AND(B8>=0,B8<1),ROUND(B8*1440,0),-1),IF(AND(LEN(B8)=5,MID(B8,3,1)=":",TEXT(VALUE(LEFT(B8,2)),"00")=LEFT(B8,2),TEXT(VALUE(RIGHT(B8,2)),"00")=RIGHT(B8,2),VALUE(LEFT(B8,2))<24,VALUE(RIGHT(B8,2))<60),VALUE(LEFT(B8,2))*60+VALUE(RIGHT(B8,2)),-1)),-1)
+D7: =IFERROR(AND(D5>=0,D6>=0,ISNUMBER(B6),B6=INT(B6),B6>0,D8<=1440,OR(B7="Yes",B7="No")),FALSE())
+D8: =IFERROR(D5+B6,-1)
+B11: =B12="available"
+B12: =IF(NOT(D7),"invalid_time",IF(D5<=D6,"past_time",IF(B6>120,"too_long",IF(B7="Yes","room_blocked",IF(OR(AND(D5<TIMEVALUE(C16)*1440,D8>TIMEVALUE(B16)*1440),AND(D5<TIMEVALUE(C17)*1440,D8>TIMEVALUE(B17)*1440)),"overlap","available")))))
+B13: =IF(B12="available","Room A-101 is available.",IF(B12="invalid_time","Use HH:MM and a positive whole-minute duration ending by 24:00.",IF(B12="past_time","Choose a start time later than now.",IF(B12="too_long","Maximum duration is 120 minutes.",IF(B12="room_blocked","Room A-101 is blocked.","There is an overlapping booking.")))))
