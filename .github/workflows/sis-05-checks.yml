@@ -2,13 +2,7 @@ name: Tempo coursework checks
 
 on:
   push:
-    paths:
-      - 'sis-05/project/**'
-      - '.github/workflows/sis-05-checks.yml'
   pull_request:
-    paths:
-      - 'sis-05/project/**'
-      - '.github/workflows/sis-05-checks.yml'
   workflow_dispatch:
 
 permissions:

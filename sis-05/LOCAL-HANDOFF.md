@@ -19,3 +19,11 @@ From project/: make test check-js. From sis-05/: python3 tests/check_sis.py --js
 PR title: SIS 05 — Repository Customization and Risk Governance
 
 Identity fields were copied from the existing root README.md at main 3909192, not inferred from Git identity. Confirm they remain current before signing.
+
+## Follow-up progress
+
+Student-authored read-only prompt and exact answer are now saved under evidence/student-review-*. No files changed during that review; subsequent edits were requested separately. The student then supplied priorities and preliminary plausible labels/L/I values, preserved in student-priorities.txt and student-provisional-assessment.txt. All labels remain provisional pending independent inspection.
+
+New fixes: R3 safe storage JSON (c70ff18), R4 10-second timeout/no automatic retry (b4864f9); root workflow (a2216e6). Post-review final checks: 20 Python + 12 JS tests, both syntax checks. Hosted CI is NOT RUN. There are now three authentic documentary AI exchanges; these do not stand in for student reflection or approval.
+
+The numeric scores put R3 and R5 at 6, R4 at 4, R6/R7 at 2. No student-confirmed top two or residual scores yet. Student pattern decision, audit judgments, release decision, own reflection and signature still remain.

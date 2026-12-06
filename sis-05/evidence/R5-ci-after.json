@@ -4,5 +4,6 @@
   "hosted_execution": "NOT RUN: no push or PR authorized",
   "yaml_parser_available": true,
   "yaml_parse": "PASS",
-  "working_directory_and_commands": "PASS"
+  "working_directory_and_commands": "PASS",
+  "push_scope": "all pushes and pull requests, including documentation-only changes"
 }

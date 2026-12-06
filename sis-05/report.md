@@ -112,9 +112,9 @@ The student supplied the following priorities and explanations, preserved verbat
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | Ошибки SQLite. Считаю это важным, потому что даже для локального приложения API должен предсказуемо обрабатывать ошибки, а не просто падать без нормального ответа. | project/app.py:167,195; assistant injected OperationalError in evidence/student-review-probes.log; JSON replies []. | |
-| 2 | Отсутствие таймаута у fetch. Это напрямую влияет на UX. Пользователь не должен оставаться с заблокированной кнопкой и не понимать, выполнилось ли его действие. | project/static/app.js:44–77 and employee.js:35; assistant pending-Promise probe in evidence/student-review-probes.log. | |
-| 3 | Неправильное расположение CI. При дальнейшем использовании агентов для разработки мне важно иметь автоматическую проверку изменений, чтобы не приходилось каждый раз проверять всё вручную и полагаться на слова агента. | At review commit 2341bf0 only project/.github/workflows/tests.yml existed; no root workflow. Hosted execution NOT RUN. | |
+| 1 | Ошибки SQLite. Считаю это важным, потому что даже для локального приложения API должен предсказуемо обрабатывать ошибки, а не просто падать без нормального ответа. | project/app.py:167,195; assistant injected OperationalError in evidence/student-review-probes.log; JSON replies []. | assumption |
+| 2 | Отсутствие таймаута у fetch. Это напрямую влияет на UX. Пользователь не должен оставаться с заблокированной кнопкой и не понимать, выполнилось ли его действие. | project/static/app.js:44–77 and employee.js:35; assistant pending-Promise probe in evidence/student-review-probes.log. | assumption |
+| 3 | Неправильное расположение CI. При дальнейшем использовании агентов для разработки мне важно иметь автоматическую проверку изменений, чтобы не приходилось каждый раз проверять всё вручную и полагаться на слова агента. | At review commit 2341bf0 only project/.github/workflows/tests.yml existed; no root workflow. Hosted execution NOT RUN. | assumption |
 
 ### 2.5 Acceptance criteria
 
@@ -122,8 +122,8 @@ Student-authored requirements were extracted verbatim from evidence/student-prio
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | даже для локального приложения API должен предсказуемо обрабатывать ошибки, а не просто падать без нормального ответа. | New storage-failure regression before/after; NOT RUN until mitigation is implemented. |
-| AC2 | Пользователь не должен оставаться с заблокированной кнопкой и не понимать, выполнилось ли его действие. | New JS timeout/button-unlock tests on both frontends before/after; NOT RUN until implementation. The UI must warn that a timed-out write may already have completed. |
+| AC1 | даже для локального приложения API должен предсказуемо обрабатывать ошибки, а не просто падать без нормального ответа. | Actual R3-storage-before.log (4 subcase errors) and R3-storage-after.log (2 tests OK); safe JSON 503/500, no internal details. |
+| AC2 | Пользователь не должен оставаться с заблокированной кнопкой и не понимать, выполнилось ли его действие. | Actual corrected R4-timeout-before.log (4 pass / 8 fail) and R4-timeout-after.log (12 pass). Timeout feedback warns that the action may have completed; no automatic POST retry. These are assistant-run controlled-timer tests. |
 | AC3 | мне важно иметь автоматическую проверку изменений, чтобы не приходилось каждый раз проверять всё вручную и полагаться на слова агента. | Root workflow and exact local commands; hosted push/PR run NOT RUN pending separate authorization. |
 
 ## 3. Task 2 — agent instructions
@@ -182,6 +182,8 @@ The real output of the same checks, run after the decision:
 
 ### 5.1 The review
 
+Checker limitation: its prompt-prohibition regex recognizes English phrases only. The exact Russian request below explicitly forbids file changes; it is preserved without an invented English addition. L7 may remain FAIL for this parser limitation.
+
 The student wrote the request below. Codex performed a separate no-edit review of commit 2341bf095ffddd15ea60f140a2fc8b48667313b8 on 2026-12-06. It explicitly read project/AGENTS.md and the project source/tests. git status was empty before and after; SHA-256 snapshots of all 82 worktree files matched. Python tests used -B to avoid bytecode writes; test databases were temporary outside the worktree. This was a user-constrained read-only phase; no OS-enforced write lock was configured. These limitations are disclosed rather than claiming stronger tool restrictions. The review happened after the earlier imported date/query mitigations, not before them. This transcript was saved only after the student subsequently requested further work.
 
 What the student sent, exactly:
@@ -234,40 +236,37 @@ Evidence: student-review-before.json, student-review-after.json, student-review-
 
 ### 5.2 The findings, investigated
 
-Candidates below are copied from the assistant review, not student-confirmed findings. Student labels remain empty until supplied. Priority numbers belong to the AI answer; the student separately selected the first three, see evidence/student-priorities.txt.
+Candidates below are copied from the assistant review, not student-confirmed findings. The student explicitly supplied preliminary plausible labels for candidates 1–5 without independently inspecting evidence; these remain provisional. Candidates 6–7 await student labels. Priority numbers belong to the AI answer; the student separately selected the first three, see evidence/student-priorities.txt.
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Storage failures escape the HTTP boundary. | correctness | Assistant read app.py and injected OperationalError. | | project/app.py:167,195; student-review-probes.log; real DB lock NOT RUN. |
-| 2 | Fetch has no application timeout and the button waits. | correctness | Assistant read both API helpers and ran a pending-Promise probe. | | project/static/app.js:44–77; employee.js:35; student-review-probes.log; real outage duration NOT RUN. |
-| 3 | Workflow is nested below the course root. | agent operations | Assistant inspected the root and nested workflow. | | project/.github/workflows/tests.yml; root CI was absent at review; hosted run NOT RUN. |
-| 4 | Report rows and employees are materialized without a cap. | correctness | Assistant read report implementation. | | project/app.py:117–128; load/memory impact NOT RUN. |
-| 5 | Duration and API helpers are duplicated. | maintainability | Assistant compared two JS files. | | project/static/app.js:21,44; employee.js:20,35; current behavioral divergence not demonstrated. |
+| 1 | Storage failures escape the HTTP boundary. | correctness | Assistant read app.py and injected OperationalError. | plausible | project/app.py:167,195; student-review-probes.log; real DB lock NOT RUN. |
+| 2 | Fetch has no application timeout and the button waits. | correctness | Assistant read both API helpers and ran a pending-Promise probe. | plausible | project/static/app.js:44–77; employee.js:35; student-review-probes.log; real outage duration NOT RUN. |
+| 3 | Workflow is nested below the course root. | agent operations | Assistant inspected the root and nested workflow. | plausible | project/.github/workflows/tests.yml; root CI was absent at review; hosted run NOT RUN. |
+| 4 | Report rows and employees are materialized without a cap. | correctness | Assistant read report implementation. | plausible | project/app.py:117–128; load/memory impact NOT RUN. |
+| 5 | Duration and API helpers are duplicated. | maintainability | Assistant compared two JS files. | plausible | project/static/app.js:21,44; employee.js:20,35; current behavioral divergence not demonstrated. |
 | 6 | Publish script assumes a local .git directory. | agent operations | Assistant read script; did not execute it. | | project/publish.sh:11,22–30; public publication NOT RUN. |
-| 7 | Python minimum differs between docs. | dependency | Assistant compared requirements. | | project/AGENTS.md:13 says 3.10+, project/README.md:7 says 3.11+; Python 3.10 compatibility NOT RUN. |
+| 7 | Python minimum differs between docs. | dependency | Assistant compared requirements. | | project/AGENTS.md:13 says 3.10+, project/README.md:7 says 3.11+; Python 3.10 compatibility NOT RUN. The docs were aligned later in a2216e6; the original review answer stays unedited. |
 
 ## 6. Task 5 — risk register
 
 ### 6.1 The register
 
-Five current candidates for student classification and scoring. Historical R1/R2 were the imported date/query mitigations and are kept in earlier evidence, not renumbered as newly discovered issues. L, I, score and status await the student.
+Five current candidates for student classification and scoring. Historical R1/R2 were the imported date/query mitigations and are kept in earlier evidence, not renumbered as newly discovered issues. The student supplied provisional plausible statuses and L/I values verbatim in evidence/student-provisional-assessment.txt; scores below are arithmetic products, not assistant judgments. No candidate is student-confirmed yet.
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R3 | correctness | Unhandled SQLite error → request exits → no predictable JSON response. | project/app.py | student-review-probes.log | | | | | Safe storage-error response. | | Regression on GET and POST. |
-| R4 | correctness | No fetch timeout → pending request → action button remains disabled. | project/static/app.js; project/static/employee.js | student-review-probes.log | | | | | Bounded request with explicit uncertain-write feedback. | | Timeout, button recovery and no automatic POST retry. |
-| R5 | agent operations | Nested workflow → course checks do not start automatically → agent changes lack a root CI gate. | project/.github/workflows/tests.yml | Root absent at review commit 2341bf0. | | | | | Root workflow with project working directory. | | Same local commands; hosted run separately NOT RUN. |
-| R6 | correctness | Unbounded reads → large result → possible slow response/high memory. | project/app.py | app.py:117–128; load NOT RUN. | | | | | Student decision pending; consider cap/pagination. | | Boundaries and aggregate correctness if changed. |
-| R7 | maintainability | Duplicate helpers → one copy changes → possible inconsistent screens. | project/static/app.js; project/static/employee.js | app.js:21,44; employee.js:20,35. | | | | | Student pattern decision pending. | | Compare both implementations and shared behavior tests. |
+| R3 | correctness | Unhandled SQLite error → request exits → no predictable JSON response. | project/app.py | student-review-probes.log | plausible | 2 | 3 | 6 | Safe storage-error response. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Regression on GET and POST. |
+| R4 | correctness | No fetch timeout → pending request → action button remains disabled. | project/static/app.js; project/static/employee.js | student-review-probes.log | plausible | 2 | 2 | 4 | Bounded request with explicit uncertain-write feedback. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Timeout, button recovery and no automatic POST retry. |
+| R5 | agent operations | Nested workflow → course checks do not start automatically → agent changes lack a root CI gate. | project/.github/workflows/tests.yml | Root absent at review commit 2341bf0. | plausible | 3 | 2 | 6 | Root workflow with project working directory. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Same local commands; hosted run separately NOT RUN. |
+| R6 | correctness | Unbounded reads → large result → possible slow response/high memory. | project/app.py | app.py:117–128; load NOT RUN. | plausible | 1 | 2 | 2 | Student decision pending; consider cap/pagination. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Boundaries and aggregate correctness if changed. |
+| R7 | maintainability | Duplicate helpers → one copy changes → possible inconsistent screens. | project/static/app.js; project/static/employee.js | app.js:21,44; employee.js:20,35. | plausible | 2 | 1 | 2 | Student pattern decision pending. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Compare both implementations and shared behavior tests. |
 
 ### 6.2 The top two for action
 
-Two confirmed risks, highest score first, each with the evidence that justifies its score.
+The student ranked qualitative importance as SQLite, fetch timeout, then CI. Their provisional numeric scores are R3=6, R4=4, R5=6, R6=2, R7=2. Consequently R3 and R5 tie for the highest numeric score. All five labels are currently plausible, so there are no student-confirmed top two yet. The student must confirm evidence and resolve the final selection; no silent priority or label change is made.
 
-1. **R?** —
-2. **R?** —
-
----
+Requested technical work has already mitigated R3/R4 and configured root CI for R5. This does not replace the student confirmation or residual-score decisions.
 
 ## 7. Task 6 — agent-readiness audit
 
@@ -277,17 +276,17 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | | |
-| 1b | Lint or type check | | |
-| 1c | Build or run from a clean copy | | |
-| 1d | Pinned dependencies | | |
-| 2a | README accurate | | |
-| 2b | Reproducible setup | | |
-| 2c | `AGENTS.md` with safe commands and forbidden actions | | |
-| 3a | CI | | |
-| 3b | Logging an agent can read | | |
-| 3c | Security safeguards | | |
-| 3d | Review gate before merge | | |
+| 1a | Tests, one command |  | make test: 20 Python tests; make test-js: 12 JS tests; post-review-final-project.log. |
+| 1b | Lint or type check |  | make check-js is syntax validation only; no dedicated lint or type-check configuration. |
+| 1c | Build or run from a clean copy |  | python3 app.py documented; automated HTTP tests start local servers; post-review-browser.json proves CLI startup and a real Chromium timer flow from a clean tracked-file copy. |
+| 1d | Pinned dependencies |  | No third-party application packages; Python/SQLite/Node runtime requirements in project/README.md and AGENTS.md. |
+| 2a | README accurate |  | Own project README updated for 20 Python + 12 JS tests and exact commands; teacher README unchanged. |
+| 2b | Reproducible setup |  | No application package installation required; actual local checks and runtime evidence available. |
+| 2c | `AGENTS.md` with safe commands and forbidden actions |  | project/AGENTS.md includes all seven headings, safe commands and four prohibitions. |
+| 3a | CI |  | Root .github/workflows/sis-05-checks.yml configured and parsed; hosted execution NOT RUN. |
+| 3b | Logging an agent can read |  | HTTP error logging and JSON error responses; R3 tests check safe output/log behavior. |
+| 3c | Security safeguards |  | Parameterized SQL, textContent rendering and ordinary invalid-input tests; no platform audit or automated secret scanner configured. |
+| 3d | Review gate before merge |  | AGENTS.md requires human review before push/release; protected merge settings NOT RUN. |
 
 ### 7.2 The level and the missing evidence
 
@@ -304,101 +303,127 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 ### 8.1 The first mitigation
 
-**Risk:** R1 (technical identifier; student scoring and confirmation pending).
+**Risk:** R3
 
-Codex transferred the prepared canonical-date guard. Student must review and decide what to accept or reject. Test name was prefixed with R1.
+**What I changed, and what I rejected from the assistant's proposal:**
+
+Assistant implemented the student-prioritized storage-failure handling after the actual read-only review. The student still labels this risk plausible pending independent verification. Both GET and POST now return safe JSON: 503 for OperationalError, 500 for other SQLite errors; internal database details are not returned or logged. SQL behavior, schema, dependencies and git identity were not changed. Student diff acceptance/rejection is pending.
+
+The focused failing run uses injected errors, not a real database lock:
 
 ```text
-test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... FAIL
-test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... FAIL
+test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... 
+  test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='OperationalError') ... ERROR
+  test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='DatabaseError') ... ERROR
+test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... 
+  test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='OperationalError') ... ERROR
+  test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='DatabaseError') ... ERROR
 
 ======================================================================
-FAIL: test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read)
+ERROR: test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='OperationalError')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 12, in test_R1_reject_noncanonical_dates_before_read
-    app.Tracker.report(tracker, "20261029", "2026-10-29")
-    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 113, in report
-    now = self.now()
-  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 9, in unexpected_clock
-    self.fail("invalid input reached the report clock")
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: invalid input reached the report clock
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 39, in test_R3_get_storage_failure_returns_safe_json
+    self.exercise('GET', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 160, in do_GET
+    return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
+                                         ~~~~~~~~~~~~~~~~~^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.OperationalError: internal database details must not be returned
 
 ======================================================================
-FAIL: test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to)
+ERROR: test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) (error='DatabaseError')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 25, in test_R2_report_query_must_contain_single_from_and_to
-    self.assertEqual(statuses, [400])
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: [200] != [400]
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 39, in test_R3_get_storage_failure_returns_safe_json
+    self.exercise('GET', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 160, in do_GET
+    return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
+                                         ~~~~~~~~~~~~~~~~~^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.DatabaseError: internal database details must not be returned
 
-First differing element 0:
-200
-400
+======================================================================
+ERROR: test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='OperationalError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 44, in test_R3_post_storage_failure_returns_safe_json
+    self.exercise('POST', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 191, in do_POST
+    return self.reply(201, tracker.start(data.get('employee_id'), data.get('description')))
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.OperationalError: internal database details must not be returned
 
-- [200]
-?  ^
-
-+ [400]
-?  ^
-
+======================================================================
+ERROR: test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) (error='DatabaseError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 44, in test_R3_post_storage_failure_returns_safe_json
+    self.exercise('POST', error_type, status)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 26, in exercise
+    getattr(handler, 'do_' + method)(request)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 191, in do_POST
+    return self.reply(201, tracker.start(data.get('employee_id'), data.get('description')))
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_review_mitigations.py", line 15, in unavailable
+    raise error_type('internal database details must not be returned')
+sqlite3.DatabaseError: internal database details must not be returned
 
 ----------------------------------------------------------------------
 Ran 2 tests in 0.002s
 
-FAILED (failures=2)
+FAILED (errors=4)
 ```
 
 ```diff
 diff --git a/sis-05/project/app.py b/sis-05/project/app.py
-index 37f864e..7bbb944 100644
+index b58f7bc..b678fcc 100644
 --- a/sis-05/project/app.py
 +++ b/sis-05/project/app.py
-@@ -104,7 +104,7 @@ class Tracker:
-     def report(self, start, end):
-         try:
-             first, last = date.fromisoformat(start), date.fromisoformat(end)
--            if first > last:
-+            if first.isoformat() != start or last.isoformat() != end or first > last:
-                 raise ValueError
-             low = datetime.combine(first, time(), timezone.utc).timestamp()
-             high = datetime.combine(last + timedelta(days=1), time(), timezone.utc).timestamp()
-```
-
-After R1: see evidence/local-R1-after.log (1 test, OK).
-
-### 8.2 The second mitigation
-
-**Risk:** R2 (technical identifier; student scoring and confirmation pending).
-
-Codex transferred the prepared single-value query guard. Student must review and decide what to accept or reject. Test name was prefixed with R2. The failing run for both tests is in §8.1.
-
-```diff
-diff --git a/sis-05/project/app.py b/sis-05/project/app.py
-index 7bbb944..b58f7bc 100644
---- a/sis-05/project/app.py
-+++ b/sis-05/project/app.py
-@@ -159,8 +159,10 @@ def make_handler(tracker):
-                 if url.path == '/api/state':
-                     return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
-                 if url.path == '/api/report':
--                    q = parse_qs(url.query)
--                    return self.reply(200, tracker.report(q.get('from', [''])[0], q.get('to', [''])[0]))
-+                    q = parse_qs(url.query, keep_blank_values=True)
-+                    if len(q.get('from', [])) != 1 or len(q.get('to', [])) != 1:
-+                        raise Problem('Передайте один параметр from и один параметр to.')
-+                    return self.reply(200, tracker.report(q['from'][0], q['to'][0]))
+@@ -166,6 +166,10 @@ def make_handler(tracker):
                  self.reply(404, {'error': 'Не найдено.'})
              except Problem as exc:
                  self.reply(exc.status, {'error': str(exc)})
++            except sqlite3.Error as exc:
++                self.log_error('Storage failure (%s)', type(exc).__name__)
++                status = 503 if isinstance(exc, sqlite3.OperationalError) else 500
++                self.reply(status, {'error': 'Хранилище недоступно. Проверьте состояние перед повтором.'})
+ 
+         def do_POST(self):
+             try:
+@@ -194,6 +198,10 @@ def make_handler(tracker):
+                 self.reply(404, {'error': 'Не найдено.'})
+             except Problem as exc:
+                 self.reply(exc.status, {'error': str(exc)})
++            except sqlite3.Error as exc:
++                self.log_error('Storage failure (%s)', type(exc).__name__)
++                status = 503 if isinstance(exc, sqlite3.OperationalError) else 500
++                self.reply(status, {'error': 'Хранилище недоступно. Проверьте состояние перед повтором.'})
+ 
+     return Handler
 ```
 
 ```text
-test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
-test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
+test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... ok
+test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... ok
 
 ----------------------------------------------------------------------
 Ran 2 tests in 0.000s
@@ -406,41 +431,353 @@ Ran 2 tests in 0.000s
 OK
 ```
 
+### 8.2 The second mitigation
+
+**Risk:** R4
+
+**What I changed, and what I rejected from the assistant's proposal:**
+
+Assistant implemented the student-prioritized request timeout after review. Both API helpers use an AbortController with a 10,000 ms timeout, clear the timer in finally, preserve server/JSON error feedback and warn that a timed-out write might have completed. They do not retry POST automatically. Existing UI handlers recover their buttons. No Strategy/Adapter refactoring or dependency change was made; the student pattern decision remains pending.
+
+The initial test harness omitted two DOM button methods. Its failed diagnostic runs are preserved as R4-harness-initial-*.log. The corrected harness was then run on the unchanged JS from Git commit c70ff18 in a temporary folder, giving 4 pass / 8 fail. That is the valid red comparison in R4-timeout-before.log. The final corrected run below uses controlled timeout callbacks, not a measured real network outage.
+
+The test that fails before the fix:
+
+```text
+✖ R4 app.js: cancels stalled request with understandable feedback (2.424726ms)
+✖ R4 app.js: timed-out POST is never retried automatically (1.330001ms)
+✖ R4 app.js: successful request clears its timeout (1.433888ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (1.010245ms)
+✔ R4 app.js: HTTP error keeps the server message (0.749982ms)
+✖ R4 app.js: UI controls recover after a timed-out action (0.830093ms)
+✖ R4 employee.js: cancels stalled request with understandable feedback (1.395996ms)
+✖ R4 employee.js: timed-out POST is never retried automatically (0.6172ms)
+✖ R4 employee.js: successful request clears its timeout (0.686631ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (0.721938ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.677715ms)
+✖ R4 employee.js: UI controls recover after a timed-out action (0.858256ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 4
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.5411
+
+✖ failing tests:
+
+test at test_frontend_timeout.cjs:39:3
+✖ R4 app.js: cancels stalled request with understandable feedback (2.424726ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:42:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:47:3
+✖ R4 app.js: timed-out POST is never retried automatically (1.330001ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:50:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:57:3
+✖ R4 app.js: successful request clears its timeout (1.433888ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:75:3
+✖ R4 app.js: UI controls recover after a timed-out action (0.830093ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:89:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:39:3
+✖ R4 employee.js: cancels stalled request with understandable feedback (1.395996ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:42:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:47:3
+✖ R4 employee.js: timed-out POST is never retried automatically (0.6172ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:50:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:57:3
+✖ R4 employee.js: successful request clears its timeout (0.686631ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:60:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_frontend_timeout.cjs:75:3
+✖ R4 employee.js: UI controls recover after a timed-out action (0.858256ms)
+  AssertionError [ERR_ASSERTION]: No application timeout scheduled
+      at Object.expire (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:33:23)
+      at TestContext.<anonymous> (/tmp/tempo-r4-red-yps01cjo/test_frontend_timeout.cjs:89:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+```
+
+```diff
+diff --git a/sis-05/project/static/app.js b/sis-05/project/static/app.js
+index 81c59cd..bb43787 100644
+--- a/sis-05/project/static/app.js
++++ b/sis-05/project/static/app.js
+@@ -42,24 +42,32 @@ function showMessage(text, isError = false) {
+ }
+ 
+ async function api(path, body) {
+-  let response;
++  const controller = new AbortController();
++  const timeout = setTimeout(() => controller.abort(), 10000);
++  const timeoutMessage = 'Запрос не завершился вовремя. Действие могло выполниться: обновите состояние перед повтором.';
+   try {
+-    response = await fetch(path, body === undefined ? {} : {
+-      method: 'POST',
+-      headers: { 'Content-Type': 'application/json' },
+-      body: JSON.stringify(body),
+-    });
+-  } catch {
+-    throw new Error('Нет связи с сервером. Проверьте, запущено ли приложение, и повторите действие.');
+-  }
+-  let data;
+-  try {
+-    data = await response.json();
+-  } catch {
+-    throw new Error('Сервер вернул неожиданный ответ. Обновите страницу.');
++    let response;
++    try {
++      response = await fetch(path, body === undefined ? { signal: controller.signal } : {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify(body),
++        signal: controller.signal,
++      });
++    } catch {
++      throw new Error(controller.signal.aborted ? timeoutMessage : 'Нет связи с сервером. Проверьте, запущено ли приложение, и повторите действие.');
++    }
++    let data;
++    try {
++      data = await response.json();
++    } catch {
++      throw new Error(controller.signal.aborted ? timeoutMessage : 'Сервер вернул неожиданный ответ. Обновите страницу.');
++    }
++    if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
++    return data;
++  } finally {
++    clearTimeout(timeout);
+   }
+-  if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
+-  return data;
+ }
+ 
+ async function withButton(button, task) {
+diff --git a/sis-05/project/static/employee.js b/sis-05/project/static/employee.js
+index ec75af1..d74638d 100644
+--- a/sis-05/project/static/employee.js
++++ b/sis-05/project/static/employee.js
+@@ -33,19 +33,32 @@ function message(text, error = false) {
+ }
+ 
+ async function api(path, body) {
+-  let response;
++  const controller = new AbortController();
++  const timeout = setTimeout(() => controller.abort(), 10000);
++  const timeoutMessage = 'Запрос не завершился вовремя. Действие могло выполниться: обновите состояние перед повтором.';
+   try {
+-    response = await fetch(path, body === undefined ? {} : {
+-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+-    });
+-  } catch {
+-    throw new Error('Нет связи с сервером. Проверьте, запущено ли приложение.');
++    let response;
++    try {
++      response = await fetch(path, body === undefined ? { signal: controller.signal } : {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify(body),
++        signal: controller.signal,
++      });
++    } catch {
++      throw new Error(controller.signal.aborted ? timeoutMessage : 'Нет связи с сервером. Проверьте, запущено ли приложение.');
++    }
++    let data;
++    try {
++      data = await response.json();
++    } catch {
++      throw new Error(controller.signal.aborted ? timeoutMessage : 'Сервер вернул неожиданный ответ. Обновите страницу.');
++    }
++    if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
++    return data;
++  } finally {
++    clearTimeout(timeout);
+   }
+-  let data;
+-  try { data = await response.json(); }
+-  catch { throw new Error('Сервер вернул неожиданный ответ. Обновите страницу.'); }
+-  if (!response.ok) throw new Error(data.error || 'Не удалось выполнить запрос.');
+-  return data;
+ }
+ 
+ function rememberDraft() {
+```
+
+```text
+✔ R4 app.js: cancels stalled request with understandable feedback (2.468148ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.460058ms)
+✔ R4 app.js: successful request clears its timeout (1.157413ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.718111ms)
+✔ R4 app.js: HTTP error keeps the server message (0.843809ms)
+✔ R4 app.js: UI controls recover after a timed-out action (0.92311ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (1.476179ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (0.658788ms)
+✔ R4 employee.js: successful request clears its timeout (4.149106ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (0.658779ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.569429ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.773476ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21.561983
+```
+
+Additional R5 mitigation: root .github/workflows/sis-05-checks.yml, with project working directory and the complete commands, was added. R5-ci-before.txt records the missing root workflow; R5-ci-after.json records successful YAML parsing and configuration assertions. Hosted CI is NOT RUN because push/PR remain unauthorized. R5 has the same provisional score as R3; final top-two selection remains the student decision. Earlier imported R1/R2 date/query mitigations and their evidence remain preserved separately.
+
 ### 8.3 The final checks
 
-Local verification by Codex on 2026-12-06.
+Real post-review final run by the assistant; 20 Python tests and 12 JavaScript tests.
 
 ```text
 python3 -m unittest -v
-test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /employee?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /employee.js HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /app.js HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /style.css HTTP/1.1" 200 -
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /style.css HTTP/1.1" 200 -
 ok
-test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 415 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 403 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=oops HTTP/1.1" 400 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /missing HTTP/1.1" 404 -
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /missing HTTP/1.1" 404 -
 ok
-test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/start HTTP/1.1" 409 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/state HTTP/1.1" 200 -
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 19:55:51] "GET /api/state HTTP/1.1" 200 -
 ok
 test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
 test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
@@ -455,16 +792,51 @@ test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_
 test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
 test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
 test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
+test_R3_get_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_get_storage_failure_returns_safe_json) ... ok
+test_R3_post_storage_failure_returns_safe_json (test_review_mitigations.StorageFailureTests.test_R3_post_storage_failure_returns_safe_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.585s
+Ran 20 tests in 0.593s
 
 OK
+node test_frontend_timeout.cjs
+✔ R4 app.js: cancels stalled request with understandable feedback (6.875373ms)
+✔ R4 app.js: timed-out POST is never retried automatically (1.64097ms)
+✔ R4 app.js: successful request clears its timeout (7.653898ms)
+✔ R4 app.js: malformed JSON keeps existing error feedback (0.86529ms)
+✔ R4 app.js: HTTP error keeps the server message (0.714034ms)
+✔ R4 app.js: UI controls recover after a timed-out action (0.919683ms)
+✔ R4 employee.js: cancels stalled request with understandable feedback (1.671198ms)
+✔ R4 employee.js: timed-out POST is never retried automatically (0.723932ms)
+✔ R4 employee.js: successful request clears its timeout (1.769123ms)
+✔ R4 employee.js: malformed JSON keeps existing error feedback (5.279537ms)
+✔ R4 employee.js: HTTP error keeps the server message (0.580541ms)
+✔ R4 employee.js: UI controls recover after a timed-out action (0.834853ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.30319
 node --check static/app.js
 node --check static/employee.js
 ```
 
-Tests and checks not run: browser UI workflow, platform security scan, root GitHub Actions execution and public deployment. No third-party application dependencies. No full Python lint/type configuration exists; node --check is syntax validation only. The first sandbox run could not bind a socket; the authorized local rerun above passed.
+NOT RUN: hosted CI, the configured Python 3.11/3.12/3.13 CI matrix, public deployment, large-report load/memory benchmark, actual disk-full or locked-database fault injection, platform security audit. Storage error tests inject exceptions; JS unit tests control timeout callbacks. Earlier review and baseline logs are retained with their actual older counts. No original development timing was reconstructed.
+
+Additional actual post-review browser run from a clean copy:
+
+```text
+PASS: CLI starts from a fresh copy of tracked project files; database is temporary.
+PASS: overview creates a fictional employee and starts a timer.
+PASS: personal view reads the same active timer, stops it and displays its history.
+PASS: intercepted pending browser GET aborts after 10095 ms; button unlocks; no automatic retry (1 request).
+PASS: browser page errors = 0.
+```
+
+The 10095 ms observation concerns an intercepted pending GET in a real browser; it does not measure a real network outage. Browser screenshots are post-review-ui.png and post-review-timeout.png.
 
 ### 8.4 Updated scores and what remains
 
@@ -483,16 +855,18 @@ Tests and checks not run: browser UI workflow, platform security scan, root GitH
 
 ### 9.1 A hypothetical background-agent task
 
+Assistant-authored hypothetical design, supplied for student inspection; no background agent was launched.
+
 | Safeguard | For this project |
 | --- | --- |
-| The task | |
-| Isolation (branch or worktree) | |
-| Allowed files | |
-| Commands | |
-| Time limit | |
-| Prohibited operations | |
-| Required artifacts | |
-| Human approval, failure and rollback | |
+| The task | Add ordinary boundary-date regression cases to project/test_report_contract.py without changing production logic. |
+| Isolation (branch or worktree) | A separate agent/report-dates branch and worktree from the reviewed sis-05 commit; never main. |
+| Allowed files | Only project/test_report_contract.py and a new evidence log; source, teacher files and existing user edits stay outside scope. |
+| Commands | python3 -B -m unittest -v test_report_contract; make test test-js check-js from project; report real exit codes. |
+| Time limit | Fifteen minutes, at most two correction attempts; stop with an honest failure record when the limit is reached. |
+| Prohibited operations | No push, merge, publication, production deployment, secrets, real data, dependency changes, destructive commands or external scans. |
+| Required artifacts | Change summary, exact diff, test logs, syntax-check result, run/build status and remaining risk notes; no fabricated success. |
+| Human approval, failure and rollback | Student reviews the diff and real checks before accepting anything. On failure keep the isolated branch with evidence; no automatic merge. An approved committed change can later be reverted by a normal reviewed commit without overwriting unrelated work. |
 
 ### 9.2 Release decision
 
@@ -536,33 +910,37 @@ Authentic exchange: the student-written read-only request and exact answer are i
 | Exact model | GPT-6 |
 | Prompt (summary) | Student asked for at least five risks in at least three categories, exact locations/causes/consequences/fixes, no file edits, actual test results and ranked priority. Full prompt preserved verbatim. |
 | Output I used | Exact seven-candidate review plus conditional security limitation, real 18-test run and unchanged-file verification; saved after student requested continued work. |
-| Problems I found in it | |
+| Problems I found in it | Student explicitly said independent evidence inspection is pending and supplied provisional plausible labels. This is not a personal confirmation of the assistant findings. |
 | Changes I made | No files changed during review; assistant later saved transcript and student priority response at the student request. |
 | How I verified it | Assistant compared empty git status and all 82 file hashes before/after and ran actual checks. Student independently verified findings/labels still pending. |
 
 ### 11.2 Exchange 2
 
+Documentary record of the actual original request in this conversation; not a fabricated separate mitigation prompt.
+
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Codex local app, 2026-12-06. |
+| Exact model | GPT-6 |
+| Prompt (summary) | Student requested actual local preparation of SIS 05, Practice 12 and SIS 06, in that order, separate branches, unchanged teacher files, honest commits/tests/evidence and no push/PR/submission. SIS 05 explicitly requested unchanged Tempo baseline then prepared mitigations and 18 tests. |
+| Output I used | Unchanged Tempo baseline commit 4dde655, separate imported date/query mitigations, real local 18-test/JS output, factual report, declarations and handoff. |
+| Problems I found in it | Original preparation lacked original development timings and personal judgments. Calc renderings were not GUI screenshots. These limitations were recorded; genuine later Calc UI captures were obtained in a follow-up. This is factual assistant documentation, not a student claim of personal testing. |
+| Changes I made | Assistant created local worktrees and commits, transferred supplied code and evidence, reran checks and left personal sections blank. |
+| How I verified it | Baseline ZIP compared byte for byte to its commit; teacher file SHA-256 equality; actual project/checker/validator output and clean worktree checks. |
 
 ### 11.3 Exchange 3
 
+Documentary record of the actual continued-work request and subsequent student responses.
+
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | Codex local app, 2026-12-06. |
+| Exact model | GPT-6 |
+| Prompt (summary) | Student asked to continue required work and why Git commits were not being made. Then the student named SQLite, fetch timeout and CI as priorities and explicitly supplied only provisional plausible labels with L/I values pending personal evidence inspection. |
+| Output I used | Saved authentic review and priorities; implemented R3 and R4 in separate commits and configured root CI. Concrete evidence links were shown to the student. |
+| Problems I found in it | Assistant initially omitted DOM methods in its JS test stub. Initial failed harness logs were retained; the corrected harness reproduced red on unchanged Git source before green on fixed source. Student final critique/approval and residual scores remain pending. |
+| Changes I made | Assistant added safe storage responses, bounded fetch waits, behavior tests, exact logs and root CI; no push, PR, merge, identity change or student signature. |
+| How I verified it | R3: two tests red/green with four injected-error subcases; corrected R4: 4 pass/8 fail before, 12 pass after; final 20 Python + 12 JS tests and both syntax checks passed. YAML/configuration parsed; hosted CI NOT RUN. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 

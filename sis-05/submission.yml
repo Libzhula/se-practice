@@ -38,7 +38,7 @@ decision:
   pattern:                      # applied | not-warranted   from report.md 4.3
   level:                        # 0 | 1 | 2 | 3   from report.md 7.2
   top_two: []                   # the IDs from 6.2, highest first, e.g. [R1, R3]
-  mitigated: [R1, R2]
+  mitigated: [R3, R4]
   release:                      # go | conditional | no-go
 
 checker:                        # from your LAST run of python tests/check_sis.py
@@ -50,13 +50,9 @@ checker:                        # from your LAST run of python tests/check_sis.p
   known_fails: [L3, L4, L6, L7, L8, L9, L10, L12, L13, L14, L15]
 
 review_findings:
-  # Three or more. One line each, and each one names what it is about: a risk ID (R1...),
-  # an acceptance criterion (AC1-AC5), a readiness row (1a-3d), or a file.
-  # Worthless:        "The AI found some risks that were not real"
-  # Worth everything: "R1: splitter.py line 16 evals the shares field; test_R1 failed before the fix - confirmed"
-  -
-  -
-  -
+  - R3: Student prioritizes predictable API error handling; SQLite evidence is assistant-run and personally unverified, so the current student label remains plausible.
+  - R4: Student prioritizes recovery from blocked UI; corrected timeout regression evidence is provided and the student label remains plausible pending inspection.
+  - R5: Student prioritizes an automatic gate for agent changes; root CI is now configured, hosted execution is NOT RUN, and the student label remains plausible.
 
 honesty:
   baseline_unchanged: yes
