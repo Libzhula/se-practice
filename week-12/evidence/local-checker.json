@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 9,
-    "FAIL": 9,
+    "PASS": 11,
+    "FAIL": 7,
     "ERROR": 0
   },
   "total": 18,
@@ -52,8 +52,8 @@
     {
       "id": "L2",
       "title": "report 2: version, booking data, expected behaviour, the existing checks",
-      "verdict": "FAIL",
-      "message": "section 2 needs: 2.3: what the baseline screenshot shows"
+      "verdict": "PASS",
+      "message": "baseline frozen, no existing checks"
     },
     {
       "id": "L3",
@@ -65,13 +65,13 @@
       "id": "L4",
       "title": "report 4: three parts in app/ files, run commands, the prompt as sent, files decided",
       "verdict": "FAIL",
-      "message": "section 4.3: the deck's implementation prompt, word for word, with [environment] replaced; 4.3: the answer (30+ words); 4.4: every changed file with accept / modify / reject and why (+1 more)"
+      "message": "section 4.3: the deck's implementation prompt, word for word, with [environment] replaced; 4.3: the answer (30+ words); 4.4: every changed file with accept / modify / reject and why"
     },
     {
       "id": "L5",
       "title": "report 5: a free plan, the configuration, what it cannot do, what is simulated",
-      "verdict": "FAIL",
-      "message": "section 5.4: what is incomplete, mocked or simulated, or none"
+      "verdict": "PASS",
+      "message": "free plan, configuration recorded, 1 row(s) on what it cannot do"
     },
     {
       "id": "L6",

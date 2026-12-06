@@ -8,9 +8,9 @@ PASS   D5   assistant.tool                                                      
 PASS   D6   assistant.model is an exact model name or not displayed                        assistant.model: GPT-6
 PASS   D7   project: starting point, baseline commit, language, builder and its free plan  new, js, then LibreOffice Calc (free (local LibreOffice desktop))
 PASS   D8   checker numbers add up                                                         pass + fail + error = 18
-PASS   D9   checker numbers match a run made now                                           declared 9/9/0, a run now gives 9/9/0
-PASS   D10  checker.commit                                                                 checker.commit: fad9fc9
-PASS   D11  known_fails lists exactly what still fails                                     known_fails matches the checker: ['E3', 'L2', 'L4', 'L5', 'L6', 'L7', 'L10', 'L11', 'L12']
+PASS   D9   checker numbers match a run made now                                           declared 11/7/0, a run now gives 11/7/0
+PASS   D10  checker.commit                                                                 checker.commit: b4a191b
+PASS   D11  known_fails lists exactly what still fails                                     known_fails matches the checker: ['E3', 'L4', 'L6', 'L7', 'L10', 'L11', 'L12']
 FAIL   D12  counts and the recommendation match lab-report.md                              decision.recommended must be one of: code-based | low-code
 FAIL   D13  review_findings: three, each naming what it is about                           review_findings needs 3 or more lines, each naming a test case, an SC, a reason code or a file (found 0, 0 too thin)
 PASS   D14  honesty block answered                                                         honesty block answered

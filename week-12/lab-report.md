@@ -333,9 +333,7 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 | Check | Why it stays |
 | --- | --- |
 | E3 | no evidence/lowcode-....png |
-| L2 | section 2 needs: 2.3: what the baseline screenshot shows |
-| L4 | section 4.3: the deck's implementation prompt, word for word, with [environment] replaced; 4.3: the answer (30+ words); 4.4: every changed file with accept / modify / reject and why (+1 more) |
-| L5 | section 5.4: what is incomplete, mocked or simulated, or none |
+| L4 | section 4.3: the deck's implementation prompt, word for word, with [environment] replaced; 4.3: the answer (30+ words); 4.4: every changed file with accept / modify / reject and why |
 | L6 | section 6: T1: code verdict, low-code verdict; T2: code verdict, low-code verdict; T3: code verdict, low-code verdict (+5 more) |
 | L7 | section 7.1: whole minutes for both builds in setup; 7.1: whole minutes for both builds in implementation; 7.1: whole minutes for both builds in debugging (+3 more) |
 | L10 | section 9.3: 3+ claims with what you checked and a label (found 0) |
