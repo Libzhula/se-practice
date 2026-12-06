@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 11,
-    "FAIL": 7,
+    "PASS": 12,
+    "FAIL": 6,
     "ERROR": 0
   },
   "total": 18,
@@ -40,8 +40,8 @@
     {
       "id": "E3",
       "title": "evidence/: a real screenshot of the low-code build (lowcode-...)",
-      "verdict": "FAIL",
-      "message": "no evidence/lowcode-....png"
+      "verdict": "PASS",
+      "message": "evidence/lowcode-form.png"
     },
     {
       "id": "L1",

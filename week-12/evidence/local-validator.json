@@ -59,19 +59,19 @@
       "id": "D9",
       "title": "checker numbers match a run made now",
       "verdict": "PASS",
-      "message": "declared 11/7/0, a run now gives 11/7/0"
+      "message": "declared 12/6/0, a run now gives 12/6/0"
     },
     {
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: 41750b9"
+      "message": "checker.commit: 570492f"
     },
     {
       "id": "D11",
       "title": "known_fails lists exactly what still fails",
       "verdict": "PASS",
-      "message": "known_fails matches the checker: ['E3', 'L4', 'L6', 'L7', 'L10', 'L11', 'L12']"
+      "message": "known_fails matches the checker: ['L4', 'L6', 'L7', 'L10', 'L11', 'L12']"
     },
     {
       "id": "D12",
@@ -104,14 +104,13 @@
       "lowcode_builder": "LibreOffice Calc",
       "lowcode_plan": "free (local LibreOffice desktop)"
     },
-    "commit": "41750b9",
+    "commit": "570492f",
     "checker": {
-      "pass": 11,
-      "fail": 7,
+      "pass": 12,
+      "fail": 6,
       "error": 0
     },
     "known_fails": [
-      "E3",
       "L4",
       "L6",
       "L7",

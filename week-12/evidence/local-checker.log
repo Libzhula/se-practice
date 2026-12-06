@@ -5,7 +5,7 @@ PASS   A2   app/ and lowcode/ are clean: no .env, dependencies, nested .git or k
 PASS   A3   lowcode/: an export, or a README saying why there is none                                    2 export file(s), e.g. lowcode/formulas.txt
 PASS   E1   evidence/: a real baseline screenshot (baseline.png)                                         evidence/baseline.png
 PASS   E2   evidence/: the code build at desktop and narrow width (code-desktop, code-narrow)            desktop and narrow screenshots
-FAIL   E3   evidence/: a real screenshot of the low-code build (lowcode-...)                             no evidence/lowcode-....png
+PASS   E3   evidence/: a real screenshot of the low-code build (lowcode-...)                             evidence/lowcode-form.png
 PASS   L1   report 1: starting point, baseline commit, stack, builder, assistant, model                  setup recorded
 PASS   L2   report 2: version, booking data, expected behaviour, the existing checks                     baseline frozen, no existing checks
 PASS   L3   report 3: user story, SC1-SC6 for both builds, inputs and outputs                            user story, SC1-SC6 for both builds, eight fields
@@ -19,6 +19,6 @@ FAIL   L10  report 9.2-9.3: the comparison prompt as sent, the answer, 3+ claims
 FAIL   L11  report 9.4: the recommendation, 40+ words                                                    section 9.4: one answer after **Recommended:** - code-based or low-code; why, 40+ words (found 0)
 FAIL   L12  report 10: the reflection, 80-150 words, naming a test case                                  section 10: 0 words, the task asks for 80-150; name at least one test case (T1-T8)
 ------------------------------------------------------------------------------
-SUMMARY pass=11 fail=7 error=0   (18 checks)
+SUMMARY pass=12 fail=6 error=0   (18 checks)
 Every FAIL or ERROR you keep goes in lab-report.md section 9.5 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.
