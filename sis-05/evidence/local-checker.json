@@ -1,0 +1,173 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 12,
+    "FAIL": 11,
+    "ERROR": 0
+  },
+  "total": 23,
+  "rows": [
+    {
+      "id": "P1",
+      "title": "project/: source files and a README",
+      "verdict": "PASS",
+      "message": "9 source files, project/README.md"
+    },
+    {
+      "id": "P2",
+      "title": "project/ is clean: no .env, dependencies, nested .git or keys; under 10 MB",
+      "verdict": "PASS",
+      "message": "clean"
+    },
+    {
+      "id": "P3",
+      "title": "project/AGENTS.md or CLAUDE.md exists",
+      "verdict": "PASS",
+      "message": "project/AGENTS.md"
+    },
+    {
+      "id": "P4",
+      "title": "AGENTS.md covers the seven topics",
+      "verdict": "PASS",
+      "message": "seven topics under headings"
+    },
+    {
+      "id": "P5",
+      "title": "AGENTS.md forbids secrets, deployment, destructive commands, unreviewed dependencies",
+      "verdict": "PASS",
+      "message": "the four forbidden actions are stated"
+    },
+    {
+      "id": "P6",
+      "title": "project/ has at least one test file",
+      "verdict": "PASS",
+      "message": "2 test file(s), e.g. project/test_app.py"
+    },
+    {
+      "id": "R1",
+      "title": "report 2.3: the baseline output",
+      "verdict": "PASS",
+      "message": "baseline output pasted"
+    },
+    {
+      "id": "R2",
+      "title": "report 8.3: the final output",
+      "verdict": "PASS",
+      "message": "final output pasted"
+    },
+    {
+      "id": "L1",
+      "title": "report 1: project, stack, origin, baseline commit, assistant, model",
+      "verdict": "PASS",
+      "message": "setup recorded"
+    },
+    {
+      "id": "L2",
+      "title": "report 2.1-2.2: the repository map and 3+ commands with results",
+      "verdict": "PASS",
+      "message": "map filled, 3 commands"
+    },
+    {
+      "id": "L3",
+      "title": "report 2.4: 3+ weaknesses with evidence, fact or assumption",
+      "verdict": "FAIL",
+      "message": "section 2.4: 3+ weaknesses, each with evidence and fact / assumption (found 0)"
+    },
+    {
+      "id": "L4",
+      "title": "report 2.5: 3-5 acceptance criteria with how each is checked",
+      "verdict": "FAIL",
+      "message": "section 2.5: 3-5 criteria (AC1-AC5), each with how you check it (found 0)"
+    },
+    {
+      "id": "L5",
+      "title": "report 3: the file, how the assistant reads it, where each topic is",
+      "verdict": "PASS",
+      "message": "file, loading, seven topics located"
+    },
+    {
+      "id": "L6",
+      "title": "report 4: the problem, the pattern, the decision, the checks after",
+      "verdict": "FAIL",
+      "message": "section 4.1: the problem, located (15+ words); 4.2: the pattern you evaluated (15+ words); 4.3: one decision after **Decision:** - applied or not warranted; 4.3: why, and before / after (20+ words); 4.4: the real output of the checks after the decision"
+    },
+    {
+      "id": "L7",
+      "title": "report 5: read-only, the prompt, the answer, 5+ findings in 3+ categories",
+      "verdict": "FAIL",
+      "message": "section 5.1: how it could not modify files, and what it was given (10+ words); 5.1: the prompt as sent (15+ words); 5.1: the answer (50+ words)"
+    },
+    {
+      "id": "L8",
+      "title": "report 6: 5+ risks, 2 confirmed, scores = L x I; the top two",
+      "verdict": "FAIL",
+      "message": "section 6: 0 risks, 5 needed; 0 confirmed, 2 needed; 0 categories, 3 needed (+1 more)"
+    },
+    {
+      "id": "L9",
+      "title": "report 7: eleven audit rows; the level by the 80% rule; gaps",
+      "verdict": "FAIL",
+      "message": "section 7.1: yes / no and the evidence for rows 1a, 1b, 1c, 1d, 2a, 2b, 2c, 3a, 3b, 3c, 3d; 7.2: the level as one digit after **Level:**; 7.2: the missing evidence for the next level (10+ words)"
+    },
+    {
+      "id": "L10",
+      "title": "report 8.1-8.2, 8.4: two confirmed risks mitigated, diffs, residual scores",
+      "verdict": "FAIL",
+      "message": "section 8.1: R1 is not a confirmed risk in 6.1; 8.1: what you changed and what you rejected (10+ words); 8.2: R2 is not a confirmed risk in 6.1 (+5 more)"
+    },
+    {
+      "id": "L11",
+      "title": "report 8.3: what was not run",
+      "verdict": "PASS",
+      "message": "tests not run listed"
+    },
+    {
+      "id": "L12",
+      "title": "report 9.1: the eight safeguards",
+      "verdict": "FAIL",
+      "message": "section 9.1: 4+ words for The task, Isolation, Allowed files, Commands, Time limit, Prohibited operations, Required artifacts, Human approval"
+    },
+    {
+      "id": "L13",
+      "title": "report 9.2: the decision, 80-150 words, two risk IDs",
+      "verdict": "FAIL",
+      "message": "section 9.2: one decision after **Decision:** - GO, CONDITIONAL or NO-GO; 0 words, the task asks for 80-150; name two or more risk IDs from your register"
+    },
+    {
+      "id": "L14",
+      "title": "report 10: the reflection, 200-300 words",
+      "verdict": "FAIL",
+      "message": "section 10: 0 words, the task asks for 200-300"
+    },
+    {
+      "id": "L15",
+      "title": "report 11: 3+ complete AI exchanges",
+      "verdict": "FAIL",
+      "message": "section 11: 0 complete exchanges (all seven rows), 3 needed"
+    }
+  ],
+  "measured": {
+    "project_files": 18,
+    "test_files": [
+      "project/test_app.py",
+      "project/test_report_contract.py"
+    ],
+    "agents_file": "project/AGENTS.md",
+    "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f",
+    "commands": 3,
+    "acceptance_criteria": 0,
+    "findings": 0,
+    "risks": 0,
+    "risks_confirmed": 0,
+    "top_two": [],
+    "level_declared": null,
+    "level_computed": null,
+    "mitigated": [
+      "R1",
+      "R2"
+    ],
+    "release": null,
+    "reflection_words": 0,
+    "exchanges": 0
+  }
+}

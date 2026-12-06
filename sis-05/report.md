@@ -2,7 +2,9 @@
 
 **Name:**
 **Group:**
-**Date:**
+**Date:** 2026-12-06
+
+Technical preparation by Codex; this is not a completed student submission. Labels, scores, acceptance criteria, pattern/readiness/release decisions and reflection remain for the student. Imported historical evidence is under evidence/imported-preparation and is not a new run.
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -16,10 +18,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Project (name, and what it does in one line) | Tempo, a fictional local employee timer and UTC reporting demo. |
 | Language and stack | Python standard library, SQLite, HTML, CSS and vanilla JavaScript. |
 | Where it comes from (my own / Smart Campus / other: say what) | Own project: Libzhula/tempo-time-tracker. Original source at 36ea6c9d3a37c6105941011279ecf598027073c5; not the coursework baseline commit. |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | ChatGPT (По), preparing files and running local checks. |
-| Exact model (with its version, or `not displayed`) | not displayed |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | AI preparation used a local Linux sandbox and fictional data; student rerun pending. |
+| Baseline commit — the project brought in unchanged (§3 of the README) | 4dde655c4804f339c801c3caaff7faaa73ed015f |
+| Assistant (tool) | Codex (local app); imported ChatGPT preparation disclosed separately. |
+| Exact model (with its version, or `not displayed`) | GPT-6 |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | Codex ran local Linux checks on 2026-12-06 with fictional data. Human inspection remains pending. |
 
 ---
 
@@ -50,39 +52,39 @@ At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** 
 
 ### 2.3 Baseline output
 
-The **real** output of the baseline test run (or of running the program, if there were no tests):
+Repeated local baseline verification by Codex, before either mitigation; original project unchanged.
 
 ```text
 python3 -m unittest -v
-test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /employee?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /employee.js HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /app.js HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /style.css HTTP/1.1" 200 -
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 19:15:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /style.css HTTP/1.1" 200 -
 ok
-test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 415 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 403 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=oops HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /missing HTTP/1.1" 404 -
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /missing HTTP/1.1" 404 -
 ok
-test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/start HTTP/1.1" 409 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [05/Dec/2026 21:25:59] "GET /api/state HTTP/1.1" 200 -
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 19:15:37] "GET /api/state HTTP/1.1" 200 -
 ok
 test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
 test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
@@ -97,7 +99,7 @@ test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_
 test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.543s
+Ran 16 tests in 0.585s
 
 OK
 node --check static/app.js
@@ -135,7 +137,7 @@ Three to five things that must still be true after every change, and how you che
 | --- | --- |
 | File (`project/AGENTS.md` or `project/CLAUDE.md`) | project/AGENTS.md |
 | Created or improved? | Created in this draft; absent in the original snapshot. |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | Not verified. The assistant prepared the file; check your tool and record actual loading. |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | Codex explicitly read the complete file using cat before editing project files. Student review tool loading remains pending. |
 
 ### 3.2 What it covers
 
@@ -273,75 +275,143 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R1 (technical identifier; student scoring and confirmation pending).
 
-**What I changed, and what I rejected from the assistant's proposal:**
-
-The test that fails before the fix (or why a test is not feasible):
+Codex transferred the prepared canonical-date guard. Student must review and decide what to accept or reject. Test name was prefixed with R1.
 
 ```text
-(paste here)
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... FAIL
+test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... FAIL
+
+======================================================================
+FAIL: test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 12, in test_R1_reject_noncanonical_dates_before_read
+    app.Tracker.report(tracker, "20261029", "2026-10-29")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 113, in report
+    now = self.now()
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 9, in unexpected_clock
+    self.fail("invalid input reached the report clock")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: invalid input reached the report clock
+
+======================================================================
+FAIL: test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 25, in test_R2_report_query_must_contain_single_from_and_to
+    self.assertEqual(statuses, [400])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [200] != [400]
+
+First differing element 0:
+200
+400
+
+- [200]
+?  ^
+
++ [400]
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=2)
 ```
 
-The diff (`git diff`):
-
-```text
-(paste here)
+```diff
+diff --git a/sis-05/project/app.py b/sis-05/project/app.py
+index 37f864e..7bbb944 100644
+--- a/sis-05/project/app.py
++++ b/sis-05/project/app.py
+@@ -104,7 +104,7 @@ class Tracker:
+     def report(self, start, end):
+         try:
+             first, last = date.fromisoformat(start), date.fromisoformat(end)
+-            if first > last:
++            if first.isoformat() != start or last.isoformat() != end or first > last:
+                 raise ValueError
+             low = datetime.combine(first, time(), timezone.utc).timestamp()
+             high = datetime.combine(last + timedelta(days=1), time(), timezone.utc).timestamp()
 ```
+
+After R1: see evidence/local-R1-after.log (1 test, OK).
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R2 (technical identifier; student scoring and confirmation pending).
 
-**What I changed, and what I rejected from the assistant's proposal:**
+Codex transferred the prepared single-value query guard. Student must review and decide what to accept or reject. Test name was prefixed with R2. The failing run for both tests is in §8.1.
 
-The test that fails before the fix (or why a test is not feasible):
-
-```text
-(paste here)
+```diff
+diff --git a/sis-05/project/app.py b/sis-05/project/app.py
+index 7bbb944..b58f7bc 100644
+--- a/sis-05/project/app.py
++++ b/sis-05/project/app.py
+@@ -159,8 +159,10 @@ def make_handler(tracker):
+                 if url.path == '/api/state':
+                     return self.reply(200, {'employees': tracker.employees(), 'server_time': tracker.now()})
+                 if url.path == '/api/report':
+-                    q = parse_qs(url.query)
+-                    return self.reply(200, tracker.report(q.get('from', [''])[0], q.get('to', [''])[0]))
++                    q = parse_qs(url.query, keep_blank_values=True)
++                    if len(q.get('from', [])) != 1 or len(q.get('to', [])) != 1:
++                        raise Problem('Передайте один параметр from и один параметр to.')
++                    return self.reply(200, tracker.report(q['from'][0], q['to'][0]))
+                 self.reply(404, {'error': 'Не найдено.'})
+             except Problem as exc:
+                 self.reply(exc.status, {'error': str(exc)})
 ```
 
-The diff (`git diff`):
-
 ```text
-(paste here)
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
+test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
 ```
 
 ### 8.3 The final checks
 
-The real output of the final test run (and any other check you ran):
+Local verification by Codex on 2026-12-06.
 
 ```text
 python3 -m unittest -v
-test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [05/Dec/2026 21:26:00] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /employee?id=1 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /employee.js HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /app.js HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /style.css HTTP/1.1" 200 -
+test_assets (test_app.HTTPTests.test_assets) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /employee?id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /employee.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /style.css HTTP/1.1" 200 -
 ok
-test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 415 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 403 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/report?from=oops HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /missing HTTP/1.1" 404 -
+test_bad_requests (test_app.HTTPTests.test_bad_requests) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 415 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=oops HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /missing HTTP/1.1" 404 -
 ok
-test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/start HTTP/1.1" 409 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_http_flow (test_app.HTTPTests.test_http_flow) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/start HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/employees HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/start HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "POST /api/stop HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/state HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+test_personal_tracker_and_overview_share_records (test_app.HTTPTests.test_personal_tracker_and_overview_share_records) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/employees HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/start HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "POST /api/stop HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/report?from=2020-01-01&to=2030-01-01 HTTP/1.1" 200 -
 ok
-test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [05/Dec/2026 21:26:00] "GET /api/state HTTP/1.1" 200 -
+test_state_includes_server_clock (test_app.HTTPTests.test_state_includes_server_clock) ... 127.0.0.1 - - [06/Dec/2026 19:16:10] "GET /api/state HTTP/1.1" 200 -
 ok
 test_complete_flow_and_persistence (test_app.TrackerTests.test_complete_flow_and_persistence) ... ok
 test_concurrent_start_creates_exactly_one_timer (test_app.TrackerTests.test_concurrent_start_creates_exactly_one_timer) ... ok
@@ -354,22 +424,18 @@ test_invalid_periods (test_app.TrackerTests.test_invalid_periods) ... ok
 test_repeated_start_and_stop (test_app.TrackerTests.test_repeated_start_and_stop) ... ok
 test_running_entry_is_clipped_to_period_end (test_app.TrackerTests.test_running_entry_is_clipped_to_period_end) ... ok
 test_running_timer_survives_restart (test_app.TrackerTests.test_running_timer_survives_restart) ... ok
-test_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_reject_noncanonical_dates_before_read) ... ok
-test_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_report_query_must_contain_single_from_and_to) ... ok
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
+test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.588s
+Ran 18 tests in 0.585s
 
 OK
 node --check static/app.js
 node --check static/employee.js
 ```
 
-Tests and checks I did not run, and why:
-
-No public deployment, dependency scanner or browser-driven workflow test was performed. The test environment was local and the project declares no third-party dependencies.
-
-<!-- Write below this line. "None" only if it is true. -->
+Tests and checks not run: browser UI workflow, platform security scan, root GitHub Actions execution and public deployment. No third-party application dependencies. No full Python lint/type configuration exists; node --check is syntax validation only. The first sandbox run could not bind a socket; the authorized local rerun above passed.
 
 ### 8.4 Updated scores and what remains
 
@@ -469,8 +535,19 @@ At least **three** complete exchanges.
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+Use the same IDs as `checker.known_fails` in submission.yml. These are current official checker results; no checker was edited. Personal work is still pending.
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L3 | section 2.4: 3+ weaknesses, each with evidence and fact / assumption (found 0) |
+| L4 | section 2.5: 3-5 criteria (AC1-AC5), each with how you check it (found 0) |
+| L6 | section 4.1: the problem, located (15+ words); 4.2: the pattern you evaluated (15+ words); 4.3: one decision after **Decision:** - applied or not warranted; 4.3: why, and before / after (20+ words); 4.4: the real output of the checks after the decision |
+| L7 | section 5.1: how it could not modify files, and what it was given (10+ words); 5.1: the prompt as sent (15+ words); 5.1: the answer (50+ words) |
+| L8 | section 6: 0 risks, 5 needed; 0 confirmed, 2 needed; 0 categories, 3 needed (+1 more) |
+| L9 | section 7.1: yes / no and the evidence for rows 1a, 1b, 1c, 1d, 2a, 2b, 2c, 3a, 3b, 3c, 3d; 7.2: the level as one digit after **Level:**; 7.2: the missing evidence for the next level (10+ words) |
+| L10 | section 8.1: R1 is not a confirmed risk in 6.1; 8.1: what you changed and what you rejected (10+ words); 8.2: R2 is not a confirmed risk in 6.1 (+5 more) |
+| L12 | section 9.1: 4+ words for The task, Isolation, Allowed files, Commands, Time limit, Prohibited operations, Required artifacts, Human approval |
+| L13 | section 9.2: one decision after **Decision:** - GO, CONDITIONAL or NO-GO; 0 words, the task asks for 80-150; name two or more risk IDs from your register |
+| L14 | section 10: 0 words, the task asks for 200-300 |
+| L15 | section 11: 0 complete exchanges (all seven rows), 3 needed |
+

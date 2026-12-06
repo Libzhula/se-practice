@@ -1,0 +1,134 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 9,
+    "FAIL": 5,
+    "ERROR": 0
+  },
+  "total": 14,
+  "rows": [
+    {
+      "id": "D1",
+      "title": "schema and assignment",
+      "verdict": "PASS",
+      "message": "schema 1, assignment sis-05"
+    },
+    {
+      "id": "D2",
+      "title": "student.name and student.group",
+      "verdict": "FAIL",
+      "message": "empty: student.name, student.group"
+    },
+    {
+      "id": "D3",
+      "title": "student.student_id",
+      "verdict": "FAIL",
+      "message": "student.student_id is empty"
+    },
+    {
+      "id": "D4",
+      "title": "student.github",
+      "verdict": "PASS",
+      "message": "student.github: Libzhula"
+    },
+    {
+      "id": "D5",
+      "title": "assistant.tool",
+      "verdict": "PASS",
+      "message": "assistant.tool: Codex local app (imported ChatGPT preparation separately disclosed)"
+    },
+    {
+      "id": "D6",
+      "title": "assistant.model is an exact model name or not displayed",
+      "verdict": "PASS",
+      "message": "assistant.model: GPT-6"
+    },
+    {
+      "id": "D7",
+      "title": "project: name, language, origin, baseline commit",
+      "verdict": "PASS",
+      "message": "Tempo (python, own) from 4dde655c4804f339c801c3caaff7faaa73ed015f"
+    },
+    {
+      "id": "D8",
+      "title": "checker numbers add up",
+      "verdict": "PASS",
+      "message": "pass + fail + error = 23"
+    },
+    {
+      "id": "D9",
+      "title": "checker numbers match a run made now",
+      "verdict": "PASS",
+      "message": "declared 12/11/0, a run now gives 12/11/0"
+    },
+    {
+      "id": "D10",
+      "title": "checker.commit",
+      "verdict": "PASS",
+      "message": "checker.commit: 4d28327"
+    },
+    {
+      "id": "D11",
+      "title": "known_fails lists exactly what still fails",
+      "verdict": "PASS",
+      "message": "known_fails matches the checker: ['L3', 'L4', 'L6', 'L7', 'L8', 'L9', 'L10', 'L12', 'L13', 'L14', 'L15']"
+    },
+    {
+      "id": "D12",
+      "title": "counts and decisions match report.md",
+      "verdict": "FAIL",
+      "message": "decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.top_two must be a list of two risk IDs, e.g. [R1, R3]; decision.mitigated must be a list of two risk IDs, e.g. [R1, R3]; decision.release must be one of: go | conditional | no-go"
+    },
+    {
+      "id": "D13",
+      "title": "review_findings: three, each naming what it is about",
+      "verdict": "FAIL",
+      "message": "review_findings needs 3 or more lines, each naming a risk ID, an AC, a readiness row or a file (found 0, 0 too thin)"
+    },
+    {
+      "id": "D14",
+      "title": "honesty block answered",
+      "verdict": "FAIL",
+      "message": "must be yes or no: no_secrets_or_personal_data"
+    }
+  ],
+  "declared": {
+    "student_id": "",
+    "github": "Libzhula",
+    "group": "",
+    "tool": "Codex local app (imported ChatGPT preparation separately disclosed)",
+    "model": "GPT-6",
+    "project": {
+      "name": "Tempo",
+      "language": "python",
+      "origin": "own",
+      "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
+    },
+    "commit": "4d28327",
+    "checker": {
+      "pass": 12,
+      "fail": 11,
+      "error": 0
+    },
+    "known_fails": [
+      "L3",
+      "L4",
+      "L6",
+      "L7",
+      "L8",
+      "L9",
+      "L10",
+      "L12",
+      "L13",
+      "L14",
+      "L15"
+    ],
+    "counts": {
+      "findings": "0",
+      "risks": "0",
+      "risks_confirmed": "0",
+      "exchanges": "0"
+    },
+    "findings": []
+  }
+}

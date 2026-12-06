@@ -1,0 +1,29 @@
+SIS #05 - repository customization, agent readiness and risk governance
+
+PASS   P1   project/: source files and a README                                                   9 source files, project/README.md
+PASS   P2   project/ is clean: no .env, dependencies, nested .git or keys; under 10 MB            clean
+PASS   P3   project/AGENTS.md or CLAUDE.md exists                                                 project/AGENTS.md
+PASS   P4   AGENTS.md covers the seven topics                                                     seven topics under headings
+PASS   P5   AGENTS.md forbids secrets, deployment, destructive commands, unreviewed dependencies  the four forbidden actions are stated
+PASS   P6   project/ has at least one test file                                                   2 test file(s), e.g. project/test_app.py
+PASS   R1   report 2.3: the baseline output                                                       baseline output pasted
+PASS   R2   report 8.3: the final output                                                          final output pasted
+PASS   L1   report 1: project, stack, origin, baseline commit, assistant, model                   setup recorded
+PASS   L2   report 2.1-2.2: the repository map and 3+ commands with results                       map filled, 3 commands
+FAIL   L3   report 2.4: 3+ weaknesses with evidence, fact or assumption                           section 2.4: 3+ weaknesses, each with evidence and fact / assumption (found 0)
+FAIL   L4   report 2.5: 3-5 acceptance criteria with how each is checked                          section 2.5: 3-5 criteria (AC1-AC5), each with how you check it (found 0)
+PASS   L5   report 3: the file, how the assistant reads it, where each topic is                   file, loading, seven topics located
+FAIL   L6   report 4: the problem, the pattern, the decision, the checks after                    section 4.1: the problem, located (15+ words); 4.2: the pattern you evaluated (15+ words); 4.3: one decision after **Decision:** - applied or not warranted; 4.3: why, and before / after (20+ words); 4.4: the real output of the checks after the decision
+FAIL   L7   report 5: read-only, the prompt, the answer, 5+ findings in 3+ categories             section 5.1: how it could not modify files, and what it was given (10+ words); 5.1: the prompt as sent (15+ words); 5.1: the answer (50+ words)
+FAIL   L8   report 6: 5+ risks, 2 confirmed, scores = L x I; the top two                          section 6: 0 risks, 5 needed; 0 confirmed, 2 needed; 0 categories, 3 needed (+1 more)
+FAIL   L9   report 7: eleven audit rows; the level by the 80% rule; gaps                          section 7.1: yes / no and the evidence for rows 1a, 1b, 1c, 1d, 2a, 2b, 2c, 3a, 3b, 3c, 3d; 7.2: the level as one digit after **Level:**; 7.2: the missing evidence for the next level (10+ words)
+FAIL   L10  report 8.1-8.2, 8.4: two confirmed risks mitigated, diffs, residual scores            section 8.1: R1 is not a confirmed risk in 6.1; 8.1: what you changed and what you rejected (10+ words); 8.2: R2 is not a confirmed risk in 6.1 (+5 more)
+PASS   L11  report 8.3: what was not run                                                          tests not run listed
+FAIL   L12  report 9.1: the eight safeguards                                                      section 9.1: 4+ words for The task, Isolation, Allowed files, Commands, Time limit, Prohibited operations, Required artifacts, Human approval
+FAIL   L13  report 9.2: the decision, 80-150 words, two risk IDs                                  section 9.2: one decision after **Decision:** - GO, CONDITIONAL or NO-GO; 0 words, the task asks for 80-150; name two or more risk IDs from your register
+FAIL   L14  report 10: the reflection, 200-300 words                                              section 10: 0 words, the task asks for 200-300
+FAIL   L15  report 11: 3+ complete AI exchanges                                                   section 11: 0 complete exchanges (all seven rows), 3 needed
+------------------------------------------------------------------------------
+SUMMARY pass=12 fail=11 error=0   (23 checks)
+Every FAIL or ERROR you keep goes in report.md section 11.4 and in submission.yml known_fails.
+One you report and explain costs you nothing. One you hide costs the whole criterion.
