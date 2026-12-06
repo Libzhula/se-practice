@@ -37,3 +37,5 @@ Authorized push succeeded for sis-05 (64f891d). Hosted Actions run 47665402301 p
 ## Final student inputs
 
 Level 0, additional ChatGPT GPT-6.2 and fictional-data confirmation are saved in student-audit-and-disclosure.txt. Report contains the exact student pattern, GO and 224-word reflection; residual R3/R4/R5 scores are 2/2/4. Signature remains blank and independent source/diff inspection remains explicitly unperformed. Two structural checker limitations remain (English-only prohibition regex and additions-only diff detection); teacher tools are unchanged.
+
+Latest confirmation, 2026-12-06: the student personally compared the displayed diffs and run outputs, without rerunning tests. The student authorized the typed signature in AI_USAGE.md; it has been entered as Alexandr Vainshtok, dated 2026-12-06. This supersedes earlier pending-signature/diff-review statements; broader independent source inspection is not claimed. Evidence: student-signature-authorization.txt.

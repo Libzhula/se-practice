@@ -11,3 +11,5 @@ Known parser limitations: L7 recognizes English no-edit wording only, while the 
 Push of sis-05 was explicitly authorized after the student assessment. PR creation/merge and Teams submission remain unauthorized.
 
 Hosted CI now passed on Python 3.11/3.12/3.13 for pushed commit 64f891d (run 47665402301); exact logs are in evidence. The student assessment explicitly remains based on supplied evidence rather than personal source inspection/retesting.
+
+Latest confirmation, 2026-12-06: the student personally compared the displayed diffs and run outputs, without rerunning tests. The student authorized the typed signature in AI_USAGE.md; it has been entered as Alexandr Vainshtok, dated 2026-12-06. This supersedes earlier pending-signature/diff-review statements; broader independent source inspection is not claimed. Evidence: student-signature-authorization.txt.

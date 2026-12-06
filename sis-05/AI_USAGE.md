@@ -16,7 +16,7 @@ no change afterwards:** the user prohibited modifications and all 82 file hashes
 
 **Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** no — the student explicitly based labels on supplied evidence and did not personally inspect source or rerun tests.
 
-**Every change to `project/` was reviewed by me as a diff before I accepted it:** no — independent personal source/diff review was not reported; implementation and test work was performed by Codex.
+**Every change to `project/` was reviewed by me as a diff before I accepted it:** the student now confirms personally comparing the displayed diffs and run outputs. This confirmation followed implementation; prior review of every project change is not claimed. Tests were not personally rerun.
 <!-- Name anything you accepted without reading. -->
 
 **`AGENTS.md`: the assistant loaded it by itself / I pasted it / I did not use it with an assistant:** Codex explicitly read the complete file using the local file tools; automatic-loading behavior was not relied on.
@@ -32,8 +32,8 @@ written by me:** student priorities, labels/scores, pattern/readiness/release ch
 **Anything I accepted from the AI without fully understanding it:**
 <!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
 
-Signed: [student signature pending]
-Date:
+Signed: Alexandr Vainshtok
+Date: 2026-12-06
 
 Follow-up evidence: student-review-prompt.txt and student-review-answer.md preserve the actual student request and unedited answer. Snapshots and check logs are adjacent. User priorities are saved verbatim in student-priorities.txt. The no-edit review was prompt-constrained, with no OS-enforced write lock, and happened after earlier imported mitigations. Do not claim the student personally ran the assistant diagnostics.
 
@@ -46,3 +46,5 @@ Student supplied the no-pattern decision, residual scores and GO justification, 
 Hosted confirmation after push authorization: GitHub Actions run 47665402301 for commit 64f891de1eb53b1185bc907c9f68cd66cb9899fd succeeded for Python 3.11, 3.12 and 3.13; each job ran 20 Python tests, 12 JS tests and both syntax checks. Job logs were fetched through the GitHub connector. The student reflection/release text predates this hosted confirmation and is preserved unchanged.
 
 Final student disclosure: additional ChatGPT model is GPT-6.2. Student selected readiness level 0 under the formal rule and confirmed only fictional application/employee data. This does not replace the missing personal signature or the explicitly unperformed independent source review.
+
+Latest student confirmation (supersedes earlier pending diff-review/signature notes): the student personally compared diffs and run outputs, did not rerun tests, and explicitly authorized entering the textual signature above. Authorization is preserved verbatim in evidence/student-signature-authorization.txt. Broader source inspection beyond the displayed diffs is not claimed. This is an authorized typed signature, not a cryptographic signature.

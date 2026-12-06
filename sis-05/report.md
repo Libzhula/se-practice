@@ -11,6 +11,8 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ---
 
+Latest confirmation, 2026-12-06: the student personally compared the displayed diffs and run outputs, without rerunning tests. The student authorized the typed signature in AI_USAGE.md; it has been entered as Alexandr Vainshtok, dated 2026-12-06. This supersedes earlier pending-signature/diff-review statements; broader independent source inspection is not claimed. Evidence: student-signature-authorization.txt.
+
 ## 1. Setup and the project
 
 | | |
