@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 10,
-    "FAIL": 4,
+    "PASS": 12,
+    "FAIL": 2,
     "ERROR": 0
   },
   "total": 14,
@@ -16,14 +16,14 @@
     {
       "id": "D2",
       "title": "student.name",
-      "verdict": "FAIL",
-      "message": "student.name is empty"
+      "verdict": "PASS",
+      "message": "student.name: Alexandr Vainshtok"
     },
     {
       "id": "D3",
       "title": "student.student_id",
-      "verdict": "FAIL",
-      "message": "student.student_id is empty"
+      "verdict": "PASS",
+      "message": "student.student_id: 24B070505"
     },
     {
       "id": "D4",
@@ -65,7 +65,7 @@
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: b4a191b"
+      "message": "checker.commit: 41750b9"
     },
     {
       "id": "D11",
@@ -93,7 +93,7 @@
     }
   ],
   "declared": {
-    "student_id": "",
+    "student_id": "24B070505",
     "github": "Libzhula",
     "tool": "Codex local app; imported ChatGPT preparation disclosed",
     "model": "GPT-6",
@@ -104,7 +104,7 @@
       "lowcode_builder": "LibreOffice Calc",
       "lowcode_plan": "free (local LibreOffice desktop)"
     },
-    "commit": "b4a191b",
+    "commit": "41750b9",
     "checker": {
       "pass": 11,
       "fail": 7,
