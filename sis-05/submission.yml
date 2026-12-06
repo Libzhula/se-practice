@@ -13,9 +13,9 @@ schema: 1
 assignment: "sis-05"            # do not edit
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000
-  group:                        # your group code, as in the timetable
+  name: Alexandr Vainshtok
+  student_id: 24B070505
+  group: Monday 16:00-19:00
   github: Libzhula
 
 assistant:
@@ -38,7 +38,7 @@ decision:
   pattern:                      # applied | not-warranted   from report.md 4.3
   level:                        # 0 | 1 | 2 | 3   from report.md 7.2
   top_two: []                   # the IDs from 6.2, highest first, e.g. [R1, R3]
-  mitigated: []                 # the two IDs of 8.1 and 8.2, e.g. [R1, R3]
+  mitigated: [R1, R2]
   release:                      # go | conditional | no-go
 
 checker:                        # from your LAST run of python tests/check_sis.py

@@ -1,7 +1,7 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
+**Name:** Alexandr Vainshtok
+**Group:** Monday 16:00-19:00
 **Date:** 2026-12-06
 
 Technical preparation by Codex; this is not a completed student submission. Labels, scores, acceptance criteria, pattern/readiness/release decisions and reflection remain for the student. Imported historical evidence is under evidence/imported-preparation and is not a new run.
