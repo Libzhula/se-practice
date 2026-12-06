@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 9,
-    "FAIL": 5,
+    "PASS": 11,
+    "FAIL": 3,
     "ERROR": 0
   },
   "total": 14,
@@ -16,14 +16,14 @@
     {
       "id": "D2",
       "title": "student.name and student.group",
-      "verdict": "FAIL",
-      "message": "empty: student.name, student.group"
+      "verdict": "PASS",
+      "message": "name and group filled"
     },
     {
       "id": "D3",
       "title": "student.student_id",
-      "verdict": "FAIL",
-      "message": "student.student_id is empty"
+      "verdict": "PASS",
+      "message": "student.student_id: 24B070505"
     },
     {
       "id": "D4",
@@ -65,7 +65,7 @@
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: 4d28327"
+      "message": "checker.commit: 05d2c3a"
     },
     {
       "id": "D11",
@@ -77,7 +77,7 @@
       "id": "D12",
       "title": "counts and decisions match report.md",
       "verdict": "FAIL",
-      "message": "decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.top_two must be a list of two risk IDs, e.g. [R1, R3]; decision.mitigated must be a list of two risk IDs, e.g. [R1, R3]; decision.release must be one of: go | conditional | no-go"
+      "message": "decision.pattern must be applied or not-warranted; decision.level must be 0, 1, 2 or 3; decision.top_two must be a list of two risk IDs, e.g. [R1, R3]; decision.release must be one of: go | conditional | no-go"
     },
     {
       "id": "D13",
@@ -93,9 +93,9 @@
     }
   ],
   "declared": {
-    "student_id": "",
+    "student_id": "24B070505",
     "github": "Libzhula",
-    "group": "",
+    "group": "Monday 16:00-19:00",
     "tool": "Codex local app (imported ChatGPT preparation separately disclosed)",
     "model": "GPT-6",
     "project": {
@@ -104,7 +104,7 @@
       "origin": "own",
       "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
     },
-    "commit": "4d28327",
+    "commit": "05d2c3a",
     "checker": {
       "pass": 12,
       "fail": 11,
