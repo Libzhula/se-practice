@@ -1,0 +1,19 @@
+✔ T1 free interval (2.072728ms)
+✔ T2 overlap B1 (0.244206ms)
+✔ T3 blocked room (0.167381ms)
+✔ T4 zero duration (0.197466ms)
+✔ T5 121 minutes (0.181212ms)
+✔ T6 past start (0.170316ms)
+✔ T7 touches B2 start (0.200571ms)
+✔ T8 bookings unchanged after checks (0.518227ms)
+✔ malformed time and fractional duration are invalid (0.239029ms)
+✔ end past midnight is invalid (0.365268ms)
+✔ exactly 120 minutes allowed in a free interval (0.191797ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.664075

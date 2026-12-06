@@ -1,0 +1,10 @@
+T1	available	Decision: Available	Message: Room A-101 is available 11:30-12:30.
+T2	overlap	Decision: Unavailable	Message: Overlaps booking 10:00-11:00.
+T3	room_blocked	Decision: Unavailable	Message: Room A-101 is blocked.
+T4	invalid_time	Decision: Unavailable	Message: Enter a valid time and a whole duration from 1 minute.
+T5	too_long	Decision: Unavailable	Message: A booking can last at most 120 minutes.
+T6	past_time	Decision: Unavailable	Message: Choose a start time later than now.
+T7	available	Decision: Available	Message: Room A-101 is available 13:00-14:00.
+T8	unchanged	B1: 10:00–11:00 / B2: 14:00–15:00
+T1	available	Decision: Available	Message: Room A-101 is available 11:30-12:30.
+T7	available	Decision: Available	Message: Room A-101 is available 13:00-14:00.

@@ -1,0 +1,19 @@
+SMART CAMPUS / ROOM A-101,,,
+Availability checker · Calc form · fictional data only,,,
+,,,
+INPUTS,,,
+start,11:30,,690
+durationMinutes,121,,540
+roomBlocked,No,,TRUE
+now,09:00,,811
+,,,
+RESULT,,,
+isAvailable,FALSE,,
+reasonCode,too_long,,
+message,Maximum duration is 120 minutes.,,
+,,,
+bookings (fixed),,,
+B1,10:00,11:00,
+B2,14:00,15:00,
+,,,
+Edit the four blue cells. Checks do not change the two booking rows.,,,
