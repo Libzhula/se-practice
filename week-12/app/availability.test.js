@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FIXED_BOOKINGS, checkAvailability } from './availability.js';
+const check = (start,durationMinutes,other={}) => checkAvailability({start,durationMinutes,now:'09:00',...other});
+test('T1 free interval',()=>assert.deepEqual([check('11:30',60).isAvailable,check('11:30',60).reasonCode],[true,'available']));
+test('T2 overlap B1',()=>assert.equal(check('10:30',60).reasonCode,'overlap'));
+test('T3 blocked room',()=>assert.equal(check('11:30',60,{roomBlocked:true}).reasonCode,'room_blocked'));
+test('T4 zero duration',()=>assert.equal(check('11:30',0).reasonCode,'invalid_time'));
+test('T5 121 minutes',()=>assert.equal(check('11:30',121).reasonCode,'too_long'));
+test('T6 past start',()=>assert.equal(check('08:00',30).reasonCode,'past_time'));
+test('T7 touches B2 start',()=>assert.deepEqual([check('13:00',60).isAvailable,check('13:00',60).reasonCode],[true,'available']));
+test('T8 bookings unchanged after checks',()=>{const before=structuredClone(FIXED_BOOKINGS);for(const [s,d] of [['11:30',60],['10:30',60],['11:30',0],['13:00',60]])check(s,d);assert.deepEqual(FIXED_BOOKINGS,before)});
+test('malformed time and fractional duration are invalid',()=>{assert.equal(check('9:30',30).reasonCode,'invalid_time');assert.equal(check('11:30',1.5).reasonCode,'invalid_time')});
+test('end past midnight is invalid',()=>assert.equal(check('23:30',60).reasonCode,'invalid_time'));
+test('exactly 120 minutes allowed in a free interval',()=>assert.equal(check('11:00',120).reasonCode,'available'));
