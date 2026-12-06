@@ -1,0 +1,6 @@
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

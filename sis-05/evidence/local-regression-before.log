@@ -1,0 +1,41 @@
+test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read) ... FAIL
+test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to) ... FAIL
+
+======================================================================
+FAIL: test_R1_reject_noncanonical_dates_before_read (test_report_contract.ReportContractTests.test_R1_reject_noncanonical_dates_before_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 12, in test_R1_reject_noncanonical_dates_before_read
+    app.Tracker.report(tracker, "20261029", "2026-10-29")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/app.py", line 113, in report
+    now = self.now()
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 9, in unexpected_clock
+    self.fail("invalid input reached the report clock")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: invalid input reached the report clock
+
+======================================================================
+FAIL: test_R2_report_query_must_contain_single_from_and_to (test_report_contract.ReportContractTests.test_R2_report_query_must_contain_single_from_and_to)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alexandr/Apps/codex/csci-2208/sis-05/sis-05/project/test_report_contract.py", line 25, in test_R2_report_query_must_contain_single_from_and_to
+    self.assertEqual(statuses, [400])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [200] != [400]
+
+First differing element 0:
+200
+400
+
+- [200]
+?  ^
+
++ [400]
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=2)

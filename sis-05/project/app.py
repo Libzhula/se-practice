@@ -104,7 +104,7 @@ class Tracker:
     def report(self, start, end):
         try:
             first, last = date.fromisoformat(start), date.fromisoformat(end)
-            if first > last:
+            if first.isoformat() != start or last.isoformat() != end or first > last:
                 raise ValueError
             low = datetime.combine(first, time(), timezone.utc).timestamp()
             high = datetime.combine(last + timedelta(days=1), time(), timezone.utc).timestamp()
