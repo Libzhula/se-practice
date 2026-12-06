@@ -187,7 +187,7 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
 
-Codex opened the real ODS in GUI Calc and changed B5:B8 sequentially in one document for T1–T7, checked unchanged B1/B2 after every case and in T8, then checked abc, -5 and 1.5 durations. Results and messages were read from formula cells, not typed into outputs. The tested copy is evidence/local-calc/smart-campus-calc.ods; original lowcode/ ODS hash was unchanged. GUI screenshot NOT RUN: GNOME denied ScreenshotWindow. evidence/imported-preparation/calc-result-render.png is an earlier print rendering, never an application screenshot. No hosted sharing or authentication.
+Codex opened the real ODS in GUI Calc and changed B5:B8 sequentially in one document for T1–T7, checked unchanged B1/B2 after every case and in T8, then checked abc, -5 and 1.5 durations. Results and messages were read from formula cells, not typed into outputs. The tested copy is evidence/local-calc/smart-campus-calc.ods; original lowcode/ ODS hash was unchanged. A later genuine screenshot of the Calc window region was selected through the desktop Screenshot portal and visually checked: evidence/lowcode-form.png shows T7 13:00/60, available, and unchanged B1/B2. It is a new capture, not the original development baseline. Direct ScreenshotWindow had been denied; that earlier failure remains in screenshot.log. evidence/imported-preparation/calc-result-render.png is an earlier print rendering, never an application screenshot. No hosted sharing or authentication.
 
 
 

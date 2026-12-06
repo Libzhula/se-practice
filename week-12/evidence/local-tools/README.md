@@ -1,3 +1,5 @@
 Exact local evidence drivers used in this session. Not instructor checkers. browser-check.mjs reuses the existing Playwright installation in budet, not an app dependency; adjust that import path if rerunning elsewhere. calc-check.py requires system python3-uno, GUI LibreOffice and desktop session access. Both open only this local assignment. ScreenshotWindow was denied by GNOME; no PDF rendering substitutes for it. Drivers write results into evidence/ and the Calc driver copies the source workbook before editing. No exploit probes, external scans or network application APIs.
 
 The archived Calc rerun driver explicitly disables macros (MacroExecutionMode=0). The executed source contained no Basic/Scripts entries or external formula/link candidates, as recorded in local-ods-package-inspection.json.
+
+Follow-up: calc-portal.py uses the supported Screenshot portal and requires the user to select a real Calc window region. Portal candidates were visually checked before adding to evidence. A candidate showing chat was rejected. Both verified captures were also supplied by the user as attachments.
