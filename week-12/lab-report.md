@@ -111,19 +111,30 @@ node --test app/availability.test.js
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
+This is the actual later prescribed-prompt exchange, after local import of the prepared implementation. It is not represented as the original generation prompt or original development time. The earlier frozen contract remains unchanged.
+
+What you sent, exactly:
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in plain HTML/CSS/JavaScript ES modules. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
+The answer, pasted unedited:
 
 ```text
-(paste here)
+Реализация Smart Campus соответствует неизменному контракту SC1–SC6. Используются только вымышленные Room A-101, B1 10:00–11:00 и B2 14:00–15:00; now задаётся явно.
+
+Разделение сохранено: app/validation.js проверяет HH:MM, длительность и порядок отказов; app/availability.js вычисляет доступность без DOM и изменения bookings; app/main.js читает форму и выводит решение, reasonCode и сообщение через текстовые DOM-узлы. Правила и границы пересечения не менялись.
+
+В app/availability.test.js усилен T8: после каждого из всех семи официальных запросов проверяется неизменность обычной копии bookings. Добавлены два теста: приоритет правил при нескольких причинах отказа и границы 24:00/start=now. Новый app/README.md содержит команды запуска, архитектуру и ограничения.
+
+Фактический повторный прогон: node --test app/availability.test.js — 13 тестов, 13 pass, 0 fail. На реально запущенной странице Chromium T1–T8 совпали с ожиданиями; B1/B2 неизменны, page errors = 0. Синтаксис validation.js, availability.js и main.js проверен. Calc в этом обмене заново не запускался; прежние реальные доказательства хранятся отдельно.
+
+Ограничения: один вымышленный кабинет, время одного дня, без хранения заявок, авторизации, внешних сервисов или production-развёртывания. Дополнительные Node-проверки не объявляются новыми Calc-прогонами. Исходная реализация была импортирована раньше этого запроса; этот обмен и проверки — текущий повторный этап, а не первоначальная разработка. Полное время разработки не восстанавливалось.
 ```
+
+Exact logs: evidence/implementation-followup-node.log and implementation-followup-browser.log. The existing Calc results predate this exchange and were not rerun here.
+
 
 ### 4.4 Every changed file, decided
 
@@ -136,16 +147,17 @@ is long):
 | app/main.js | Imported prepared implementation; inspect actual source/diff. | | |
 | app/availability.js | Imported prepared implementation; inspect actual source/diff. | | |
 | app/validation.js | Imported prepared implementation; inspect actual source/diff. | | |
-| app/availability.test.js | Imported prepared implementation; inspect actual source/diff. | | |
+| app/availability.test.js | Imported suite; later strengthened T8 to all T1–T7 and added rule-priority/end-of-day boundaries. 13 tests now pass. | | |
 | app/baseline.html | Imported prepared implementation; inspect actual source/diff. | | |
 | package.json | Imported prepared implementation; inspect actual source/diff. | | |
+| app/README.md | Added exact run/test commands, module responsibilities and limitations in the actual prescribed-prompt follow-up. | | |
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
 
-Current local Chromium captures show successful T1 at 1240 px and T7 at 390 px. T1–T7 were submitted on the running page; T8 checked the same displayed B1/B2 after all seven, unchanged. No page errors or narrow horizontal overflow. See evidence/local-browser-week12.log.
+Latest repeat Chromium captures after the actual prescribed request show successful T1 at 1240 px and T7 at 390 px. T1–T7 were submitted on the running page; T8 checked the same displayed B1/B2 after all seven, unchanged. No page errors or narrow horizontal overflow. See evidence/local-browser-week12.log.
 
 
 

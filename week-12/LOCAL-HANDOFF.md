@@ -19,3 +19,7 @@ app/validation.js (duration and clock parsing), app/availability.js (ordered rul
 PR title: Week 12 — Code-Based vs Low-Code
 
 Identity fields were copied from the existing root README.md at main 3909192, not inferred from Git identity. Confirm they remain current before signing.
+
+## Actual prescribed-prompt follow-up
+
+The real student implementation request and assistant answer are now in report §4.3 and evidence/implementation-followup-*. Current Node suite has 13 tests, with stronger full-sequence T8, rule precedence and 24:00/equal-now boundaries. Actual browser T1–T8 repeated successfully. No booking rules or Calc source changed. app/README.md was added. Student decisions for every file and the remaining personal judgments/reflection are still required. This later exchange is not backdated to initial development.

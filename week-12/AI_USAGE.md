@@ -16,3 +16,5 @@ Follow-up: genuine user-selected Calc UI-region screenshot obtained through the 
 The user also supplied the Smart Campus capture as a chat attachment; its file encoding differs from the portal output. The image was visually checked as a real Calc UI capture.
 
 Image verification: the attachment and portal PNG use different file encodings but have identical decoded RGB pixels; the stored screenshot is the user attachment, unchanged.
+
+Actual prescribed-prompt follow-up: the student sent the exact Week 12 implementation prompt with the HTML/CSS/JS ESM environment. Codex GPT-6 checked the existing implementation without changing SC1–SC6, strengthened T8 and added priority/end-of-day boundaries, wrote app/README.md, ran 13 Node tests and repeated actual browser T1–T8. Prompt, answer, diff and current logs are saved as implementation-followup-*. This occurred after the import, not before initial development. Calc and complete phase timings were not rerun or reconstructed. No student file decisions, verdicts, recommendation or reflection were filled automatically.
