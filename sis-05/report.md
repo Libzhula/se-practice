@@ -4,7 +4,7 @@
 **Group:** Monday 16:00-19:00
 **Date:** 2026-12-06
 
-Technical preparation by Codex; this is not a completed student submission. Labels, scores, acceptance criteria, pattern/readiness/release decisions and reflection remain for the student. Imported historical evidence is under evidence/imported-preparation and is not a new run.
+Technical preparation by Codex with actual student priorities, criteria and declared risk labels/scores. This is still a draft awaiting the student pattern/readiness/release decisions, residual scores, own reflection and signature. The student explicitly has not independently inspected source or rerun tests; supplied-evidence judgments must not be presented as independent verification. Imported historical evidence is under evidence/imported-preparation and is not a new run.
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -236,15 +236,15 @@ Evidence: student-review-before.json, student-review-after.json, student-review-
 
 ### 5.2 The findings, investigated
 
-Candidates below are copied from the assistant review, not student-confirmed findings. The student explicitly supplied preliminary plausible labels for candidates 1–5 without independently inspecting evidence; these remain provisional. Candidates 6–7 await student labels. Priority numbers belong to the AI answer; the student separately selected the first three, see evidence/student-priorities.txt.
+Candidates below are copied from the assistant review, not student-confirmed findings. The student subsequently supplied final labels for candidates 1–5, based on the provided review/test evidence. The student explicitly did not inspect source independently or rerun tests. This limitation is preserved verbatim in student-final-assessment.txt; these are student-declared labels, not a claim of independent reproduction. Candidates 6–7 await student labels. Priority numbers belong to the AI answer; the student separately selected the first three, see evidence/student-priorities.txt.
 
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Storage failures escape the HTTP boundary. | correctness | Assistant read app.py and injected OperationalError. | plausible | project/app.py:167,195; student-review-probes.log; real DB lock NOT RUN. |
-| 2 | Fetch has no application timeout and the button waits. | correctness | Assistant read both API helpers and ran a pending-Promise probe. | plausible | project/static/app.js:44–77; employee.js:35; student-review-probes.log; real outage duration NOT RUN. |
-| 3 | Workflow is nested below the course root. | agent operations | Assistant inspected the root and nested workflow. | plausible | project/.github/workflows/tests.yml; root CI was absent at review; hosted run NOT RUN. |
+| 1 | Storage failures escape the HTTP boundary. | correctness | Assistant read app.py and injected OperationalError. | confirmed | project/app.py:167,195; student-review-probes.log; real DB lock NOT RUN. |
+| 2 | Fetch has no application timeout and the button waits. | correctness | Assistant read both API helpers and ran a pending-Promise probe. | confirmed | project/static/app.js:44–77; employee.js:35; student-review-probes.log; real outage duration NOT RUN. |
+| 3 | Workflow is nested below the course root. | agent operations | Assistant inspected the root and nested workflow. | confirmed | project/.github/workflows/tests.yml; root CI was absent at review; hosted run NOT RUN. |
 | 4 | Report rows and employees are materialized without a cap. | correctness | Assistant read report implementation. | plausible | project/app.py:117–128; load/memory impact NOT RUN. |
-| 5 | Duration and API helpers are duplicated. | maintainability | Assistant compared two JS files. | plausible | project/static/app.js:21,44; employee.js:20,35; current behavioral divergence not demonstrated. |
+| 5 | Duration and API helpers are duplicated. | maintainability | Assistant compared two JS files. | confirmed | project/static/app.js:21,44; employee.js:20,35; current behavioral divergence not demonstrated. |
 | 6 | Publish script assumes a local .git directory. | agent operations | Assistant read script; did not execute it. | | project/publish.sh:11,22–30; public publication NOT RUN. |
 | 7 | Python minimum differs between docs. | dependency | Assistant compared requirements. | | project/AGENTS.md:13 says 3.10+, project/README.md:7 says 3.11+; Python 3.10 compatibility NOT RUN. The docs were aligned later in a2216e6; the original review answer stays unedited. |
 
@@ -252,21 +252,24 @@ Candidates below are copied from the assistant review, not student-confirmed fin
 
 ### 6.1 The register
 
-Five current candidates for student classification and scoring. Historical R1/R2 were the imported date/query mitigations and are kept in earlier evidence, not renumbered as newly discovered issues. The student supplied provisional plausible statuses and L/I values verbatim in evidence/student-provisional-assessment.txt; scores below are arithmetic products, not assistant judgments. No candidate is student-confirmed yet.
+Five current candidates for student classification and scoring. Historical R1/R2 were the imported date/query mitigations and are kept in earlier evidence, not renumbered as newly discovered issues. The student supplied final labels and L/I values in student-final-assessment.txt, while explicitly saying source was not independently inspected and tests were not rerun personally. Scores below are arithmetic products. Labels record the student decision based on supplied evidence; the independent-verification requirement is not represented as completed.
 
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R3 | correctness | Unhandled SQLite error → request exits → no predictable JSON response. | project/app.py | student-review-probes.log | plausible | 2 | 3 | 6 | Safe storage-error response. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Regression on GET and POST. |
-| R4 | correctness | No fetch timeout → pending request → action button remains disabled. | project/static/app.js; project/static/employee.js | student-review-probes.log | plausible | 2 | 2 | 4 | Bounded request with explicit uncertain-write feedback. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Timeout, button recovery and no automatic POST retry. |
-| R5 | agent operations | Nested workflow → course checks do not start automatically → agent changes lack a root CI gate. | project/.github/workflows/tests.yml | Root absent at review commit 2341bf0. | plausible | 3 | 2 | 6 | Root workflow with project working directory. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Same local commands; hosted run separately NOT RUN. |
+| R3 | correctness | Unhandled SQLite error → request exits → no predictable JSON response. | project/app.py | student-review-probes.log | confirmed | 2 | 3 | 6 | Safe storage-error response. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Regression on GET and POST. |
+| R4 | correctness | No fetch timeout → pending request → action button remains disabled. | project/static/app.js; project/static/employee.js | student-review-probes.log | confirmed | 2 | 2 | 4 | Bounded request with explicit uncertain-write feedback. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Timeout, button recovery and no automatic POST retry. |
+| R5 | agent operations | Nested workflow → course checks do not start automatically → agent changes lack a root CI gate. | project/.github/workflows/tests.yml | Root absent at review commit 2341bf0. | confirmed | 3 | 2 | 6 | Root workflow with project working directory. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Same local commands; hosted run separately NOT RUN. |
 | R6 | correctness | Unbounded reads → large result → possible slow response/high memory. | project/app.py | app.py:117–128; load NOT RUN. | plausible | 1 | 2 | 2 | Student decision pending; consider cap/pagination. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Boundaries and aggregate correctness if changed. |
-| R7 | maintainability | Duplicate helpers → one copy changes → possible inconsistent screens. | project/static/app.js; project/static/employee.js | app.js:21,44; employee.js:20,35. | plausible | 2 | 1 | 2 | Student pattern decision pending. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Compare both implementations and shared behavior tests. |
+| R7 | maintainability | Duplicate helpers → one copy changes → possible inconsistent screens. | project/static/app.js; project/static/employee.js | app.js:21,44; employee.js:20,35. | confirmed | 2 | 1 | 2 | Student pattern decision pending. | Alexandr Vainshtok (student owner; implementation assisted by Codex) | Compare both implementations and shared behavior tests. |
 
 ### 6.2 The top two for action
 
-The student ranked qualitative importance as SQLite, fetch timeout, then CI. Their provisional numeric scores are R3=6, R4=4, R5=6, R6=2, R7=2. Consequently R3 and R5 tie for the highest numeric score. All five labels are currently plausible, so there are no student-confirmed top two yet. The student must confirm evidence and resolve the final selection; no silent priority or label change is made.
+Student-declared confirmed labels and scores are used here; their evidence was supplied by the assistant and independent source inspection/personal rerun remain unperformed. This caveat must accompany any grading claim.
 
-Requested technical work has already mitigated R3/R4 and configured root CI for R5. This does not replace the student confirmation or residual-score decisions.
+1. **R3** — L=2, I=3, score=6. Before-fix GET/POST injected SQLite errors escaped without a safe response; R3-storage-before.log records four error subcases. Student ranked this first.
+2. **R5** — L=3, I=2, score=6. Before root CI was added, only the nested project workflow existed. R5-ci-before.txt and R5-ci-before.log record absence at the actual earlier commit; hosted execution was not tested at assessment time.
+
+R4 scores 4; R6 and R7 score 2. R3 and R5 are therefore the top two by the student numbers, with the tie ordered by the earlier student preference. R4 was additionally mitigated.
 
 ## 7. Task 6 — agent-readiness audit
 
@@ -307,7 +310,7 @@ Requested technical work has already mitigated R3/R4 and configured root CI for 
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-Assistant implemented the student-prioritized storage-failure handling after the actual read-only review. The student still labels this risk plausible pending independent verification. Both GET and POST now return safe JSON: 503 for OperationalError, 500 for other SQLite errors; internal database details are not returned or logged. SQL behavior, schema, dependencies and git identity were not changed. Student diff acceptance/rejection is pending.
+Assistant implemented the student-prioritized storage-failure handling after the actual read-only review. The student declared confirmed based on the supplied injected-error evidence; independent source inspection/personal rerun remain unperformed. Both GET and POST now return safe JSON: 503 for OperationalError, 500 for other SQLite errors; internal database details are not returned or logged. SQL behavior, schema, dependencies and git identity were not changed. Student diff acceptance/rejection is pending.
 
 The focused failing run uses injected errors, not a real database lock:
 
@@ -433,9 +436,70 @@ OK
 
 ### 8.2 The second mitigation
 
-**Risk:** R4
+**Risk:** R5
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+Assistant created a course-root workflow with the project working directory, Python 3.11/3.12/3.13 matrix, Node 22, read-only repository permission and make test test-js check-js. It runs on every push and PR, including documentation-only changes. The nested original workflow is preserved. No hosted result was claimed before push authorization. Student personal acceptance/rejection and residual scoring remain pending.
+
+The local configuration test failed before the fix on actual earlier Git revision b4864f9, not on a fabricated old hosted run:
+
+```text
+FAIL: root workflow absent at revision b4864f9
+Scope: local configuration check, not hosted GitHub Actions execution.
+```
+
+The diff:
+
+```diff
+diff --git a/.github/workflows/sis-05-checks.yml b/.github/workflows/sis-05-checks.yml
+new file mode 100644
+index 0000000..80ec6a0
+--- /dev/null
++++ b/.github/workflows/sis-05-checks.yml
+@@ -0,0 +1,28 @@
++name: Tempo coursework checks
++
++on:
++  push:
++  pull_request:
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  project-checks:
++    runs-on: ubuntu-latest
++    strategy:
++      matrix:
++        python: ['3.11', '3.12', '3.13']
++    defaults:
++      run:
++        working-directory: sis-05/project
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: ${{ matrix.python }}
++      - uses: actions/setup-node@v4
++        with:
++          node-version: '22'
++      - run: make test test-js check-js
+```
+
+The local configuration re-test:
+
+```text
+PASS: root workflow triggers on every push and pull request.
+PASS: project working directory and all three Make targets exist.
+PASS: read-only repository permission and Python matrix configured.
+Scope: local configuration check, not hosted GitHub Actions execution.
+```
+
+Hosted execution will be recorded separately after the authorized push; it is not inferred from YAML validation.
+
+**Additional mitigation R4 (student score 4):**
 
 Assistant implemented the student-prioritized request timeout after review. Both API helpers use an AbortController with a 10,000 ms timeout, clear the timer in finally, preserve server/JSON error feedback and warn that a timed-out write might have completed. They do not retry POST automatically. Existing UI handlers recover their buttons. No Strategy/Adapter refactoring or dependency change was made; the student pattern decision remains pending.
 
@@ -743,6 +807,8 @@ index ec75af1..d74638d 100644
 
 Additional R5 mitigation: root .github/workflows/sis-05-checks.yml, with project working directory and the complete commands, was added. R5-ci-before.txt records the missing root workflow; R5-ci-after.json records successful YAML parsing and configuration assertions. Hosted CI is NOT RUN because push/PR remain unauthorized. R5 has the same provisional score as R3; final top-two selection remains the student decision. Earlier imported R1/R2 date/query mitigations and their evidence remain preserved separately.
 
+
+
 ### 8.3 The final checks
 
 Real post-review final run by the assistant; 20 Python tests and 12 JavaScript tests.
@@ -840,16 +906,17 @@ The 10095 ms observation concerns an intercepted pending GET in a real browser; 
 
 ### 8.4 Updated scores and what remains
 
+Before values are the student's final assessment. Residual L/I must come from the student; they are not inferred automatically from a passing test.
+
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
-| | | | | | | | |
+| R3 | 2 | 3 | 6 | | | | R3-storage-before.log, R3-storage-after.log; safe JSON boundary checks. |
+| R5 | 3 | 2 | 6 | | | | R5-ci-before.log and R5-ci-after.log; hosted run recorded separately after push. |
+| R4 | 2 | 2 | 4 | | | | Corrected R4 red/green and post-review-browser.json; intercepted GET recovered after 10095 ms. |
 
 **Remaining limitations and trade-offs:**
 
-<!-- Write below this line -->
-
----
+No real locked/disk-full database or load benchmark was run. The UI still duplicates helper responsibilities. Application timeout cannot prove whether a write completed, so it advises checking state and performs no automatic POST retry. The application remains a fictional loopback-only demo without authorization. Student independent source verification and personal release decision remain unperformed.
 
 ## 9. Tasks 8–9 — background-agent safeguards and the release decision
 
@@ -910,7 +977,7 @@ Authentic exchange: the student-written read-only request and exact answer are i
 | Exact model | GPT-6 |
 | Prompt (summary) | Student asked for at least five risks in at least three categories, exact locations/causes/consequences/fixes, no file edits, actual test results and ranked priority. Full prompt preserved verbatim. |
 | Output I used | Exact seven-candidate review plus conditional security limitation, real 18-test run and unchanged-file verification; saved after student requested continued work. |
-| Problems I found in it | Student explicitly said independent evidence inspection is pending and supplied provisional plausible labels. This is not a personal confirmation of the assistant findings. |
+| Problems I found in it | Student first supplied provisional labels and later final labels based on provided evidence, explicitly without personal source inspection or rerunning tests. That limitation is preserved; no independent reproduction is claimed. |
 | Changes I made | No files changed during review; assistant later saved transcript and student priority response at the student request. |
 | How I verified it | Assistant compared empty git status and all 82 file hashes before/after and ran actual checks. Student independently verified findings/labels still pending. |
 
@@ -948,15 +1015,11 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 
 | Check | Why it stays |
 | --- | --- |
-| L3 | section 2.4: 3+ weaknesses, each with evidence and fact / assumption (found 0) |
-| L4 | section 2.5: 3-5 criteria (AC1-AC5), each with how you check it (found 0) |
 | L6 | section 4.1: the problem, located (15+ words); 4.2: the pattern you evaluated (15+ words); 4.3: one decision after **Decision:** - applied or not warranted; 4.3: why, and before / after (20+ words); 4.4: the real output of the checks after the decision |
-| L7 | section 5.1: how it could not modify files, and what it was given (10+ words); 5.1: the prompt as sent (15+ words); 5.1: the answer (50+ words) |
-| L8 | section 6: 0 risks, 5 needed; 0 confirmed, 2 needed; 0 categories, 3 needed (+1 more) |
+| L7 | section 5.1: the prompt must say the assistant may not modify files |
+| L8 | section 6: 0 confirmed, 2 needed; 6.2: two risk IDs, one per line |
 | L9 | section 7.1: yes / no and the evidence for rows 1a, 1b, 1c, 1d, 2a, 2b, 2c, 3a, 3b, 3c, 3d; 7.2: the level as one digit after **Level:**; 7.2: the missing evidence for the next level (10+ words) |
-| L10 | section 8.1: R1 is not a confirmed risk in 6.1; 8.1: what you changed and what you rejected (10+ words); 8.2: R2 is not a confirmed risk in 6.1 (+5 more) |
-| L12 | section 9.1: 4+ words for The task, Isolation, Allowed files, Commands, Time limit, Prohibited operations, Required artifacts, Human approval |
+| L10 | section 8.1: R3 is not a confirmed risk in 6.1; 8.1: the diff; 8.2: R4 is not a confirmed risk in 6.1 (+3 more) |
 | L13 | section 9.2: one decision after **Decision:** - GO, CONDITIONAL or NO-GO; 0 words, the task asks for 80-150; name two or more risk IDs from your register |
 | L14 | section 10: 0 words, the task asks for 200-300 |
-| L15 | section 11: 0 complete exchanges (all seven rows), 3 needed |
 

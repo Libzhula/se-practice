@@ -1,0 +1,2 @@
+FAIL: root workflow absent at revision b4864f9
+Scope: local configuration check, not hosted GitHub Actions execution.

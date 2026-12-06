@@ -1,8 +1,8 @@
 {
   "ok": false,
   "counts": {
-    "PASS": 11,
-    "FAIL": 3,
+    "PASS": 12,
+    "FAIL": 2,
     "ERROR": 0
   },
   "total": 14,
@@ -59,19 +59,19 @@
       "id": "D9",
       "title": "checker numbers match a run made now",
       "verdict": "PASS",
-      "message": "declared 12/11/0, a run now gives 12/11/0"
+      "message": "declared 16/7/0, a run now gives 16/7/0"
     },
     {
       "id": "D10",
       "title": "checker.commit",
       "verdict": "PASS",
-      "message": "checker.commit: e13dc17"
+      "message": "checker.commit: d3b8a3e"
     },
     {
       "id": "D11",
       "title": "known_fails lists exactly what still fails",
       "verdict": "PASS",
-      "message": "known_fails matches the checker: ['L3', 'L4', 'L6', 'L7', 'L8', 'L9', 'L10', 'L12', 'L13', 'L14', 'L15']"
+      "message": "known_fails matches the checker: ['L6', 'L7', 'L8', 'L9', 'L10', 'L13', 'L14']"
     },
     {
       "id": "D12",
@@ -82,8 +82,8 @@
     {
       "id": "D13",
       "title": "review_findings: three, each naming what it is about",
-      "verdict": "FAIL",
-      "message": "review_findings needs 3 or more lines, each naming a risk ID, an AC, a readiness row or a file (found 0, 0 too thin)"
+      "verdict": "PASS",
+      "message": "3 review findings"
     },
     {
       "id": "D14",
@@ -104,31 +104,31 @@
       "origin": "own",
       "baseline_commit": "4dde655c4804f339c801c3caaff7faaa73ed015f"
     },
-    "commit": "e13dc17",
+    "commit": "d3b8a3e",
     "checker": {
-      "pass": 12,
-      "fail": 11,
+      "pass": 16,
+      "fail": 7,
       "error": 0
     },
     "known_fails": [
-      "L3",
-      "L4",
       "L6",
       "L7",
       "L8",
       "L9",
       "L10",
-      "L12",
       "L13",
-      "L14",
-      "L15"
+      "L14"
     ],
     "counts": {
-      "findings": "0",
-      "risks": "0",
+      "findings": "5",
+      "risks": "5",
       "risks_confirmed": "0",
-      "exchanges": "0"
+      "exchanges": "3"
     },
-    "findings": []
+    "findings": [
+      "R3: Student prioritizes predictable API error handling; SQLite evidence is assistant-run and personally unverified, so the current student label remains plausible.",
+      "R4: Student prioritizes recovery from blocked UI; corrected timeout regression evidence is provided and the student label remains plausible pending inspection.",
+      "R5: Student prioritizes an automatic gate for agent changes; root CI is now configured, hosted execution is NOT RUN, and the student label remains plausible."
+    ]
   }
 }

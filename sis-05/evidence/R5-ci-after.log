@@ -1,0 +1,4 @@
+PASS: root workflow triggers on every push and pull request.
+PASS: project working directory and all three Make targets exist.
+PASS: read-only repository permission and Python matrix configured.
+Scope: local configuration check, not hosted GitHub Actions execution.
