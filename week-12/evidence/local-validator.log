@@ -9,7 +9,7 @@ PASS   D6   assistant.model is an exact model name or not displayed             
 PASS   D7   project: starting point, baseline commit, language, builder and its free plan  new, js, then LibreOffice Calc (free (local LibreOffice desktop))
 PASS   D8   checker numbers add up                                                         pass + fail + error = 18
 PASS   D9   checker numbers match a run made now                                           declared 17/1/0, a run now gives 17/1/0
-PASS   D10  checker.commit                                                                 checker.commit: ce18976
+PASS   D10  checker.commit                                                                 checker.commit: 31209af
 PASS   D11  known_fails lists exactly what still fails                                     known_fails matches the checker: ['L7']
 PASS   D12  counts and the recommendation match lab-report.md                              counts and the recommendation match
 PASS   D13  review_findings: three, each naming what it is about                           3 review findings

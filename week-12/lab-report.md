@@ -350,7 +350,7 @@ Use the same IDs as `checker.known_fails` in submission.yml. These are current o
 
 | Check | Why it stays |
 | --- | --- |
-| L7 | Original setup/implementation/debugging/testing phase timings for both builds were not recorded. Repeat verification seconds are preserved separately and are not substituted for development time; no speed ranking is claimed. |
+| L7 | section 7.1: whole minutes for both builds in setup; 7.1: whole minutes for both builds in implementation; 7.1: whole minutes for both builds in debugging (+1 more) |
 
 ## 10. Reflection
 
