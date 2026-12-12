@@ -117,6 +117,8 @@ is optional: a question you asked me, and the answer, if any.
 
 ### 3.1 Content inventory
 
+Post-CP4 content revision (2026-12-12): the owner supplied a personal working brief. It stays outside the repository and upload. It is the source for the revised candidate, which still needs owner verification before release. The table preserves the original baseline items and adds the new material.
+
 Every page section, photograph, icon, certificate or external item. **kk / ru / en:** `yes` when that
 language version exists (`n/a` for an image without text).
 
@@ -127,6 +129,8 @@ language version exists (`n/a` for an image without text).
 | Work, UML modeling | yes | yes | yes | Owner coursework in week-04 | Original summaries, no copied course prompt |
 | Contact and privacy | yes | yes | yes | Owner GitHub handle in repository README | Owner authorized public profile link |
 | Navigation, filter messages and metadata | yes | yes | yes | New interface copy | Original for this project |
+| About, education, skills, research and interests | yes | yes | yes | Owner-supplied personal content brief | Draft for owner verification |
+| BUDET, PolyTracker, JARVIS, Energy Intelligence, Tempo and Cryptography Suite | yes | yes | yes | Owner-supplied project summaries | Draft for owner verification |
 | Photographs, documents, icon sets | n/a | n/a | n/a | None | None |
 
 ### 3.2 Personal details
@@ -174,6 +178,8 @@ The public GitHub profile is the contact route. The site asks for no contact det
 | --- | --- |
 | Desktop | wireframe-desktop.puml |
 | Mobile | wireframe-mobile.puml |
+
+The post-CP4 revision keeps the same routes and adds About, Research and Beyond Code as anchored sections on Home. The Work route presents Projects and retains the original coursework. The prototype diagrams and wireframes preserve the prior design.
 
 ### 4.2 Diagrams
 
@@ -288,7 +294,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
 | AC-01 | FR-01 | T-01 | PASS |
-| AC-02 | FR-02, FR-03 | T-02, T-09, T-15 | PASS |
+| AC-02 | FR-02, FR-03 | T-02, T-15, T-17 | PASS |
 | AC-03 | FR-04, FR-05 | T-03, T-04 | PASS |
 | AC-04 | NFR-01 | T-05, T-06 | PASS |
 | AC-05 | FR-06, NFR-04 | T-08 (profile URL only; HTTPS deployment pending) | PASS |
@@ -308,7 +314,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-04 | language switching | Read HTML title, description and charset on every route | Unique localized metadata and UTF-8 across locales | Each main page has three distinct titles and descriptions | PASS | Chromium 156.0.8078.4, local file |
 | T-05 | responsive layout | Open all nine pages at 320 CSS px | No horizontal overflow | All nine pages fit | PASS | Chromium 156.0.8078.4, local file |
 | T-06 | responsive layout | Open all nine pages at 1440 CSS px | No horizontal overflow | All nine pages fit | PASS | Chromium 156.0.8078.4, local file |
-| T-07 | links | Resolve every local href and fragment in shipped HTML | Every target exists | 94 local references resolved | PASS | Chromium 156.0.8078.4, local file |
+| T-07 | links | Resolve every local href and fragment in shipped HTML | Every target exists | 124 local references resolved | PASS | Chromium 156.0.8078.4, local file |
 | T-08 | links | Inspect GitHub and privacy in each Contact page | Profile URL is exact and privacy section is present | Three contact pages point to the intended HTTPS profile | PASS | Chromium 156.0.8078.4, local file |
 | T-09 | forms | Filter Work by a known matching topic in each locale | One article remains and the localized status is visible | One matching article in each locale | PASS | Chromium 156.0.8078.4, local file |
 | T-10 | error handling | Submit no-match, overlong and empty searches in each locale | Distinct messages, invalid state and complete recovery | All three languages show the correct state transitions | PASS | Chromium 156.0.8078.4, local file |
@@ -317,8 +323,9 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-13 | accessibility | Use Tab then Enter from a fresh load | The visible skip link gives focus to main | Skip link showed focus and moved it to main | PASS | Chromium 156.0.8078.4, local file |
 | T-14 | accessibility | Inspect semantic landmarks, filter label and status | Named navigation, one main and heading, labelled search, status region | Landmarks, heading, label and live status verified | PASS | Chromium 156.0.8078.4, local file |
 | T-15 | error handling | Open Work and follow a locale link with JavaScript disabled | Examples remain, the search form is hidden, locale changes | Static content and language links work without JS | PASS | Chromium 156.0.8078.4, local file |
-| T-16 | browser compatibility | Load and filter Work using Chromium in kk, ru and en | No unhandled JS errors and two visible articles after reset | Chromium passed; other engines not exercised by this case | PASS | Chromium 156.0.8078.4, local file |
-| T-17 | performance | Measure each route and its same-origin assets | Every initial load is under 100 KB | Largest uncompressed page and assets: 6512 bytes | PASS | Chromium 156.0.8078.4, local file |
+| T-16 | browser compatibility | Load and filter Work using Chromium in kk, ru and en | No unhandled JS errors and six visible articles after reset | Chromium passed; other engines not exercised by this case | PASS | Chromium 156.0.8078.4, local file |
+| T-17 | navigation | Inspect project status labels and navigate to the three profile sections | Six distinct projects and three working profile links in each language | Six status labels, two coursework topics and nine section transitions verified | PASS | Chromium 156.0.8078.4, local file |
+| T-18 | performance | Measure each route and its same-origin assets | Every initial load is under 100 KB | Largest uncompressed page and assets: 10189 bytes | PASS | Chromium 156.0.8078.4, local file |
 
 ### 7.3 Automated checks
 
@@ -326,13 +333,13 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Playwright with Chromium | Navigation, locale routing, metadata, responsive layout, links, filter and accessibility | 17 PASS, 0 FAIL. See evidence/local-browser.jsonl. |
+| Playwright with Chromium | Navigation, locale routing, metadata, responsive layout, links, filter and accessibility | 18 PASS, 0 FAIL. See evidence/local-browser.jsonl. |
 | Node syntax checker | Filter JavaScript syntax | PASS, exit 0 |
 | Official checker and validator | Structural checks, counts and declaration | See evidence/check-tsis.txt and evidence/validate-submission.txt |
 
 ```text
-{"id":"T-16","category":"browser compatibility","steps":"Load and filter Work using Chromium in kk, ru and en","expected":"No unhandled JS errors and two visible articles after reset","observed":"Chromium passed; other engines not exercised by this case","result":"PASS","environment":"Chromium 156.0.8078.4, local file"}
-{"id":"T-17","category":"performance","steps":"Measure each route and its same-origin assets","expected":"Every initial load is under 100 KB","observed":"Largest uncompressed page and assets: 6512 bytes","result":"PASS","environment":"Chromium 156.0.8078.4, local file"}
+{"id":"T-17","category":"navigation","steps":"Inspect project status labels and navigate to the three profile sections","expected":"Six distinct projects and three working profile links in each language","observed":"Six status labels, two coursework topics and nine section transitions verified","result":"PASS","environment":"Chromium 156.0.8078.4, local file"}
+{"id":"T-18","category":"performance","steps":"Measure each route and its same-origin assets","expected":"Every initial load is under 100 KB","observed":"Largest uncompressed page and assets: 10189 bytes","result":"PASS","environment":"Chromium 156.0.8078.4, local file"}
 ```
 
 ### 7.4 Manual user test
@@ -403,7 +410,7 @@ Student review decisions are pending. The three entries above are assistant impl
 | Release tag | |
 | Launch date | |
 | Hosting limitations | Free InfinityFree account and actual TLS provisioning pending. Upload only runtime files. |
-| Known limitations | Biography, live accessibility and multi-engine checks require owner follow-up; no published URL or tag. |
+| Known limitations | Owner verification of biography, project claims, GitHub link and translations is pending, along with live and multi-engine checks. No published URL or tag. |
 
 ### 9.2 Checks on the deployed site
 
@@ -427,7 +434,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E2 | All three language screenshots require the public site. |
 | A1 | Only actual material retained. Six complete phase exchanges and student evaluations are missing. |
 | L4 | CP5 launch has not happened; a local handoff commit is not a completed launch checkpoint. |
-| L10 | 17 local tests passed. Public deployment cases have not run. |
+| L10 | 18 local tests passed on the revised candidate. Public deployment cases have not run. |
 | L11 | Browser output is captured. A test by another person remains pending. |
 | L13 | Three assistant changes are recorded. The student has not made personal decisions and no corrected or rejected suggestion is claimed. |
 | L14 | The owner must deploy and verify the HTTPS site before declaring URL, release, date and tag. |
@@ -435,7 +442,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 ---
 
-The declaration validator separately reports D3 because the student ID is deliberately omitted under the owner’s privacy instruction, and D7 because there is no public release. The base repository already contains student information. No pre-existing files or history were edited.
+The owner authorized entry of the student ID in the declaration only. It remains outside site/ and the upload ZIP. The declaration validator still reports D7 because there is no public release.
 
 ## 10. Reflection
 

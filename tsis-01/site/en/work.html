@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Two exercises in turning a brief into a design that can be checked.">
-  <title>Coursework · Alexandr Vainshtok</title>
+  <meta name="description" content="Six projects and research directions, from data infrastructure to applied AI.">
+  <title>Projects · Alexandr Vainshtok</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../filter.js" defer></script>
 </head>
@@ -13,8 +13,11 @@
   <header class="top">
     <span class="monogram" aria-hidden="true">AV</span>
     <nav aria-label="Main navigation"><a href="index.html">Home</a>
-<a href="work.html" aria-current="page">Coursework</a>
-<a href="contact.html">Contact</a></nav>
+<a href="work.html" aria-current="page">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="index.html#about">About</a>
+<a href="index.html#research">Research interests</a>
+<a href="index.html#beyond">Beyond code</a></nav>
     <nav class="locales" aria-label="Language"><a href="../kk/work.html" lang="kk" hreflang="kk">Қазақша</a>
 <a href="../ru/work.html" lang="ru" hreflang="ru">Русский</a>
 <a href="../en/work.html" lang="en" hreflang="en" aria-current="true">English</a></nav>
@@ -22,22 +25,31 @@
   <main id="main" tabindex="-1">
 
 <section class="hero">
-  <h1>Coursework</h1>
-  <p class="intro">Two exercises in turning a brief into a design that can be checked.</p>
+  <h1>Projects</h1>
+  <p class="intro">Six projects and research directions, from data infrastructure to applied AI.</p>
 </section>
 <section class="band">
   <form id="filter" hidden novalidate
-        data-invalid="Enter up to 60 characters." data-none="No coursework matches that search."
-        data-some="Matching coursework found.">
-    <label for="query">Search coursework by topic</label>
+        data-invalid="Enter up to 60 characters." data-none="No projects match that search."
+        data-some="Matching projects found.">
+    <label for="query">Search projects</label>
     <div class="controls">
       <input type="search" id="query" aria-describedby="filter-status" autocomplete="off">
       <button type="submit">Filter</button>
     </div>
   </form>
   <p id="filter-status" role="status"></p>
-  <div class="cards"><article><h2>Requirements engineering</h2><p>For a campus study room booking scenario, I documented user stories, acceptance criteria and traceability between them.</p></article>
-<article><h2>UML modeling</h2><p>I used use case and class diagrams to show who interacts with a system and how its parts relate.</p></article></div>
+  <div class="cards"><article><p class="status">Prototype in development</p><h2>BUDET. / БУДЕТ.</h2><p>I’m developing an early prototype for an external technology department that combines business automation, AI agents and system integration. The goal is to support work from requirements through operations.</p><p class="stack">Python · FastAPI · Next.js · PostgreSQL · Docker</p></article>
+<article><p class="status">Built prototype</p><h2>PolyTracker</h2><p>I built a prototype for collecting and exploring prediction market data. I worked on asynchronous ingestion, market classification, idempotent pipelines and web and Telegram interfaces.</p><p class="stack">Python · PostgreSQL · Redis · Docker · Next.js</p></article>
+<article><p class="status">Research concept</p><h2>JARVIS</h2><p>I’m exploring a personal AI assistant that can retain context across tasks. Long-term memory, proactive help and integrations are research directions.</p></article>
+<article><p class="status">Research concept</p><h2>Energy Intelligence</h2><p>I’m exploring how graph models, digital twins and optimization might help study power networks and the energy demand of data centers.</p></article>
+<article><p class="status">Personal project</p><h2>Tempo</h2><p>I built a personal time tracker to look for patterns in daily activity. I focused on reliable event storage, idempotent processing and daily reports.</p><p class="stack">Python · SQLite · JavaScript</p></article>
+<article><p class="status">Educational project</p><h2>Cryptography Suite</h2><p>I used these educational experiments to study authenticated encryption, hashing, message authentication and key derivation.</p><p class="stack">AES-GCM · SHA-256 · HMAC · PBKDF2</p></article></div>
+</section>
+<section class="band" id="coursework">
+  <h2>Selected coursework</h2>
+  <section><h3>Requirements engineering</h3><p>For a campus study room booking scenario, I documented user stories, acceptance criteria and traceability between them.</p></section>
+<section><h3>UML modeling</h3><p>I used use case and class diagrams to show who interacts with a system and how its parts relate.</p></section>
 </section>
   </main>
   <footer>

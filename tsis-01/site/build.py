@@ -9,19 +9,36 @@ ROUTES = {"home": "index.html", "work": "work.html", "contact": "contact.html"}
 LANGUAGE_NAMES = {"kk": "Қазақша", "ru": "Русский", "en": "English"}
 PROFILE = "https://github.com/Libzhula"
 
+PROJECTS = (
+    ("budet", "BUDET. / БУДЕТ.", "developing", "Python · FastAPI · Next.js · PostgreSQL · Docker"),
+    ("polytracker", "PolyTracker", "prototype", "Python · PostgreSQL · Redis · Docker · Next.js"),
+    ("jarvis", "JARVIS", "concept", ""),
+    ("energy", "Energy Intelligence", "concept", ""),
+    ("tempo", "Tempo", "personal", "Python · SQLite · JavaScript"),
+    ("crypto", "Cryptography Suite", "educational", "AES-GCM · SHA-256 · HMAC · PBKDF2"),
+)
+
 
 def content(page, t, prefix):
     if page == "home":
+        sections = "\n".join(
+            f'<section class="band editorial" id="{key}"><h2>{t[key]}</h2><div><p>{t[key + "Text"]}</p></div></section>'
+            for key in ("about", "education", "research", "beyond", "goals")
+        )
         return f"""
 <section class="hero">
-  <p class="eyebrow">{t['portfolio']}</p>
+  <p class="eyebrow">{t['role']}</p>
   <h1>{t['name']}</h1>
-  <p class="intro">{t['intro']}</p>
-  <a class="button" href="{prefix}work.html">{t['work']}</a>
+  <p class="intro headline">{t['headline']}</p>
+  <p>{t['location']}</p>
+  <div class="actions">
+    <a class="button" href="{prefix}work.html">{t['work']}</a>
+    <a href="{PROFILE}" rel="noreferrer">GitHub</a>
+  </div>
 </section>
-<section class="band">
-  <h2>{t['education']}</h2>
-  <p>{t['educationText']}</p>
+{sections}
+<section class="band editorial"><h2>{t['tools']}</h2>
+  <p>Python · TypeScript · SQL · FastAPI · React · Next.js · PostgreSQL · Redis · Docker · Linux</p>
 </section>"""
     if page == "contact":
         return f"""
@@ -35,7 +52,12 @@ def content(page, t, prefix):
   <p>{t['privacyText']}</p>
 </section>"""
     cards = "\n".join(
-        f'<article><h2>{t[key]}</h2><p>{t[key + "Text"]}</p></article>'
+        f'<article><p class="status">{t[status]}</p><h2>{name}</h2>'
+        f'<p>{t[key + "Text"]}</p>' + (f'<p class="stack">{stack}</p>' if stack else "") + "</article>"
+        for key, name, status, stack in PROJECTS
+    )
+    coursework = "\n".join(
+        f'<section><h3>{t[key]}</h3><p>{t[key + "Text"]}</p></section>'
         for key in ("requirements", "uml")
     )
     return f"""
@@ -55,6 +77,10 @@ def content(page, t, prefix):
   </form>
   <p id="filter-status" role="status"></p>
   <div class="cards">{cards}</div>
+</section>
+<section class="band" id="coursework">
+  <h2>{t['coursework']}</h2>
+  {coursework}
 </section>"""
 
 
@@ -67,7 +93,7 @@ def render(locale, page, root=False):
     title = f"{t['portfolio'] if page == 'home' else t[page]} · {t['name']}"
     nav = "\n".join(
         f'<a href="{same}{path}"' + (' aria-current="page"' if key == page else '') + f'>{t[key]}</a>'
-        for key, path in ROUTES.items()
+        for key, path in (*ROUTES.items(), ('about', 'index.html#about'), ('research', 'index.html#research'), ('beyond', 'index.html#beyond'))
     )
     languages = "\n".join(
         f'<a href="{up}{code}/{filename}" lang="{code}" hreflang="{code}"'

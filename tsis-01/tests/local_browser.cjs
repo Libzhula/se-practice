@@ -97,7 +97,7 @@ add('links', 'Inspect GitHub and privacy in each Contact page', 'Profile URL is 
 add('forms', 'Filter Work by a known matching topic in each locale', 'One article remains and the localized status is visible', async (page) => {
   for (const lang of locales) {
     await go(page, lang + '/work.html');
-    await page.locator('#query').fill('UML');
+    await page.locator('#query').fill('PolyTracker');
     await page.locator('#query').press('Enter');
     assert.equal(await page.locator('article:visible').count(), 1);
     assert.equal(await text(page, '#filter-status'), await page.locator('#filter').getAttribute('data-some'));
@@ -119,7 +119,7 @@ add('error handling', 'Submit no-match, overlong and empty searches in each loca
     await query.fill('');
     await query.press('Enter');
     assert.equal(await query.getAttribute('aria-invalid'), null);
-    assert.equal(await page.locator('article:visible').count(), 2);
+    assert.equal(await page.locator('article:visible').count(), 6);
   }
   return 'All three languages show the correct state transitions';
 });
@@ -139,7 +139,7 @@ add('forms', 'Observe requests while submitting searches', 'No request and no ch
   await go(page, 'en/work.html');
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.locator('#query').fill('UML');
+  await page.locator('#query').fill('PolyTracker');
   await page.locator('#query').press('Enter');
   await page.waitForTimeout(100);
   assert.deepEqual(requests, []);
@@ -160,7 +160,7 @@ add('accessibility', 'Inspect semantic landmarks, filter label and status', 'Nam
   assert.equal(await page.getByRole('navigation').count(), 2);
   assert.equal(await page.getByRole('main').count(), 1);
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
-  assert.equal(await page.getByRole('searchbox', { name: 'Поиск учебных работ по теме' }).count(), 1);
+  assert.equal(await page.getByRole('searchbox', { name: 'Поиск по проектам' }).count(), 1);
   assert.equal(await page.getByRole('status').count(), 1);
   return 'Landmarks, heading, label and live status verified';
 });
@@ -169,23 +169,38 @@ add('error handling', 'Open Work and follow a locale link with JavaScript disabl
   try {
     const noScriptPage = await context.newPage();
     await go(noScriptPage, 'en/work.html');
-    assert.equal(await noScriptPage.locator('article:visible').count(), 2);
+    assert.equal(await noScriptPage.locator('article:visible').count(), 6);
     assert.equal(await noScriptPage.locator('#filter').isVisible(), false);
     await noScriptPage.locator('.locales a[hreflang=kk]').click();
     assert.equal(noScriptPage.url(), url('kk/work.html'));
   } finally { await context.close(); }
   return 'Static content and language links work without JS';
 });
-add('browser compatibility', 'Load and filter Work using Chromium in kk, ru and en', 'No unhandled JS errors and two visible articles after reset', async (page) => {
+add('browser compatibility', 'Load and filter Work using Chromium in kk, ru and en', 'No unhandled JS errors and six visible articles after reset', async (page) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   for (const lang of locales) {
     await go(page, lang + '/work.html');
     await page.locator('#query').press('Enter');
-    assert.equal(await page.locator('article:visible').count(), 2);
+    assert.equal(await page.locator('article:visible').count(), 6);
   }
   assert.deepEqual(errors, []);
   return 'Chromium passed; other engines not exercised by this case';
+});
+add('navigation', 'Inspect project status labels and navigate to the three profile sections', 'Six distinct projects and three working profile links in each language', async (page) => {
+  for (const lang of locales) {
+    await go(page, lang + '/work.html');
+    assert.equal(await page.locator('.cards article h2').count(), 6);
+    assert.equal(await page.locator('.cards article .status').count(), 6);
+    assert.equal(await page.locator('#coursework h3').count(), 2);
+    for (const id of ['about', 'research', 'beyond']) {
+      await go(page, lang + '/work.html');
+      await page.locator('header a[href="index.html#' + id + '"]').click();
+      assert.equal(new URL(page.url()).hash, '#' + id);
+      assert.equal(await page.locator('#' + id + ' h2').isVisible(), true);
+    }
+  }
+  return 'Six status labels, two coursework topics and nine section transitions verified';
 });
 add('performance', 'Measure each route and its same-origin assets', 'Every initial load is under 100 KB', async (page) => {
   let max = 0;

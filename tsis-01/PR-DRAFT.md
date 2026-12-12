@@ -2,7 +2,7 @@
 
 ## What I built
 
-A personal learning portfolio for Alexandr Vainshtok with coursework and contact pages in Kazakh, Russian, and English. Language links retain the current page. The coursework search runs in the browser.
+A personal learning portfolio for Alexandr Vainshtok with a personal profile, six project summaries, coursework and a contact page in Kazakh, Russian, and English. Language links retain the current page. The project search runs in the browser.
 
 ## AI tools used
 

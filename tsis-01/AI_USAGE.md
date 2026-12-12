@@ -38,3 +38,5 @@ This draft is unsigned. The owner confirmed there was no paid purchase for the t
 
 Signed:
 Date:
+
+Post-CP4 revision: Codex adapted the owner-supplied personal content brief into revised portfolio copy, translations, design and tests. The brief is not committed. Owner verification of claims and translations is pending.
