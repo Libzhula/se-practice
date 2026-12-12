@@ -105,8 +105,8 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-12 | This local checkpoint commit | Owner allowed use of confirmed public facts and confirmed no purchase. | Draft scope, requirements and content inventory. After deadline. |
-| CP2 Design | | | | |
+| CP1 Requirements | 2026-12-12 | 1c920e6 (local) | Owner approved confirmed public facts and confirmed no purchases. | Requirements and content, before site code. After deadline. |
+| CP2 Design | 2026-12-12 | This local checkpoint commit | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -164,29 +164,32 @@ The public GitHub profile is the contact route. The site asks for no contact det
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/ → English Home
+/{en,ru,kk}/index.html → Home
+/{en,ru,kk}/work.html → Work
+/{en,ru,kk}/contact.html → Contact
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | wireframe-desktop.puml |
+| Mobile | wireframe-mobile.puml |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | switch-sequence.puml |
+| Structure | component | site-components.puml |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Three pages per locale generated from one set of templates and locale records. |
+| Navigation | Relative links to each route and a localized skip link. |
+| Language switching | HTML hyperlinks retain the page filename under the chosen locale. Metadata is rendered in each output document. |
+| Storage | No cookies or local storage from site code. The URL encodes the page and locale. |
 
 ### 4.4 Design decisions
 
@@ -194,8 +197,8 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Generate static pages | Translate a single HTML shell in the browser | Direct URLs and readable metadata without JS, at the cost of a local regeneration step. |
+| 2 | Link to public profile | Host a contact form | Avoid collecting personal messages, but require an external visit for contact. |
 
 ### 4.5 Reused components
 
@@ -204,7 +207,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | Original source and generic system fonts | No third party UI or assets bundled |
 
 ---
 
