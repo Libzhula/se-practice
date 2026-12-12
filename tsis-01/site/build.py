@@ -75,7 +75,7 @@ def render(locale, page, root=False):
         for code, label in LANGUAGE_NAMES.items()
     )
     script = f'<script src="{up}filter.js" defer></script>' if page == "work" else ""
-    return f"""<!doctype html>
+    document = f"""<!doctype html>
 <html lang="{locale}">
 <head>
   <meta charset="utf-8">
@@ -102,6 +102,7 @@ def render(locale, page, root=False):
 </body>
 </html>
 """
+    return "\n".join(line.rstrip() for line in document.splitlines()) + "\n"
 
 
 def build():
