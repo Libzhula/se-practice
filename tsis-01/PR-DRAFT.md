@@ -2,7 +2,7 @@ https://alexandrvainshtok.page.gd/
 
 ## What I built
 
-A personal learning portfolio for Alexandr Vainshtok with a personal profile, six project summaries, coursework and a contact page in Kazakh, Russian, and English. Language links retain the current page. The branch adds supported section anchors, with four local regression tests passed. This update still awaits upload and live verification. The project search runs in the browser.
+A personal learning portfolio for Alexandr Vainshtok with a personal profile, six project summaries, coursework and a contact page in Kazakh, Russian, and English. Language links retain the current page. The branch adds supported section anchors, with four local regression tests passed. The update is deployed. All thirteen files matched the candidate. Section switching works after initial host admission. A first-visit host redirect drops direct-link fragments, and a fresh no-JavaScript session did not reach the locale links. The project search runs in the browser.
 
 ## AI tools used
 
