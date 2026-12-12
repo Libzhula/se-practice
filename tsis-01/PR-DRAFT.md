@@ -1,4 +1,4 @@
-<Insert the verified public HTTPS URL on this first line after deployment>
+https://alexandrvainshtok.page.gd/
 
 ## What I built
 

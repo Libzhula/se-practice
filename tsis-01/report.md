@@ -109,7 +109,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-12 | b687e60 (local) | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
 | CP3 Prototype | 2026-12-12 | 475366f (local) | Owner said to continue. | First source snapshot unchanged; risks were translation accuracy, JS failure and hosting. |
 | CP4 Quality | 2026-12-12 | be66377 (local) | Separate Codex reviewer, see evidence/agent-review.md | 17 browser cases, traceability, filter fixes and checker evidence. |
-| CP5 Launch | | | | Pending owner deployment, public checks and personal reflection. Local upload package only. |
+| CP5 Launch | 2026-12-12 | CP5 evidence commit pending | Owner supplied public URL. | Verified public TLS, matched deployed payloads to source, captured five screenshots and tagged the release. |
 
 ---
 
@@ -281,7 +281,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | Codex drafted translations. Student review pending. |
 | How the switch keeps the visitor on the same page | Every locale link targets the current filename in the new locale. |
 | `lang` attribute per language | kk, ru and en; verified in T-03. |
-| UTF-8 and Kazakh letters checked on the deployed site | Chromium reported UTF-8 locally in T-04. Public Kazakh rendering pending. |
+| UTF-8 and Kazakh letters checked on the deployed site | Chromium reported UTF-8 locally in T-04. T-22 verified correct rendering and metadata on the public pages. |
 
 ---
 
@@ -326,6 +326,13 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-16 | browser compatibility | Load and filter Work using Chromium in kk, ru and en | No unhandled JS errors and six visible articles after reset | Chromium passed; other engines not exercised by this case | PASS | Chromium 156.0.8078.4, local file |
 | T-17 | navigation | Inspect project status labels and navigate to the three profile sections | Six distinct projects and three working profile links in each language | Six status labels, two coursework topics and nine section transitions verified | PASS | Chromium 156.0.8078.4, local file |
 | T-18 | performance | Measure each route and its same-origin assets | Every initial load is under 100 KB | Largest uncompressed page and assets: 10189 bytes | PASS | Chromium 156.0.8078.4, local file |
+| T-19 | deployed-site | Open public HTTPS with browser certificate validation enabled | Trusted HTTPS, HTTP 200 and portfolio visible | https://alexandrvainshtok.page.gd/?i=1 returned 200 over TLS 1.3 (ZeroSSL ECC DV SSL CA 2) | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-20 | deployed-site | Compare HTTP response bodies for all public routes and two assets to the candidate files | All twelve payloads match | 12 HTTP response bodies match the local release byte for byte | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-21 | deployed-site | Navigate all main routes and switch locale on each kind of page | Same route in target locale, working nav and same-origin assets | 18 navigation and locale transitions, plus three privacy links | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-22 | deployed-site | Compare localized metadata on all nine pages and check Kazakh characters | Correct lang, charset, title, description and locale options | All nine localized documents match their source metadata and Kazakh characters render | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-23 | deployed-site | Submit a match, no match, invalid and reset on each public Projects page | Localized status and correct visible results without sending queries | Twelve filter submissions verified across EN/RU/KK with no requests | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-24 | deployed-site | Check all public pages at phone width with emulated touch | Mobile content fits without horizontal overflow | Ten pages fit 390 CSS px; launch-mobile.png captured from the public home | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-25 | deployed-site | Capture desktop home and each public locale | Four screenshots captured from live pages | Desktop and all three language screenshots captured from public HTML | PASS | Chromium 156.0.8078.4, public HTTPS |
 
 ### 7.3 Automated checks
 
@@ -395,6 +402,8 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | 2 | Check input length before case folding | accepted | Codex applied it so length reflects the normalized input rather than its expanded casing. | T-11 exercises 60 and 61 Unicode letters |
 | 3 | Return focus to invalid search field | accepted | Codex applied it so keyboard users can immediately correct input. | T-11 checks activeElement after button activation |
 
+An [independent CP5 review](evidence/launch-agent-review.md) compared all 49 translation keys across KK/RU/EN, checked all ten generated pages and recorded two candidates. MODIFY: preserve recognized section anchors such as #research and #privacy when changing language, with the current static links as the fallback. REJECT: decline proposed storage or analytics for search terms because the filter has no data collection requirement. Both await owner approval; neither is applied or counted. The review also suggested optional Kazakh terminology edits and broader portfolio titles; the verified release keeps the deployed text.
+
 Student review decisions are pending. The three entries above are assistant implementation choices. No corrected or rejected student suggestion is claimed. See the original agent response in evidence/agent-review.md.
 
 ---
@@ -405,12 +414,12 @@ Student review decisions are pending. The three entries above are assistant impl
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | Free InfinityFree account and actual TLS provisioning pending. Upload only runtime files. |
-| Known limitations | Owner verification of biography, project claims, GitHub link and translations is pending, along with live and multi-engine checks. No published URL or tag. |
+| Public URL (https://…) | https://alexandrvainshtok.page.gd/ |
+| Final commit | 1c05e9104ff33878068f041db2d203d670e824bb |
+| Release tag | tsis-01-release |
+| Launch date | 2026-12-12 (owner reported deployment, verified the same day) |
+| Hosting limitations | Free InfinityFree subdomain. First browser load redirects to ?i=1 via the hosting layer. Chromium trusted TLS 1.3 and received HTTP 200. Raw command-line HEAD terminated with unexpected EOF, so the launch verdict is based on the browser. |
+| Known limitations | Owner verification of biography, project claims, GitHub link and translations is pending. Live checks used Chromium. Human testing and independent browser engines are not recorded. |
 
 ### 9.2 Checks on the deployed site
 
@@ -418,11 +427,13 @@ Student review decisions are pending. The three entries above are assistant impl
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | T-22: all nine localized pages, metadata and Kazakh characters. |
+| Every navigation path | PASS | T-21: all main pages, locale links and privacy links; local href and fragment integrity in T-07. |
+| Every asset (images, fonts, styles) | PASS | T-20: all ten HTML documents, CSS and JS matched the release bytes. No remote fonts or bundled image assets. |
+| Every form | PASS | T-23: the project filter passed four cases in each locale without sending requests. |
+| Mobile layout | PASS | T-24: all ten pages fit at 390 CSS px; public screenshot captured. |
+
+Screenshots: [desktop](evidence/launch-desktop.png), [mobile](evidence/launch-mobile.png), [KK](evidence/lang-kk.png), [RU](evidence/lang-ru.png), [EN](evidence/lang-en.png). Captured from the public site in Chromium on 2026-12-12. [Deployed run](evidence/deployed-browser.jsonl).
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -430,19 +441,14 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Desktop and mobile screenshots require the public site. |
-| E2 | All three language screenshots require the public site. |
-| A1 | Only actual material retained. Six complete phase exchanges and student evaluations are missing. |
-| L4 | CP5 launch has not happened; a local handoff commit is not a completed launch checkpoint. |
-| L10 | 18 local tests passed on the revised candidate. Public deployment cases have not run. |
+| A1 | Six authentic records recovered. Short prompts, tool-only material and missing personal evaluations do not meet the checker’s definition of six completed phase exchanges. |
 | L11 | Browser output is captured. A test by another person remains pending. |
-| L13 | Three assistant changes are recorded. The student has not made personal decisions and no corrected or rejected suggestion is claimed. |
-| L14 | The owner must deploy and verify the HTTPS site before declaring URL, release, date and tag. |
+| L13 | Three accepted assistant changes are recorded. Two independent review candidates await owner decisions and are not counted as corrected or rejected. |
 | L15 | The student must write the personal reflection. |
 
 ---
 
-The owner authorized entry of the student ID in the declaration only. It remains outside site/ and the upload ZIP. The declaration validator still reports D7 because there is no public release.
+The owner authorized entry of the student ID in the declaration only. It remains outside site/ and the upload ZIP. 
 
 ## 10. Reflection
 
