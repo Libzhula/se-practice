@@ -1,0 +1,15 @@
+Local candidate prepared 2026-12-12 from the runtime files in site/ at be66377.
+ZIP SHA-256: 189d74a76d9b58148510f9db82cd977d1686d4ace5e36efb145ed48cb14f3d63
+
+index.html
+style.css
+filter.js
+en/contact.html
+en/index.html
+en/work.html
+ru/contact.html
+ru/index.html
+ru/work.html
+kk/contact.html
+kk/index.html
+kk/work.html

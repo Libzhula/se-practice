@@ -33,7 +33,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Target audience | Classmates, instructors and visitors interested in the coursework. |
 | User goals | Find education, inspect real coursework, read in a preferred language and find a public contact. |
 | Scope | A localized learning portfolio with home, work and contact pages. |
-| Constraints | No private data, staged CP order, no remote actions and preserve official scripts. |
+| Constraints | Free InfinityFree and HTTPS, KK/RU/EN, owner-approved public facts only. |
 | Risks | Translation drift, broken deep links, unverified biography and SSL setup delays. |
 | Exclusions | Private records, accounts, analytics and message collection. School, major, hobbies and career plans need owner facts before inclusion. |
 
@@ -331,7 +331,8 @@ The tool, what it checked, and its real output or score.
 | Official checker and validator | Structural checks, counts and declaration | See evidence/check-tsis.txt and evidence/validate-submission.txt |
 
 ```text
-Playwright Chromium 156.0.8078.4: 17 tests passed. T-07 resolved 94 local references. T-17 maximum 6512 bytes. See JSONL for full case output.
+{"id":"T-16","category":"browser compatibility","steps":"Load and filter Work using Chromium in kk, ru and en","expected":"No unhandled JS errors and two visible articles after reset","observed":"Chromium passed; other engines not exercised by this case","result":"PASS","environment":"Chromium 156.0.8078.4, local file"}
+{"id":"T-17","category":"performance","steps":"Measure each route and its same-origin assets","expected":"Every initial load is under 100 KB","observed":"Largest uncompressed page and assets: 6512 bytes","result":"PASS","environment":"Chromium 156.0.8078.4, local file"}
 ```
 
 ### 7.4 Manual user test
@@ -365,7 +366,7 @@ What the assistant received, instead of a vague prompt.
 | --- | --- |
 | Requirements | Official template plus CP1 requirements and public-content decisions. |
 | Repository map | Local Libzhula/se-practice, then only the new assignment path. |
-| Constraints | |
+| Constraints | No private data, preserve checkpoint order and official scripts, and reserve remote actions for the owner. |
 | Relevant files | Coursework sources for factual summaries, CP2 artifacts and CP3 source for review. |
 
 ### 8.2 The agentic review
@@ -422,9 +423,19 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | Desktop and mobile screenshots require the public site. |
+| E2 | All three language screenshots require the public site. |
+| A1 | Only actual material retained. Six complete phase exchanges and student evaluations are missing. |
+| L4 | CP5 launch has not happened; a local handoff commit is not a completed launch checkpoint. |
+| L10 | 17 local tests passed. Public deployment cases have not run. |
+| L11 | Browser output is captured. A test by another person remains pending. |
+| L13 | Three assistant changes are recorded. The student has not made personal decisions and no corrected or rejected suggestion is claimed. |
+| L14 | The owner must deploy and verify the HTTPS site before declaring URL, release, date and tag. |
+| L15 | The student must write the personal reflection. |
 
 ---
+
+The declaration validator separately reports D3 because the student ID is deliberately omitted under the owner’s privacy instruction, and D7 because there is no public release. The base repository already contains student information. No pre-existing files or history were edited.
 
 ## 10. Reflection
 
