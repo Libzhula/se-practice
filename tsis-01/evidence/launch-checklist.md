@@ -1,0 +1,11 @@
+# CP5 handoff
+
+Status as of 2026-12-12: local candidate only. The official deadline was 2026-12-11 23:59 Almaty. No CP1 PR was opened because the owner reserved all remote actions. No hosting account, certificate, deployed test, screenshot, tag, or Teams submission is claimed.
+
+1. Review the facts and all three translations, including metadata, search messages and the spelling of the name. Add any missing verified biography you want made public.
+2. Have another person navigate, change languages on a non-home page, filter coursework and find contact and privacy information at phone width. Record their role, observations and any fixes in report §7.4.
+3. Use a free InfinityFree subdomain with no student ID. Upload the runtime contents of the attached ZIP into the domain's `htdocs` directory. See the [upload instructions](https://forum.infinityfree.com/t/how-to-upload-files-to-your-website/89840) and [InfinityFree HTTPS guide](https://forum.infinityfree.com/t/how-to-get-free-ssl-https-on-infinityfree/49323).
+4. From the public HTTPS URL verify a trusted certificate, all three languages including Kazakh characters and metadata, each route, each asset, search success/no match/invalid input, the GitHub link and the mobile layout. Test another browser engine and record actual results in §7.2 and §9.2. Capture browser screenshots `launch-desktop.png`, `launch-mobile.png`, `lang-kk.png`, `lang-ru.png`, `lang-en.png` in this folder.
+5. Write your own 400–600 words in report §10, record personal judgement on requirements, design, test verdicts and review decisions, and sign AI_USAGE.md only after checking it. Complete AI evidence only from real transcripts and personal evaluations.
+6. Record the actual InfinityFree URL, launch date and deployed source commit in report.md and submission.yml. After verifying that commit, tag it `tsis-01-release`. Re-run both checkers and sync the declaration to their output. Keep student ID out of any public repository; discuss the resulting D3 with the instructor if needed.
+7. Put the actual HTTPS URL on line 1 of PR-DRAFT.md's text, fill in the personal fields, and open `tsis-01 → main` as **TSIS 01 - Personal Website** after authorization. Leave the PR open. Submit its URL in Teams.

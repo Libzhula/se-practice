@@ -1,7 +1,7 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:**
-**Group:**
+**Name:** Alexandr Vainshtok
+**Group:** Monday 16:00–19:00
 **Date:** 2026-12-12
 
 Prepared with AI assistance after the course deadline. Requirements, privacy and design are assistant drafts for owner review. The owner must record personal judgements before submission.
@@ -108,8 +108,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-12 | 1c920e6 (local) | Owner approved confirmed public facts and confirmed no purchases. | Requirements and content, before site code. After deadline. |
 | CP2 Design | 2026-12-12 | b687e60 (local) | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
 | CP3 Prototype | 2026-12-12 | 475366f (local) | Owner said to continue. | First source snapshot unchanged; risks were translation accuracy, JS failure and hosting. |
-| CP4 Quality | 2026-12-12 | See local CP4 commit | Separate Codex reviewer, see evidence/agent-review.md | 17 browser cases, traceability, filter fixes and checker evidence. |
-| CP5 Launch | | | | |
+| CP4 Quality | 2026-12-12 | be66377 (local) | Separate Codex reviewer, see evidence/agent-review.md | 17 browser cases, traceability, filter fixes and checker evidence. |
+| CP5 Launch | | | | Pending owner deployment, public checks and personal reflection. Local upload package only. |
 
 ---
 
