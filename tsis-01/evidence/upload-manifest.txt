@@ -1,5 +1,5 @@
-Local candidate prepared 2026-12-12 from the runtime files in site/ at 36fc437.
-ZIP SHA-256: 06b35c8aaf8e288aeea47991e7af0128ef1f725c99672394c811b52491fe3b6a
+Local candidate prepared 2026-12-12 from site/ at 1c05e91.
+ZIP SHA-256: c967c079af465d9cf900b4b2731a4cbe617bdd3522c951fb00ea0e5c8413d91f
 
 index.html
 style.css
