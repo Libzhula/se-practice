@@ -2,6 +2,19 @@
 
 Six authentic records recovered from the session and preserved without expanding short prompts. Conversational responses below are the complete final messages, not intermediary progress updates. Reviewer responses are complete final outputs. The last record is a tool invocation and its complete standard output, not a standalone student prompt. The checker may still require longer authentic prompts, stronger phase coverage and the owner's own evaluations. No evaluations have been written on the owner's behalf.
 
+## Supplementary AI evidence and approved owner evaluations
+
+Received and explicitly approved by the owner on 2026-12-12. The evaluations below are verbatim. Where an original prompt or full response is missing, the entry stays supplementary. References document resulting work or reported observations, not substitute transcripts.
+
+| Exchange | Human evaluation (owner) | Available evidence and limits |
+| --- | --- | --- |
+| Collecting personal information from ChatGPT memory | Accepted. Relevant personal and technical information was collected while excluding sensitive details. | Owner reports the exchange. Exact prompt and full response pending. |
+| Preparing a Markdown brief for Codex | Accepted. A structured content source simplified website development and localization. | The owner supplied the brief used in Exchange 3. The ChatGPT prompt and full response that produced the brief are pending. |
+| Analyzing outstanding TSIS criteria | Accepted. Separating implementation issues from documentation requirements helped prioritize the remaining work. | Exchange 2 records the genuine Codex discussion and its short prompt. |
+| Preparing the personal reflection | Accepted with human verification. The generated reflection accurately represents my experience and confirmed opinions. | The approved reflection is in report §10. Original ChatGPT prompt and response are pending. |
+| Analyzing MODIFY and REJECT decisions | Accepted. The recommendations improve navigation without introducing unnecessary data collection. | Exchange 5 records the reviewer output. Report §8.3 records the owner-approved decisions. |
+| Independent site testing by Po | Partially accepted. Functional observations were useful, but mobile responsiveness was not verified, and AI testing cannot replace human usability testing. | [Owner-reported observations](evidence/po-usability-review.md). Exact Po prompt and full response pending. Not a human test. |
+
 ## Exchange 1
 
 | Field | Value |
@@ -92,7 +105,9 @@ CP1–CP4 сохранены в фактическом порядке. Перв�
 
 ### My evaluation
 
-<!-- Owner to add their own evaluation. -->
+Accepted. Separating implementation issues from documentation requirements helped prioritize the remaining work.
+
+<!-- Exact owner wording. Shorter than the checker minimum. -->
 
 ## Exchange 3
 
@@ -193,7 +208,9 @@ Two copy refinements are optional: revise the localized “Learning portfolio”
 
 ### My evaluation
 
-<!-- Owner to add their own evaluation. -->
+Accepted. The recommendations improve navigation without introducing unnecessary data collection.
+
+<!-- Exact owner wording. Shorter than the checker minimum. -->
 
 ## Exchange 6
 

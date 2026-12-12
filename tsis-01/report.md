@@ -445,7 +445,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | Six authentic records recovered. Short prompts, tool-only material and missing personal evaluations do not meet the checker’s definition of six completed phase exchanges. |
+| A1 | Six authentic records recovered and six owner evaluations recorded. Missing transcripts, short prompts, tool-only material and short evaluations still prevent A1 from passing. |
 | L11 | Browser output is captured. A test by another person remains pending. |
 
 ---

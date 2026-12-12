@@ -2,7 +2,7 @@ https://alexandrvainshtok.page.gd/
 
 ## What I built
 
-A personal learning portfolio for Alexandr Vainshtok with a personal profile, six project summaries, coursework and a contact page in Kazakh, Russian, and English. Language links retain the current page. The project search runs in the browser.
+A personal learning portfolio for Alexandr Vainshtok with a personal profile, six project summaries, coursework and a contact page in Kazakh, Russian, and English. Language links retain the current page. The branch adds supported section anchors, with four local regression tests passed. This update still awaits upload and live verification. The project search runs in the browser.
 
 ## AI tools used
 
@@ -14,8 +14,12 @@ The prototype checked search length after case conversion. Some strings grew dur
 
 ## Time spent
 
-Manual: <student to supply> min · AI-assisted: <student to supply> min
+Manual and AI-assisted time were not tracked separately.
 
 ## What I would do differently
 
-<Student to supply their own answer after the public checks.>
+The owner would preserve AI exchanges immediately, maintain traceability throughout development and deploy an early version.
+
+## Verification
+
+The deployed release passed seven public tests. The updated branch passed four local anchor regression tests. The official validator passed all 14 checks. The assignment checker reports 24/26: A1 requires complete original exchanges and sufficiently detailed evaluations, and L11 requires a human usability test. Po’s observations are documented as AI-assisted review.
