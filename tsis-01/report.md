@@ -2,7 +2,9 @@
 
 **Name:**
 **Group:**
-**Date:**
+**Date:** 2026-12-12
+
+Prepared with AI assistance after the course deadline. Requirements, privacy and design are assistant drafts for owner review. The owner must record personal judgements before submission.
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,12 +15,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | |
-| Hosting (InfinityFree, the subdomain) | |
+| Vibe-coding platform and plan (`free` and its name) | Codex, free per owner confirmation |
+| Assistant (tool) | Codex |
+| Exact model (with its version, or `not displayed`) | gpt-6.2-sol |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML, CSS and vanilla JavaScript; Python standard library for local page generation |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en) |
+| Hosting (InfinityFree, the subdomain) | InfinityFree free tier planned, subdomain pending |
 
 ---
 
@@ -28,12 +30,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Target audience | |
-| User goals | |
-| Scope | |
-| Constraints | |
-| Risks | |
-| Exclusions | |
+| Target audience | Classmates, instructors and visitors interested in the coursework. |
+| User goals | Find education, inspect real coursework, read in a preferred language and find a public contact. |
+| Scope | A localized learning portfolio with home, work and contact pages. |
+| Constraints | Free InfinityFree and HTTPS, KK/RU/EN, owner approved public facts only. |
+| Risks | Translation drift, broken deep links, unverified biography and SSL setup delays. |
+| Exclusions | Private records, accounts, analytics and message collection. School, major, hobbies and career plans need owner facts before inclusion. |
 
 ### 2.2 Requirements
 
@@ -41,26 +43,26 @@ At least 8 functional requirements:
 
 | ID | Functional requirement |
 | --- | --- |
-| FR-01 | |
-| FR-02 | |
-| FR-03 | |
-| FR-04 | |
-| FR-05 | |
-| FR-06 | |
-| FR-07 | |
-| FR-08 | |
+| FR-01 | Show the owner and KBTU coursework context on Home. |
+| FR-02 | Show concrete requirements and UML coursework examples on Work. |
+| FR-03 | Provide Home, Work and Contact navigation on each page. |
+| FR-04 | Switch among three locales while retaining the page. |
+| FR-05 | Localize text, accessible labels, metadata and validation messages. |
+| FR-06 | Provide a public GitHub profile and a privacy statement. |
+| FR-07 | Filter coursework by topic and announce zero matches or invalid input. |
+| FR-08 | Allow direct routes and core navigation without scripting. |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility,
 privacy, security, performance, maintainability: all seven covered between them.
 
 | ID | Quality | Non-functional requirement (measurable) |
 | --- | --- | --- |
-| NFR-01 | | |
-| NFR-02 | | |
-| NFR-03 | | |
-| NFR-04 | | |
-| NFR-05 | | |
-| NFR-06 | | |
+| NFR-01 | Responsiveness | No horizontal overflow at 320 and 1440 CSS px. |
+| NFR-02 | Usability | Expose all main pages and locales from every page in one click. |
+| NFR-03 | Accessibility | Use a visible keyboard focus indicator, skip link, landmarks and an announced filter result. |
+| NFR-04 | Privacy and security | Publish no sensitive fields or secrets; use HTTPS on the public deployment. |
+| NFR-05 | Performance | Each route loads under 100 KB of first party files, with no remote fonts or scripts. |
+| NFR-06 | Maintainability | Use one rendering source and one translation record per locale. |
 
 ### 2.3 User stories and acceptance criteria
 
@@ -68,23 +70,23 @@ At least 6 stories:
 
 | ID | As a … I want … so that … |
 | --- | --- |
-| US-01 | |
-| US-02 | |
-| US-03 | |
-| US-04 | |
-| US-05 | |
-| US-06 | |
+| US-01 | As a prospective collaborator, I want an education summary so I can understand the context. |
+| US-02 | As a reviewer, I want concrete coursework examples so I can see what was practiced. |
+| US-03 | As a reader, I want to switch languages so I can continue reading the same page. |
+| US-04 | As a phone visitor, I want readable pages so I can browse without sideways scrolling. |
+| US-05 | As a visitor, I want a public contact and privacy summary so I can choose whether to leave the site. |
+| US-06 | As a reviewer, I want to filter work so I can find matching examples or understand why there are none. |
 
 At least one criterion per story, in Given / When / Then:
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | | | |
-| AC-02 | US-02 | | | |
-| AC-03 | US-03 | | | |
-| AC-04 | US-04 | | | |
-| AC-05 | US-05 | | | |
-| AC-06 | US-06 | | | |
+| AC-01 | US-01 | I open the home route | I read the main heading and education section | the owner and KBTU course context are visible |
+| AC-02 | US-02 | I am on any page | I choose Work | both requirements engineering and UML examples appear |
+| AC-03 | US-03 | I open a localized Work route | I choose another language | the Work route and its localized title and metadata are retained |
+| AC-04 | US-04 | I use a narrow viewport | I navigate all three pages | content fits without horizontal overflow |
+| AC-05 | US-05 | I open Contact | I inspect the contact and privacy section | a public profile link and the data handling statement are shown |
+| AC-06 | US-06 | I am on Work | I submit a valid query with no matches and then an overlong query | I get distinct localized feedback without sending the query |
 
 ### 2.4 Backlog
 
@@ -92,9 +94,9 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| Routes and copy | FR-01–06, FR-08 | must | 1 | planned |
+| Local coursework filter | FR-07 | should | 1 | planned |
+| Browser quality and release evidence | NFR-01–06 | must | 2 | planned |
 
 ### 2.5 Checkpoints
 
@@ -103,7 +105,7 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
+| CP1 Requirements | 2026-12-12 | This local checkpoint commit | Owner allowed use of confirmed public facts and confirmed no purchase. | Draft scope, requirements and content inventory. After deadline. |
 | CP2 Design | | | | |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
@@ -120,11 +122,12 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Home, identity and KBTU context | planned | planned | planned | Owner and repository README; course brief | Owner authorized use of confirmed facts |
+| Work, requirements engineering | planned | planned | planned | Owner coursework in week-03 | Original summaries, no copied course prompt |
+| Work, UML modeling | planned | planned | planned | Owner coursework in week-04 | Original summaries, no copied course prompt |
+| Contact and privacy | planned | planned | planned | Owner GitHub handle in repository README | Owner authorized public profile link |
+| Navigation, filter messages and metadata | planned | planned | planned | New interface copy | Original for this project |
+| Photographs, documents, icon sets | n/a | n/a | n/a | None | None |
 
 ### 3.2 Personal details
 
@@ -132,25 +135,27 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Name and GitHub username | public | Owner authorized; part of the public portfolio. |
+| KBTU course context and summaries | public | Grounded in course materials and repository artifacts. |
+| Student ID, group, grades, home address, phone, personal documents and credentials | omitted | Unnecessary to identify or contact the owner on the public site. |
+| School, major, awards, hobbies and career plans | omitted | No confirmed facts supplied. |
+| Photographs and information about other people | omitted | No third party material is needed. |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | | |
-| Copyright | | |
-| False claims | | |
-| Bias in generated text | | |
-| Account security | | |
+| Oversharing | Details from coursework could leak. | Link only to the profile, avoid copying course records and inspect the upload files. |
+| Copyright | A third party asset could be unlicensed. | Use original text and system fonts; no copied artwork. |
+| False claims | Draft copy could invent credentials. | Use only confirmed identity and concrete course examples. |
+| Bias in generated text | One language could receive less useful copy. | Keep equivalent sections and ask the owner to check wording. |
+| Account security | Hosting credentials could leak into source. | Use provider dashboard and keep credentials outside Git and the upload. |
 
 ### 3.4 Contact method
 
 <!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
+
+The public GitHub profile is the contact route. The site asks for no contact details and offers no messaging form.
 
 ---
 
