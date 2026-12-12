@@ -106,8 +106,8 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-12 | 1c920e6 (local) | Owner approved confirmed public facts and confirmed no purchases. | Requirements and content, before site code. After deadline. |
-| CP2 Design | 2026-12-12 | This local checkpoint commit | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
-| CP3 Prototype | | | | |
+| CP2 Design | 2026-12-12 | b687e60 (local) | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
+| CP3 Prototype | 2026-12-12 | 475366f (local) | Owner said to continue. | First source snapshot unchanged; risks were translation accuracy, JS failure and hosting. |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -215,12 +215,22 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `475366f`
+
+There was no separate user-authored prototype prompt: the following task request initiated the session. The owner then authorized confirmed facts and said `continue`. CP1 and CP2 were committed before Codex generated the first site. No earlier prototype or old prompt was recovered from the checkout or its refs. The first CP1-prefixed commit installed the template only after the local `python` alias was found missing. The next CP1 commit wrote the baseline before any design or code.
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Поправка к TSIS 01: старый промпт уступает официальному шаблону. Распакуй TSIS_01.zip из Downloads, прочитай tsis-01/README.md и работай в Libzhula/se-practice на отдельной ветке tsis-01. Не трогай main и не меняй официальные чекеры.
+
+Сохрани реальную последовательность CP1–CP5: требования и контент → sitemap, два wireframe и два UML-исходника → первый прототип → качество и ревью → релиз. Если прототип уже начал делать, сохрани точный первый запрос и фактический первый результат как есть, а отклонение от порядка отметь честно. Не выдумывай прошлые коммиты, переписку, скрины и тесты.
+
+Сайт: полный KK/RU/EN, включая навигацию, тексты, сообщения и metadata; переключатель сохраняет страницу; desktop/mobile. Никакого student ID, адреса, телефона, оценок, документов и секретов. Деплой именно на бесплатном InfinityFree с HTTPS, не GitHub Pages. Подготовь site/ к загрузке, но не публикуй за меня.
+
+Возьми структуру report.md, ai-evidence.md, AI_USAGE.md, submission.yml, design/, evidence/, tests/ из шаблона. CP4: трассировка, 12+ реально выполненных тестов, проверки и агентное ревью; запиши только реальные обмены и результаты. Запусти из tsis-01 `python tests/check_tsis.py` и `python tests/validate_submission.py`. Выведи PASS/FAIL и список того, что я должен сделать сам: проверить переводы, провести тест с человеком, дописать личную рефлексию 400–600 слов и завершить живые проверки и скриншоты.
+
+Готовь открытый PR «TSIS 01 - Personal Website», с публичным HTTPS URL в первой строке описания после деплоя; тег tsis-01-release только на проверенный релиз. Пуш, PR и сдачу в Teams сам не делай без моего подтверждения. Не выдавай позднюю работу за своевременную. downloads/TSIS_01.zip
 ```
 
 ### 5.2 Clean-up of the generated code
