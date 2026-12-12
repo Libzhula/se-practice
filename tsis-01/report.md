@@ -333,6 +333,10 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-23 | deployed-site | Submit a match, no match, invalid and reset on each public Projects page | Localized status and correct visible results without sending queries | Twelve filter submissions verified across EN/RU/KK with no requests | PASS | Chromium 156.0.8078.4, public HTTPS |
 | T-24 | deployed-site | Check all public pages at phone width with emulated touch | Mobile content fits without horizontal overflow | Ten pages fit 390 CSS px; launch-mobile.png captured from the public home | PASS | Chromium 156.0.8078.4, public HTTPS |
 | T-25 | deployed-site | Capture desktop home and each public locale | Four screenshots captured from live pages | Desktop and all three language screenshots captured from public HTML | PASS | Chromium 156.0.8078.4, public HTTPS |
+| T-26 | language switching | Keyboard switch keeps the Research section through EN → RU → KK → EN | Keyboard switch keeps the Research section through EN → RU → KK → EN | Research stays selected in all three languages | PASS | Chromium 156.0.8078.4, file: |
+| T-27 | language switching | Change the section hash after loading Contact, then switch by pointer | Change the section hash after loading Contact, then switch by pointer | Updated locale link preserved #privacy | PASS | Chromium 156.0.8078.4, file: |
+| T-28 | language switching | Unknown fragment is dropped and a valid Projects anchor is retained | Unknown fragment is dropped and a valid Projects anchor is retained | Unknown fragment dropped; #coursework retained | PASS | Chromium 156.0.8078.4, file: |
+| T-29 | language switching | Switch with JavaScript disabled using the ordinary locale link | Switch with JavaScript disabled using the ordinary locale link | Ordinary HTML fallback retained the Contact page | PASS | Chromium 156.0.8078.4, file: |
 
 ### 7.3 Automated checks
 
@@ -401,10 +405,10 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | 1 | Use a localized result message independent of card count | accepted | Codex applied it to remove coupling between card count and translations. | T-09 and T-10, data-some in generated Work pages |
 | 2 | Check input length before case folding | accepted | Codex applied it so length reflects the normalized input rather than its expanded casing. | T-11 exercises 60 and 61 Unicode letters |
 | 3 | Return focus to invalid search field | accepted | Codex applied it so keyboard users can immediately correct input. | T-11 checks activeElement after button activation |
+| 4 | MODIFY: preserve supported section anchors when switching locales | corrected | Owner approved to preserve reading position, provided the solution stays lightweight, keeps ordinary HTML links without JavaScript, and supports keyboard navigation. | site/locale.js, T-26 through T-29 and Po supplementary evidence |
+| 5 | REJECT: add no search query persistence or filter analytics | rejected | Owner approved rejection because browser-only filtering satisfies requirements. Collecting query data would add privacy concerns and architectural complexity without meaningful value at this scale. | site/filter.js remains transient. T-12 and T-23 checked that filtering sends no requests. |
 
-An [independent CP5 review](evidence/launch-agent-review.md) compared all 49 translation keys across KK/RU/EN, checked all ten generated pages and recorded two candidates. MODIFY: preserve recognized section anchors such as #research and #privacy when changing language, with the current static links as the fallback. REJECT: decline proposed storage or analytics for search terms because the filter has no data collection requirement. Both await owner approval; neither is applied or counted. The review also suggested optional Kazakh terminology edits and broader portfolio titles; the verified release keeps the deployed text.
-
-Student review decisions are pending. The three entries above are assistant implementation choices. No corrected or rejected student suggestion is claimed. See the original agent response in evidence/agent-review.md.
+An [independent CP5 review](evidence/launch-agent-review.md) identified section loss. [Po’s supplementary AI-assisted review](evidence/po-usability-review.md) independently observed it on the published release. The owner approved both decisions above on 2026-12-12. Po's observations do not satisfy the human usability test in §7.4. The updated candidate is awaiting upload and live regression verification. The currently verified tag, screenshots and public results refer to the previous deployment.
 
 ---
 
@@ -443,8 +447,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | A1 | Six authentic records recovered. Short prompts, tool-only material and missing personal evaluations do not meet the checker’s definition of six completed phase exchanges. |
 | L11 | Browser output is captured. A test by another person remains pending. |
-| L13 | Three accepted assistant changes are recorded. Two independent review candidates await owner decisions and are not counted as corrected or rejected. |
-| L15 | The student must write the personal reflection. |
 
 ---
 
@@ -460,3 +462,22 @@ The owner authorized entry of the student ID in the declaration only. It remains
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+Before starting this assignment, I already had considerable experience with AI-assisted software development. I regularly use tools such as Codex for my personal projects, including backend systems, business automation platforms, and AI-powered applications. Therefore, implementing a personal website was not particularly challenging from a technical perspective. The more interesting part of this assignment was the engineering process surrounding the implementation.
+
+The assignment required me to approach vibe coding as a structured software engineering workflow rather than simply describing a desired product and receiving generated code. Defining requirements, preparing design artifacts, documenting AI interactions, and connecting requirements to tests made the development process more explicit and traceable.
+
+One of the main advantages of vibe coding is development speed. AI agents can implement functionality, generate test cases, identify potential problems, and suggest improvements with relatively little manual effort. However, this project also demonstrated that successful code generation does not automatically mean that the entire engineering task is complete. A functional website is only one part of the final deliverable.
+
+The independent agentic review was particularly useful because it identified three problems related to project filtering. These findings demonstrated the importance of separating implementation from verification. An agent responsible for generating code should not necessarily be the only agent responsible for evaluating its quality. Nevertheless, human judgment remains necessary when deciding which recommendations are relevant and which would introduce unnecessary complexity.
+
+Another important consideration was privacy. Creating a personal website required me to distinguish between information that is useful for a public professional profile and information that should remain private. I used AI to organize information about my technical background, interests, and projects, while maintaining control over what could be published.
+
+The multilingual requirement also introduced additional complexity. Supporting three languages involves more than translating the main text. Navigation, metadata, interactive elements, and accessibility-related content must remain consistent across all versions.
+
+The most difficult aspect of the assignment was not writing the code but maintaining complete engineering evidence and following the checkpoint structure. For a relatively small website, some documentation requirements felt disproportionate to the implementation itself. I also completed the work after the deadline, which showed that I had underestimated the time required for documentation, verification, and deployment.
+
+If I repeated this assignment, I would establish an automated evidence collection process before writing any code. I would preserve AI exchanges immediately, maintain requirement-to-test traceability throughout development, and deploy an early version of the website to reduce uncertainty during the final checkpoint.
+
+Overall, this assignment reinforced my understanding that vibe coding becomes significantly more valuable when combined with established software engineering practices. I intend to apply these principles to my future projects, including my business automation initiative, BUDET. However, I would adapt the amount of documentation and verification to the complexity, risks, and actual business requirements of each project.
+
+The main lesson is that AI can significantly reduce implementation time, but accountability for requirements, quality, privacy, and delivery remains with the engineer.

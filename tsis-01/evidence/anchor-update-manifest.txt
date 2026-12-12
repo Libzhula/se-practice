@@ -1,0 +1,16 @@
+Upload candidate a4c1b9a. Public verification is pending owner upload.
+ZIP SHA-256: 1fd8395b52585cfe6100682b8dbc70059d9993a24046978b23eb6d39ec287002
+
+index.html
+style.css
+filter.js
+locale.js
+en/contact.html
+en/index.html
+en/work.html
+ru/contact.html
+ru/index.html
+ru/work.html
+kk/contact.html
+kk/index.html
+kk/work.html
