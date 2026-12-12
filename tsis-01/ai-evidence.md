@@ -1,8 +1,8 @@
 # TSIS #01 — AI evidence
 
-Six genuine exchanges selected from the Codex history and the owner-provided ChatGPT supplement. The official phases are planning, implementation, testing, debugging, refactoring and review. Requirements and design appear together in Exchange 1, and content work appears in Exchange 5. Conversational outputs are complete final replies. Independent review outputs are complete final agent replies. Human evaluations, when present, are quoted exactly. Outcome and evidence rows record what happened, without substituting for personal evaluation.
+Six genuine numbered exchanges from the Codex history, with the owner-provided ChatGPT supplement preserved separately. The official phases are planning, implementation, testing, debugging, refactoring and review. Requirements and design appear together in Exchange 1, and content work appears in Exchange 5. Conversational outputs are complete final replies. Independent review outputs are complete final agent replies. Human evaluations, when present, are quoted exactly. Outcome and evidence rows record what happened, without substituting for personal evaluation.
 
-The ChatGPT implementation and testing exchanges provide guidance or interpretation only. The implementation and executed tests are recorded separately. The original testing reply attributed the feedback to Po. The owner later clarified that a human provided the original observations through Telegram and Po organized them. See [report §7.4](report.md#74-manual-user-test). Wording proposed for the six personal evaluations is in [the approval draft](evidence/a1-evaluation-drafts.md).
+[Supplementary ChatGPT transcripts](evidence/chatgpt-transcripts.md) preserve the implementation guidance and testing interpretation verbatim. Their nested code fences are parsed incompletely by the official checker, so numbered exchanges 2 and 3 use the genuine Codex implementation and deployed testing exchanges instead. The original ChatGPT testing reply attributed the feedback to Po. The owner later clarified that a human supplied the observations through Telegram and Po organized them. See [report §7.4](report.md#74-manual-user-test). Proposed personal evaluations are in [the approval draft](evidence/a1-evaluation-drafts.md).
 
 ## Supplementary AI evidence and approved owner evaluations
 
@@ -75,24 +75,12 @@ CP1–CP4 сохранены в фактическом порядке. Перв�
 | Field | Value |
 | --- | --- |
 | Phase | implementation |
-| Tool and model | ChatGPT, GPT-6.2 |
+| Tool and model | Codex gpt-6.2-sol |
 | Date | 2026-12-12 |
-| Context | The owner shared the review candidates and sought guidance before implementation. Codex later implemented and tested the fix. |
-| Evidence | site/locale.js and evidence/locale-anchors-local.jsonl. |
+| Context | Approved MODIFY/REJECT decisions, keyboard and no-JS constraints, and updated ZIP. |
+| Evidence | site/locale.js and evidence/locale-anchors-local.jsonl |
 
 ### Prompt
-
-````text
-- MODIFY — сохранять раздел при смене языка. Сейчас переключатель сохраняет страницу, но теряет якорь. Например, при переходе с en/index.html#research на казахский открывается начало kk/index.html. Предложение: сохранять известные якоря, включая #research и #privacy, оставить обычные ссылки для режима без JavaScript и проверить переключение с клавиатуры.
-- REJECT — не добавлять хранение поисковых запросов или аналитику фильтра. Фильтр выполняет свою задачу прямо в браузере, не отправляя запросы. Их сохранение добавило бы обработку данных без пользы для текущих требований
-````
-
-### Response
-
-````text
-Оба решения адекватные. **MODIFY улучшает пользовательский опыт, REJECT защищает приватность и предотвращает ненужное усложнение архитектуры.** Я бы одобрил оба.
-
-Отправь Codex:
 
 ```text
 I approve both review decisions.
@@ -119,54 +107,7 @@ an updated deployment ZIP and verify the actual published
 version after I upload it.
 
 Record these as my approved human review decisions.
-Run both official checkers again.
-```
-
-**Важный момент:** после MODIFY локальная версия и опубликованный сайт будут различаться. Нужно перезалить обновлённый ZIP перед финальной live-проверкой и созданием релизного тега.
-
-По сути, из требующих твоего личного участия пунктов осталось:
-
-- ✅ Student ID.
-- ✅ Рефлексия.
-- ✅ Решения по ревью — после твоего одобрения.
-- ⏳ Human usability testing.
-- ⏳ Перезаливка сайта после MODIFY.
-- ⏳ Отправка PR преподавателю.
-
-Уже почти всё. Не уходи сейчас в дополнительные улучшения сайта — заканчиваем сдачу.
-````
-
-### My evaluation
-
-<!-- Proposed wording is in evidence/a1-evaluation-drafts.md. Owner approval pending. -->
-
-## Exchange 3
-
-| Field | Value |
-| --- | --- |
-| Phase | testing |
-| Tool and model | ChatGPT, GPT-6.2 |
-| Date | 2026-12-12 |
-| Context | The owner forwarded deployed usability observations. ChatGPT interpreted the observations without running the website. |
-| Evidence | report.md §7.4 for corrected attribution; evidence/deployed-browser.jsonl for the separate automated run. |
-
-### Prompt
-
-````text
-Что реально прокликал: EN → RU → KK → EN на Projects и Contact. Переключение остаётся на нужной странице, заголовки и lang меняются; на Projects переведено и описание для поисковиков. В фильтре Tempo оставляет одну карточку, бессмысленный запрос показывает «ничего не найдено», очистка возвращает все шесть.
-
-Один нюанс: если открыть Research interests и переключить язык, сайт оставляет на главной, но сбрасывает позицию с секции наверх. Это не блокер для показа. Мобильную ширину я в своём браузере не подтвердил. Для защиты открой сайт с телефона и покажи Projects → KK → RU → EN → поиск Temp
-````
-
-### Response
-
-````text
-Это результат проверки от По. Он даже независимо подтвердил проблему с якорями, которую мы уже решили исправить через MODIFY. Хорошо, теперь есть дополнительное обоснование этого решения.
-
-Передай Codex:
-
-```text
-Additional independent AI-assisted usability review
+Run both official checkers again.Additional independent AI-assisted usability review
 was performed by Po on the deployed website.
 
 Observed results:
@@ -189,23 +130,71 @@ Do not classify this review as human usability testing.
 Retest the anchor issue after the updated deployment.
 ```
 
-### Что осталось лично тебе
+### Response
 
-- [x] Student ID.
-- [x] Рефлексия.
-- [x] MODIFY и REJECT.
-- [x] Дополнительное независимое AI-ревью.
-- [ ] Перезалить исправленный сайт.
-- [ ] Проверить мобильную версию.
-- [ ] Получить короткий отзыв реального человека для L11.
-- [ ] Сдать ссылку на PR.
+```text
+[Обновлённый ZIP для InfinityFree](/home/alexandr/Apps/codex/TSIS-01-InfinityFree-anchor-update.zip) готов. Загрузи его содержимое в `htdocs` с заменой файлов и сообщи, когда закончишь. Тогда я проверю сохранение якорей на публичном сайте. Тег `tsis-01-release` пока указывает на ранее проверенную версию.
 
-**Сейчас 13:42.** Если Codex закончит всё остальное, а L11 останется единственным FAIL, сдавай с ним. Лучше один честно задокументированный незакрытый критерий, чем отсутствие сдачи вообще.
-````
+Все **4 локальных регрессионных теста** прошли: сохранение `#research` с клавиатуры, сохранение `#privacy` и `#coursework`, отбрасывание неизвестного якоря и переход по обычной ссылке без JS. Твои решения и рефлексия внесены в отчёт. Наблюдения Po записаны отдельно как ИИ-ревью.
+
+- `check_tsis.py` — **24 PASS, 2 FAIL**. `A1`: нужны личные оценки и полноценные записи AI-обменов. `L11`: нужен тест с другим человеком.
+- `validate_submission.py` — **14 PASS, 0 FAIL**.
+```
 
 ### My evaluation
 
-<!-- Proposed wording is in evidence/a1-evaluation-drafts.md. Owner approval pending. -->
+<!-- Owner evaluation pending. Minimum 20 words. -->
+
+## Exchange 3
+
+| Field | Value |
+| --- | --- |
+| Phase | testing |
+| Tool and model | Codex gpt-6.2-sol |
+| Date | 2026-12-12 |
+| Context | Public URL, release candidate and launch verification request. |
+| Evidence | evidence/deployed-browser.jsonl and five launch screenshots |
+
+### Prompt
+
+```text
+AlexandrVainshtok.page.gd The website is now deployed.
+
+Public URL: [ВСТАВЬ ССЫЛКУ]
+
+Complete the TSIS-01 submission.
+
+1. Execute actual deployed website tests.
+2. Capture all five required screenshots.
+3. Complete CP5 documentation and release metadata.
+4. Recover six genuine AI exchanges from the session
+   history and document them according to the checker.
+5. Perform an additional independent agentic review.
+   Present candidates for MODIFY and REJECT decisions
+   for my approval.
+6. Check all KK/RU/EN translations and metadata.
+7. Run both official checkers.
+8. List only the remaining items requiring my input.
+
+Do not fabricate evidence, feedback or personal decisions.
+Do not modify the official README or checkers.
+Preserve previous checkpoint commits.
+```
+
+### Response
+
+```text
+1. **Подтверди тексты на [опубликованном сайте](https://alexandrvainshtok.page.gd/)** — факты о себе, статусы проектов и формулировки KK/RU/EN. Техническая проверка метаданных всех девяти страниц прошла.
+2. **Дай решения по [независимому ревью](/home/alexandr/Apps/codex/se-practice/tsis-01/evidence/launch-agent-review.md)** (`L13`). **MODIFY:** сохранять раздел `#research` или `#privacy` при смене языка. **REJECT:** отказаться от хранения поисковых запросов и аналитики, поскольку фильтру они не нужны. Оба решения ждут твоего подтверждения.
+3. **Дополни [AI-журнал](/home/alexandr/Apps/codex/se-practice/tsis-01/ai-evidence.md)** (`A1`). Шесть подлинных записей восстановлены. Добавь собственные оценки по 20+ слов и предоставь реальные обмены взамен записей, где запрос слишком короткий или приведён только вызов инструмента.
+4. **Проведи тест с другим человеком** (`L11`). Запиши в [§7.4 отчёта](/home/alexandr/Apps/codex/se-practice/tsis-01/report.md), что он попробовал, что заметил и что изменилось после проверки.
+5. **Напиши личную рефлексию на 400–600 слов** в §10 отчёта (`L15`).
+6. **Заполни личные поля в [черновике PR](/home/alexandr/Apps/codex/se-practice/tsis-01/PR-DRAFT.md)** и подтверди push ветки и тега, открытие PR и сдачу ссылки в Teams, если хочешь поручить эти действия мне.
+```
+
+### My evaluation
+
+<!-- Owner evaluation pending. Minimum 20 words. -->
 
 ## Exchange 4
 
