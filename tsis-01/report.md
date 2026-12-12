@@ -447,7 +447,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | Six authentic records recovered and six owner evaluations recorded. Missing transcripts, short prompts, tool-only material and short evaluations still prevent A1 from passing. |
+| A1 | Six genuine exchanges are documented using Codex history and the owner-provided ChatGPT supplement. The proposed personal evaluations await explicit owner approval. Previously approved short assessments remain separate. |
 
 ---
 

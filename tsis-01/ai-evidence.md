@@ -1,6 +1,8 @@
 # TSIS #01 — AI evidence
 
-Six genuine exchanges recovered from the session. The official phases are planning, implementation, testing, debugging, refactoring and review. Requirements and design appear together in Exchange 1, and content work appears in Exchange 2. Conversational outputs are complete final replies. Independent review outputs are complete final agent replies. Human evaluations, when present, are quoted exactly. Outcome and evidence rows record what happened, without substituting for personal evaluation.
+Six genuine exchanges selected from the Codex history and the owner-provided ChatGPT supplement. The official phases are planning, implementation, testing, debugging, refactoring and review. Requirements and design appear together in Exchange 1, and content work appears in Exchange 5. Conversational outputs are complete final replies. Independent review outputs are complete final agent replies. Human evaluations, when present, are quoted exactly. Outcome and evidence rows record what happened, without substituting for personal evaluation.
+
+The ChatGPT implementation and testing exchanges provide guidance or interpretation only. The implementation and executed tests are recorded separately. The original testing reply attributed the feedback to Po. The owner later clarified that a human provided the original observations through Telegram and Po organized them. See [report §7.4](report.md#74-manual-user-test). Wording proposed for the six personal evaluations is in [the approval draft](evidence/a1-evaluation-drafts.md).
 
 ## Supplementary AI evidence and approved owner evaluations
 
@@ -9,10 +11,10 @@ Received and explicitly approved by the owner on 2026-12-12. The evaluations bel
 | Exchange | Human evaluation (owner) | Available evidence and limits |
 | --- | --- | --- |
 | Collecting personal information from ChatGPT memory | Accepted. Relevant personal and technical information was collected while excluding sensitive details. | Owner reports the exchange. Exact prompt and full response pending. |
-| Preparing a Markdown brief for Codex | Accepted. A structured content source simplified website development and localization. | The owner supplied the brief used in Exchange 2. The ChatGPT prompt and full response that produced the brief are pending. |
-| Analyzing outstanding TSIS criteria | Accepted. Separating implementation issues from documentation requirements helped prioritize the remaining work. | The short original question and final response are archived in the supplementary record below. |
+| Preparing a Markdown brief for Codex | Accepted. A structured content source simplified website development and localization. | The owner supplied the brief used in Exchange 5. The ChatGPT prompt and full response that produced the brief are pending. |
+| Analyzing outstanding TSIS criteria | Accepted. Separating implementation issues from documentation requirements helped prioritize the remaining work. | The short original question and final response are in [supplementary Codex records](evidence/ai-exchanges-supplementary.md). |
 | Preparing the personal reflection | Accepted with human verification. The generated reflection accurately represents my experience and confirmed opinions. | The approved reflection is in report §10. Original ChatGPT prompt and response are pending. |
-| Analyzing MODIFY and REJECT decisions | Accepted. The recommendations improve navigation without introducing unnecessary data collection. | Exchange 5 records the reviewer output. Report §8.3 records the owner-approved decisions. |
+| Analyzing MODIFY and REJECT decisions | Accepted. The recommendations improve navigation without introducing unnecessary data collection. | Exchange 6 records the reviewer output. Report §8.3 records the owner-approved decisions. |
 | Telegram usability feedback, structured by Po (corrected attribution) | Partially accepted. Functional observations were useful, but mobile responsiveness was not verified, and AI testing cannot replace human usability testing. | [Owner-reported observations](evidence/po-usability-review.md). The quoted evaluation records the earlier attribution. The owner corrected it: a human supplied observations via Telegram, and Po structured them. Original Po transcript pending. |
 
 ## Exchange 1
@@ -72,6 +74,175 @@ CP1–CP4 сохранены в фактическом порядке. Перв�
 
 | Field | Value |
 | --- | --- |
+| Phase | implementation |
+| Tool and model | ChatGPT, GPT-6.2 |
+| Date | 2026-12-12 |
+| Context | The owner shared the review candidates and sought guidance before implementation. Codex later implemented and tested the fix. |
+| Evidence | site/locale.js and evidence/locale-anchors-local.jsonl. |
+
+### Prompt
+
+````text
+- MODIFY — сохранять раздел при смене языка. Сейчас переключатель сохраняет страницу, но теряет якорь. Например, при переходе с en/index.html#research на казахский открывается начало kk/index.html. Предложение: сохранять известные якоря, включая #research и #privacy, оставить обычные ссылки для режима без JavaScript и проверить переключение с клавиатуры.
+- REJECT — не добавлять хранение поисковых запросов или аналитику фильтра. Фильтр выполняет свою задачу прямо в браузере, не отправляя запросы. Их сохранение добавило бы обработку данных без пользы для текущих требований
+````
+
+### Response
+
+````text
+Оба решения адекватные. **MODIFY улучшает пользовательский опыт, REJECT защищает приватность и предотвращает ненужное усложнение архитектуры.** Я бы одобрил оба.
+
+Отправь Codex:
+
+```text
+I approve both review decisions.
+
+MODIFY:
+Preserve supported section anchors when switching languages.
+This improves navigation continuity and prevents users from
+losing their current reading position. However, the solution
+must remain lightweight, preserve ordinary links as a
+no-JavaScript fallback, and support keyboard navigation.
+
+REJECT:
+Do not introduce search query persistence or filter analytics.
+The current client-side filtering satisfies all functional
+requirements. Collecting additional user data would introduce
+unnecessary privacy concerns and architectural complexity
+without providing meaningful value at this project's scale.
+
+Implement the approved modification, document my decisions
+and their rationale, and add regression tests.
+
+Since this changes the website after deployment, prepare
+an updated deployment ZIP and verify the actual published
+version after I upload it.
+
+Record these as my approved human review decisions.
+Run both official checkers again.
+```
+
+**Важный момент:** после MODIFY локальная версия и опубликованный сайт будут различаться. Нужно перезалить обновлённый ZIP перед финальной live-проверкой и созданием релизного тега.
+
+По сути, из требующих твоего личного участия пунктов осталось:
+
+- ✅ Student ID.
+- ✅ Рефлексия.
+- ✅ Решения по ревью — после твоего одобрения.
+- ⏳ Human usability testing.
+- ⏳ Перезаливка сайта после MODIFY.
+- ⏳ Отправка PR преподавателю.
+
+Уже почти всё. Не уходи сейчас в дополнительные улучшения сайта — заканчиваем сдачу.
+````
+
+### My evaluation
+
+<!-- Proposed wording is in evidence/a1-evaluation-drafts.md. Owner approval pending. -->
+
+## Exchange 3
+
+| Field | Value |
+| --- | --- |
+| Phase | testing |
+| Tool and model | ChatGPT, GPT-6.2 |
+| Date | 2026-12-12 |
+| Context | The owner forwarded deployed usability observations. ChatGPT interpreted the observations without running the website. |
+| Evidence | report.md §7.4 for corrected attribution; evidence/deployed-browser.jsonl for the separate automated run. |
+
+### Prompt
+
+````text
+Что реально прокликал: EN → RU → KK → EN на Projects и Contact. Переключение остаётся на нужной странице, заголовки и lang меняются; на Projects переведено и описание для поисковиков. В фильтре Tempo оставляет одну карточку, бессмысленный запрос показывает «ничего не найдено», очистка возвращает все шесть.
+
+Один нюанс: если открыть Research interests и переключить язык, сайт оставляет на главной, но сбрасывает позицию с секции наверх. Это не блокер для показа. Мобильную ширину я в своём браузере не подтвердил. Для защиты открой сайт с телефона и покажи Projects → KK → RU → EN → поиск Temp
+````
+
+### Response
+
+````text
+Это результат проверки от По. Он даже независимо подтвердил проблему с якорями, которую мы уже решили исправить через MODIFY. Хорошо, теперь есть дополнительное обоснование этого решения.
+
+Передай Codex:
+
+```text
+Additional independent AI-assisted usability review
+was performed by Po on the deployed website.
+
+Observed results:
+- EN → RU → KK → EN switching on Projects and
+  Contact preserves the current page.
+- Page headings and HTML lang attributes update correctly.
+- Projects SEO descriptions are localized.
+- Searching for Tempo returns exactly one project.
+- An unmatched query displays the empty-state message.
+- Clearing the query restores all six projects.
+- Switching languages from Research interests loses
+  the section anchor, independently confirming the
+  previously identified navigation issue.
+- Mobile responsiveness was not verified by this reviewer.
+
+Record this as supplementary independent AI-assisted
+usability evidence and cross-reference the MODIFY decision.
+
+Do not classify this review as human usability testing.
+Retest the anchor issue after the updated deployment.
+```
+
+### Что осталось лично тебе
+
+- [x] Student ID.
+- [x] Рефлексия.
+- [x] MODIFY и REJECT.
+- [x] Дополнительное независимое AI-ревью.
+- [ ] Перезалить исправленный сайт.
+- [ ] Проверить мобильную версию.
+- [ ] Получить короткий отзыв реального человека для L11.
+- [ ] Сдать ссылку на PR.
+
+**Сейчас 13:42.** Если Codex закончит всё остальное, а L11 останется единственным FAIL, сдавай с ним. Лучше один честно задокументированный незакрытый критерий, чем отсутствие сдачи вообще.
+````
+
+### My evaluation
+
+<!-- Proposed wording is in evidence/a1-evaluation-drafts.md. Owner approval pending. -->
+
+## Exchange 4
+
+| Field | Value |
+| --- | --- |
+| Phase | debugging |
+| Tool and model | Codex review agent gpt-6.2-sol |
+| Date | 2026-12-12 |
+| Context | First prototype source and CP1; findings reproduced against the filter. |
+| Evidence | evidence/agent-review.md and T-09–T-11 |
+
+### Prompt
+
+```text
+Read-only CP4 agentic review. Review /home/alexandr/Apps/codex/se-practice/tsis-01/site at the first prototype commit 475366f against report.md CP1 requirements, privacy/security, accessibility and maintainability. Give concrete findings with file references, severity, practical fixes and verified strengths. Separate local verifications from live or student checks. Do not edit files, publish, or access private records.
+```
+
+### Response
+
+```text
+- **Medium, FR-07 / NFR-06:** `site/filter.js` assumes at most two cards when selecting the localized feedback. With a third card, an empty query produces `undefined` instead of meaningful feedback. Reproduced by executing the committed script in a Node DOM stub. Use a localized result message that does not depend on the current number of cards, or implement locale-aware count formatting.
+- **Low, FR-07 / NFR-03:** `site/filter.js` counts code points after case conversion. In the English locale, 60 instances of `İ` fold to 120 code points and trigger the validation error. Reproduced in the same stub. Check the trimmed, normalized input length before case conversion and verify the 60/61 boundary.
+- **Low, NFR-03:** On invalid submission from the button, `site/filter.js` sets `aria-invalid` and reports the error but leaves focus on the button. Focus the invalid input after reporting the error, and verify the keyboard experience in a browser.
+
+The read-only static check found 10 documents with one `h1`, a title, description, UTF-8 declaration and skip link each. All 90 `href` and `src` references either resolved within the committed tree or matched the fixed GitHub profile URL. The three translation catalogs had identical key sets. The largest page used 6,490 bytes of uncompressed HTML, CSS and JavaScript. Static locale links retain the page, the generator escapes translations, and Work content is present when JavaScript is unavailable.
+
+This review did not verify GitHub reachability, screen reader behavior, translation quality, human usability, or the public InfinityFree deployment and HTTPS.
+```
+
+### My evaluation
+
+<!-- Owner evaluation pending. Minimum 20 words. -->
+
+## Exchange 5
+
+| Field | Value |
+| --- | --- |
 | Phase | refactoring |
 | Tool and model | Codex gpt-6.2-sol |
 | Date | 2026-12-12 |
@@ -107,90 +278,7 @@ Student ID взял из корневого README и внёс только в `
 
 <!-- Owner evaluation pending. Minimum 20 words. -->
 
-## Exchange 3
-
-| Field | Value |
-| --- | --- |
-| Phase | debugging |
-| Tool and model | Codex review agent gpt-6.2-sol |
-| Date | 2026-12-12 |
-| Context | First prototype source and CP1; findings reproduced against the filter. |
-| Evidence | evidence/agent-review.md and T-09–T-11 |
-
-### Prompt
-
-```text
-Read-only CP4 agentic review. Review /home/alexandr/Apps/codex/se-practice/tsis-01/site at the first prototype commit 475366f against report.md CP1 requirements, privacy/security, accessibility and maintainability. Give concrete findings with file references, severity, practical fixes and verified strengths. Separate local verifications from live or student checks. Do not edit files, publish, or access private records.
-```
-
-### Response
-
-```text
-- **Medium, FR-07 / NFR-06:** `site/filter.js` assumes at most two cards when selecting the localized feedback. With a third card, an empty query produces `undefined` instead of meaningful feedback. Reproduced by executing the committed script in a Node DOM stub. Use a localized result message that does not depend on the current number of cards, or implement locale-aware count formatting.
-- **Low, FR-07 / NFR-03:** `site/filter.js` counts code points after case conversion. In the English locale, 60 instances of `İ` fold to 120 code points and trigger the validation error. Reproduced in the same stub. Check the trimmed, normalized input length before case conversion and verify the 60/61 boundary.
-- **Low, NFR-03:** On invalid submission from the button, `site/filter.js` sets `aria-invalid` and reports the error but leaves focus on the button. Focus the invalid input after reporting the error, and verify the keyboard experience in a browser.
-
-The read-only static check found 10 documents with one `h1`, a title, description, UTF-8 declaration and skip link each. All 90 `href` and `src` references either resolved within the committed tree or matched the fixed GitHub profile URL. The three translation catalogs had identical key sets. The largest page used 6,490 bytes of uncompressed HTML, CSS and JavaScript. Static locale links retain the page, the generator escapes translations, and Work content is present when JavaScript is unavailable.
-
-This review did not verify GitHub reachability, screen reader behavior, translation quality, human usability, or the public InfinityFree deployment and HTTPS.
-```
-
-### My evaluation
-
-<!-- Owner evaluation pending. Minimum 20 words. -->
-
-## Exchange 4
-
-| Field | Value |
-| --- | --- |
-| Phase | testing |
-| Tool and model | Codex gpt-6.2-sol |
-| Date | 2026-12-12 |
-| Context | Public URL, release candidate and launch verification request. |
-| Evidence | evidence/deployed-browser.jsonl and five launch screenshots |
-
-### Prompt
-
-```text
-AlexandrVainshtok.page.gd The website is now deployed.
-
-Public URL: [ВСТАВЬ ССЫЛКУ]
-
-Complete the TSIS-01 submission.
-
-1. Execute actual deployed website tests.
-2. Capture all five required screenshots.
-3. Complete CP5 documentation and release metadata.
-4. Recover six genuine AI exchanges from the session
-   history and document them according to the checker.
-5. Perform an additional independent agentic review.
-   Present candidates for MODIFY and REJECT decisions
-   for my approval.
-6. Check all KK/RU/EN translations and metadata.
-7. Run both official checkers.
-8. List only the remaining items requiring my input.
-
-Do not fabricate evidence, feedback or personal decisions.
-Do not modify the official README or checkers.
-Preserve previous checkpoint commits.
-```
-
-### Response
-
-```text
-1. **Подтверди тексты на [опубликованном сайте](https://alexandrvainshtok.page.gd/)** — факты о себе, статусы проектов и формулировки KK/RU/EN. Техническая проверка метаданных всех девяти страниц прошла.
-2. **Дай решения по [независимому ревью](/home/alexandr/Apps/codex/se-practice/tsis-01/evidence/launch-agent-review.md)** (`L13`). **MODIFY:** сохранять раздел `#research` или `#privacy` при смене языка. **REJECT:** отказаться от хранения поисковых запросов и аналитики, поскольку фильтру они не нужны. Оба решения ждут твоего подтверждения.
-3. **Дополни [AI-журнал](/home/alexandr/Apps/codex/se-practice/tsis-01/ai-evidence.md)** (`A1`). Шесть подлинных записей восстановлены. Добавь собственные оценки по 20+ слов и предоставь реальные обмены взамен записей, где запрос слишком короткий или приведён только вызов инструмента.
-4. **Проведи тест с другим человеком** (`L11`). Запиши в [§7.4 отчёта](/home/alexandr/Apps/codex/se-practice/tsis-01/report.md), что он попробовал, что заметил и что изменилось после проверки.
-5. **Напиши личную рефлексию на 400–600 слов** в §10 отчёта (`L15`).
-6. **Заполни личные поля в [черновике PR](/home/alexandr/Apps/codex/se-practice/tsis-01/PR-DRAFT.md)** и подтверди push ветки и тега, открытие PR и сдачу ссылки в Teams, если хочешь поручить эти действия мне.
-```
-
-### My evaluation
-
-<!-- Owner evaluation pending. Minimum 20 words. -->
-
-## Exchange 5
+## Exchange 6
 
 | Field | Value |
 | --- | --- |
@@ -224,105 +312,3 @@ Two copy refinements are optional: revise the localized “Learning portfolio”
 Accepted. The recommendations improve navigation without introducing unnecessary data collection.
 
 <!-- Owner wording retained. Less than the 20-word minimum. -->
-
-## Exchange 6
-
-| Field | Value |
-| --- | --- |
-| Phase | implementation |
-| Tool and model | Codex gpt-6.2-sol |
-| Date | 2026-12-12 |
-| Context | Approved MODIFY/REJECT decisions, keyboard and no-JS constraints, and updated ZIP. |
-| Evidence | site/locale.js and evidence/locale-anchors-local.jsonl |
-
-### Prompt
-
-```text
-I approve both review decisions.
-
-MODIFY:
-Preserve supported section anchors when switching languages.
-This improves navigation continuity and prevents users from
-losing their current reading position. However, the solution
-must remain lightweight, preserve ordinary links as a
-no-JavaScript fallback, and support keyboard navigation.
-
-REJECT:
-Do not introduce search query persistence or filter analytics.
-The current client-side filtering satisfies all functional
-requirements. Collecting additional user data would introduce
-unnecessary privacy concerns and architectural complexity
-without providing meaningful value at this project's scale.
-
-Implement the approved modification, document my decisions
-and their rationale, and add regression tests.
-
-Since this changes the website after deployment, prepare
-an updated deployment ZIP and verify the actual published
-version after I upload it.
-
-Record these as my approved human review decisions.
-Run both official checkers again.Additional independent AI-assisted usability review
-was performed by Po on the deployed website.
-
-Observed results:
-- EN → RU → KK → EN switching on Projects and
-  Contact preserves the current page.
-- Page headings and HTML lang attributes update correctly.
-- Projects SEO descriptions are localized.
-- Searching for Tempo returns exactly one project.
-- An unmatched query displays the empty-state message.
-- Clearing the query restores all six projects.
-- Switching languages from Research interests loses
-  the section anchor, independently confirming the
-  previously identified navigation issue.
-- Mobile responsiveness was not verified by this reviewer.
-
-Record this as supplementary independent AI-assisted
-usability evidence and cross-reference the MODIFY decision.
-
-Do not classify this review as human usability testing.
-Retest the anchor issue after the updated deployment.
-```
-
-### Response
-
-```text
-[Обновлённый ZIP для InfinityFree](/home/alexandr/Apps/codex/TSIS-01-InfinityFree-anchor-update.zip) готов. Загрузи его содержимое в `htdocs` с заменой файлов и сообщи, когда закончишь. Тогда я проверю сохранение якорей на публичном сайте. Тег `tsis-01-release` пока указывает на ранее проверенную версию.
-
-Все **4 локальных регрессионных теста** прошли: сохранение `#research` с клавиатуры, сохранение `#privacy` и `#coursework`, отбрасывание неизвестного якоря и переход по обычной ссылке без JS. Твои решения и рефлексия внесены в отчёт. Наблюдения Po записаны отдельно как ИИ-ревью.
-
-- `check_tsis.py` — **24 PASS, 2 FAIL**. `A1`: нужны личные оценки и полноценные записи AI-обменов. `L11`: нужен тест с другим человеком.
-- `validate_submission.py` — **14 PASS, 0 FAIL**.
-```
-
-### My evaluation
-
-<!-- Owner evaluation pending. Minimum 20 words. -->
-
-## Supplementary short checker discussion
-
-The exact question is below the 10-word minimum. The owner’s assessment remains in the supplementary table.
-
-```text
-а в чем фейлы?
-```
-
-```text
-**17 из 17 локальных тестов сайта прошли.** FAIL выдали два официальных чекера, которые отдельно проверяют комплектность сдачи.
-
-| Код | Чего не хватает |
-|---|---|
-| `E1`, `E2` | Пяти скриншотов опубликованного сайта: desktop, mobile и по одному для KK, RU, EN. |
-| `A1` | Шести полностью оформленных AI-обменов по этапам. Сохранены исходный запрос и ответ ревьюера, но ни один обмен пока не удовлетворяет всем условиям чекера, включая твою оценку. |
-| `L4` | Завершённого CP5 с датой и хешем коммита. ZIP готов, публикация ещё впереди. |
-| `L10` | Тестов на опубликованном сайте. Все 17 выполненных тестов были локальными. |
-| `L11` | Теста с другим человеком и записи его наблюдений. |
-| `L13` | В ревью записаны три принятых предложения. По шаблону нужны ещё одно скорректированное и одно отклонённое с обоснованием. |
-| `L14` | Публичного HTTPS URL, даты запуска, хеша релиза, тега и результатов проверок после деплоя. |
-| `L15` | Твоей личной рефлексии на 400–600 слов. |
-| `D3` | Student ID в `submission.yml`. Поле оставлено пустым по твоему условию. Шаблон требует ID именно в декларации. |
-| `D7` | Данных о релизе в `submission.yml`: HTTPS URL, хеша, тега и даты запуска. |
-
-Деплой и проверки на InfinityFree закроют **6 из 11 FAIL**: `E1`, `E2`, `L4`, `L10`, `L14`, `D7`. Остальные относятся к AI-отчётности, тесту с человеком, рефлексии и полю student ID.
-```
