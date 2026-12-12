@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="345" viewBox="0 0 810 345" role="img" aria-labelledby="title">
+  <title id="title">Site components and dependencies</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="810" height="345" rx="16" fill="#f8fafc"/>
+  <g fill="#fff" stroke="#475569">
+    <rect x="26" y="28" width="206" height="56" rx="8"/>
+    <rect x="301" y="28" width="208" height="56" rx="8"/>
+    <rect x="27" y="143" width="205" height="56" rx="8"/>
+    <rect x="301" y="143" width="208" height="56" rx="8" fill="#e0f2fe"/>
+    <rect x="591" y="143" width="192" height="56" rx="8"/>
+    <rect x="301" y="266" width="208" height="56" rx="8"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" text-anchor="middle" fill="#0f172a">
+    <text x="129" y="61">Locale records</text>
+    <text x="405" y="61">Python page generator</text>
+    <text x="129" y="176">InfinityFree static host</text>
+    <text x="405" y="176">Static HTML routes</text>
+    <text x="687" y="176">Shared CSS</text>
+    <text x="405" y="299">Local search script</text>
+  </g>
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M300 56H237" stroke-dasharray="5 4"/>
+    <path d="M405 85V138"/>
+    <path d="M233 171H296"/>
+    <path d="M510 171H586" stroke-dasharray="5 4"/>
+    <path d="M405 200V261" stroke-dasharray="5 4"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#334155">
+    <text x="250" y="48">reads</text>
+    <text x="413" y="118">writes</text>
+    <text x="245" y="162">serves</text>
+    <text x="529" y="162">loads</text>
+    <text x="413" y="234">Work only</text>
+  </g>
+</svg>
