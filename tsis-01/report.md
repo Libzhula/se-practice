@@ -355,11 +355,13 @@ The tool, what it checked, and its real output or score.
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
+On December 12, 2026, an independent human tester (anonymized) performed remote exploratory testing of the publicly deployed website. The owner received the original feedback through Telegram. Po structured the feedback for documentation. The observations below are the human participant's, as reported by the owner.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Independent human tester (anonymized) | Switched EN → RU → KK → EN on Projects and Contact, checked headings and HTML language attributes, searched for Tempo and an unmatched term, cleared the query, and switched languages from Research interests. | Projects and Contact stayed on the current page. Headings and language attributes changed correctly. Tempo returned one relevant card. The unmatched query showed the empty state, and clearing restored all six cards. Switching from Research interests scrolled to the top. Mobile responsiveness was not confirmed in this session. | Implemented supported anchor preservation after MODIFY approval. Four automated regression tests passed (T-26 to T-29). A live retest of the update awaits upload. |
+
+The tested navigation and filtering worked, with one continuity issue identified and addressed in the update. The independent Codex agent review and automated Chromium runs are separate evidence, and neither is counted as a human session.
 
 ### 7.5 Security and dependability
 
@@ -405,10 +407,10 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | 1 | Use a localized result message independent of card count | accepted | Codex applied it to remove coupling between card count and translations. | T-09 and T-10, data-some in generated Work pages |
 | 2 | Check input length before case folding | accepted | Codex applied it so length reflects the normalized input rather than its expanded casing. | T-11 exercises 60 and 61 Unicode letters |
 | 3 | Return focus to invalid search field | accepted | Codex applied it so keyboard users can immediately correct input. | T-11 checks activeElement after button activation |
-| 4 | MODIFY: preserve supported section anchors when switching locales | corrected | Owner approved to preserve reading position, provided the solution stays lightweight, keeps ordinary HTML links without JavaScript, and supports keyboard navigation. | site/locale.js, T-26 through T-29 and Po supplementary evidence |
+| 4 | MODIFY: preserve supported section anchors when switching locales | corrected | Owner approved to preserve reading position, provided the solution stays lightweight, keeps ordinary HTML links without JavaScript, and supports keyboard navigation. | site/locale.js, T-26 through T-29 and human test in §7.4 |
 | 5 | REJECT: add no search query persistence or filter analytics | rejected | Owner approved rejection because browser-only filtering satisfies requirements. Collecting query data would add privacy concerns and architectural complexity without meaningful value at this scale. | site/filter.js remains transient. T-12 and T-23 checked that filtering sends no requests. |
 
-An [independent CP5 review](evidence/launch-agent-review.md) identified section loss. [Po’s supplementary AI-assisted review](evidence/po-usability-review.md) independently observed it on the published release. The owner approved both decisions above on 2026-12-12. Po's observations do not satisfy the human usability test in §7.4. The updated candidate is awaiting upload and live regression verification. The currently verified tag, screenshots and public results refer to the previous deployment.
+An [independent CP5 review](evidence/launch-agent-review.md) identified section loss. The human tester in §7.4 independently observed it on the published release. [Po helped structure the human feedback](evidence/po-usability-review.md). The owner approved both decisions above on 2026-12-12. The updated candidate is awaiting upload and live regression verification. The currently verified tag, screenshots and public results refer to the previous deployment.
 
 ---
 
@@ -423,7 +425,7 @@ An [independent CP5 review](evidence/launch-agent-review.md) identified section 
 | Release tag | tsis-01-release |
 | Launch date | 2026-12-12 (owner reported deployment, verified the same day) |
 | Hosting limitations | Free InfinityFree subdomain. First browser load redirects to ?i=1 via the hosting layer. Chromium trusted TLS 1.3 and received HTTP 200. Raw command-line HEAD terminated with unexpected EOF, so the launch verdict is based on the browser. |
-| Known limitations | Owner verification of biography, project claims, GitHub link and translations is pending. Live checks used Chromium. Human testing and independent browser engines are not recorded. |
+| Known limitations | Owner verification of biography, project claims, GitHub link and translations is pending. Live checks used Chromium. The human usability session did not confirm mobile responsiveness. No second browser engine is recorded. |
 
 ### 9.2 Checks on the deployed site
 
@@ -446,7 +448,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | A1 | Six authentic records recovered and six owner evaluations recorded. Missing transcripts, short prompts, tool-only material and short evaluations still prevent A1 from passing. |
-| L11 | Browser output is captured. A test by another person remains pending. |
 
 ---
 

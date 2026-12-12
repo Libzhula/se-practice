@@ -22,4 +22,4 @@ The owner would preserve AI exchanges immediately, maintain traceability through
 
 ## Verification
 
-The deployed release passed seven public tests. The updated branch passed four local anchor regression tests. The official validator passed all 14 checks. The assignment checker reports 24/26: A1 requires complete original exchanges and sufficiently detailed evaluations, and L11 requires a human usability test. Po’s observations are documented as AI-assisted review.
+The deployed release passed seven public tests. The updated branch passed four local anchor regression tests. The official validator passed all 14 checks. The assignment checker reports 25/26: A1 requires the owner’s evaluations for the six recovered exchanges. An anonymized human provided usability feedback through Telegram, which Po helped structure.

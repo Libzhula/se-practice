@@ -1,12 +1,7 @@
-# Independent AI-assisted usability review by Po
+# Telegram usability feedback, organized using Po
 
-Source: observations supplied by the owner on 2026-12-12. The original prompt and raw response were not supplied. This is supplementary AI evidence, not human usability testing.
+The owner corrected the original attribution. On 2026-12-12 an anonymized independent human tester performed remote exploratory checks on the deployed website and sent feedback through Telegram. Po structured and summarized the human feedback. Po is not a separate source for these observations. The original Telegram messages and Po transcript were not supplied for publication.
 
-- EN → RU → KK → EN switching on Projects and Contact preserved the current page.
-- Page headings and HTML lang attributes updated correctly.
-- Projects SEO descriptions were localized.
-- Searching for Tempo returned one project. An unmatched query displayed the empty state. Clearing the query restored all six projects.
-- Switching languages from Research interests lost the section anchor on the previously deployed version. This independently confirms the issue addressed by the owner-approved MODIFY decision in report §8.3.
-- Po did not verify mobile responsiveness.
+See [report §7.4](../report.md#74-manual-user-test) for the owner-provided observations and the limits of the session. In particular, the human tester identified lost section position when switching languages from Research interests. The owner-approved MODIFY decision addressed this with an anchor-preservation update. Four automated regressions passed locally, and a live retest remains pending after upload.
 
-The fix requires a live retest after the owner uploads the updated ZIP.
+Earlier references to a separate Po UX test were superseded by this correction. The independent Codex agent review and automated browser runs are supplementary evidence.
