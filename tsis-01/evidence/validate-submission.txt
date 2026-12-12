@@ -9,7 +9,7 @@ PASS   D6   assistant.model is an exact model name or not displayed             
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://alexandrvainshtok.page.gd/ at 1c05e9104ff33878068f041db2d203d670e824bb, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
 PASS   D9   checker numbers match a run made now                                        declared 25/1/0, a run now gives 25/1/0
-PASS   D10  checker.commit                                                              checker.commit: 513a683
+PASS   D10  checker.commit                                                              checker.commit: 153184e
 PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
