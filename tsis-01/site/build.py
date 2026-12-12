@@ -9,6 +9,9 @@ ROUTES = {"home": "index.html", "work": "work.html", "contact": "contact.html"}
 LANGUAGE_NAMES = {"kk": "Қазақша", "ru": "Русский", "en": "English"}
 PROFILE = "https://github.com/Libzhula"
 
+HOME_SECTIONS = ("about", "education", "research", "beyond", "goals")
+PAGE_SECTIONS = {"home": HOME_SECTIONS, "work": ("coursework",), "contact": ("privacy",)}
+
 PROJECTS = (
     ("budet", "BUDET. / БУДЕТ.", "developing", "Python · FastAPI · Next.js · PostgreSQL · Docker"),
     ("polytracker", "PolyTracker", "prototype", "Python · PostgreSQL · Redis · Docker · Next.js"),
@@ -23,7 +26,7 @@ def content(page, t, prefix):
     if page == "home":
         sections = "\n".join(
             f'<section class="band editorial" id="{key}"><h2>{t[key]}</h2><div><p>{t[key + "Text"]}</p></div></section>'
-            for key in ("about", "education", "research", "beyond", "goals")
+            for key in HOME_SECTIONS
         )
         return f"""
 <section class="hero">
@@ -101,6 +104,7 @@ def render(locale, page, root=False):
         for code, label in LANGUAGE_NAMES.items()
     )
     script = f'<script src="{up}filter.js" defer></script>' if page == "work" else ""
+    anchors = " ".join(PAGE_SECTIONS[page])
     document = f"""<!doctype html>
 <html lang="{locale}">
 <head>
@@ -109,6 +113,7 @@ def render(locale, page, root=False):
   <meta name="description" content="{description}">
   <title>{title}</title>
   <link rel="stylesheet" href="{up}style.css">
+  <script src="{up}locale.js" defer></script>
   {script}
 </head>
 <body>
@@ -116,7 +121,7 @@ def render(locale, page, root=False):
   <header class="top">
     <span class="monogram" aria-hidden="true">AV</span>
     <nav aria-label="{t['nav']}">{nav}</nav>
-    <nav class="locales" aria-label="{t['languages']}">{languages}</nav>
+    <nav class="locales" data-sections="{anchors}" aria-label="{t['languages']}">{languages}</nav>
   </header>
   <main id="main" tabindex="-1">
     {content(page, t, same)}

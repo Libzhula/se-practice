@@ -45,9 +45,9 @@ async function run() {
       assert.match(security.protocol, /TLS/);
       return page.url() + ' returned 200 over ' + security.protocol + ' (' + security.issuer + ')';
     });
-    await check('T-20', 'Compare HTTP response bodies for all public routes and two assets to the candidate files', 'All twelve payloads match', async () => {
+    await check('T-20', 'Compare HTTP response bodies for all public routes and two assets to the candidate files', 'All thirteen payloads match', async () => {
       let matches = 0;
-      for (const file of ['', ...routes, 'style.css', 'filter.js']) {
+      for (const file of ['', ...routes, 'style.css', 'filter.js', 'locale.js']) {
         const response = routes.includes(file) || !file ? await open(page, file) : await page.request.get(new URL(file, base).href);
         assert.equal(response.status(), 200, file);
         assert.deepEqual(await response.body(), await fs.readFile(path.join(site, file || 'index.html')), file);
