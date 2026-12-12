@@ -1,0 +1,10 @@
+# A1 personal evaluations approved by the owner
+
+The owner explicitly approved all six presented evaluations. They have been entered verbatim in ai-evidence.md.
+
+1. **Planning — original Codex Exchange 1:** I accept the checkpoint-based approach because it preserves the official assignment structure and separates the local implementation from deployment. I also value the explicit acknowledgement that the work was completed after the deadline.
+2. **Implementation — Exchange 2 and supplementary ChatGPT guidance:** I accept the implementation guidance because preserving known anchors improves navigation while the ordinary link fallback keeps the website usable without JavaScript. I agree that the change must be followed by regression testing and deployment verification.
+3. **Testing — Exchange 3 and supplementary ChatGPT interpretation:** I accept the functional observations but correct the initial attribution of the feedback. The original human observations came through Telegram and were structured using AI. Mobile behavior was not confirmed by this particular feedback and must not be claimed as verified by it.
+4. **Debugging — Exchange 4:** I accept the three filter findings because they identify reproducible problems with result messages, Unicode input validation and keyboard focus. The fixes address existing requirements without adding unrelated functionality, and the reported local tests provide additional verification.
+5. **Refactoring — Exchange 5:** I accept the localized content update because it uses my personal brief instead of generic portfolio text, preserves factual project statuses, and keeps the student identifier out of the website. Personal claims and translations still need human verification.
+6. **Review — Exchange 6:** I approve the proposed modification to language navigation and reject unnecessary search analytics. These decisions improve usability while preserving a lightweight client-side architecture and avoiding collection of data that the portfolio does not need.

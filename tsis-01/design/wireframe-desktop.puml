@@ -1,0 +1,12 @@
+@startsalt
+{
+  {+ AV | Home | Work | Contact | KK / RU / EN }
+  {+
+    Identity / page title | Course context
+    Intro and action | Supporting details
+  }
+  {+ Work page only: [ Search coursework ] | [ Filter ] }
+  {+ Main content / status region | Coursework examples }
+  {+ Footer and privacy link }
+}
+@endsalt

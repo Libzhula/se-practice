@@ -1,0 +1,15 @@
+Local candidate prepared 2026-12-12 from site/ at 1c05e91.
+ZIP SHA-256: c967c079af465d9cf900b4b2731a4cbe617bdd3522c951fb00ea0e5c8413d91f
+
+index.html
+style.css
+filter.js
+en/contact.html
+en/index.html
+en/work.html
+ru/contact.html
+ru/index.html
+ru/work.html
+kk/contact.html
+kk/index.html
+kk/work.html

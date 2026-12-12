@@ -1,0 +1,18 @@
+TSIS #01 submission.yml - shape only, never quality   (submission.yml)
+
+PASS   D1   schema and assignment                                                       schema 1, assignment tsis-01
+PASS   D2   student.name and student.group                                              name and group filled
+PASS   D3   student.student_id                                                          student.student_id: 24B070505
+PASS   D4   student.github                                                              student.github: Libzhula
+PASS   D5   assistant.tool                                                              assistant.tool: Codex
+PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: gpt-6.2-sol
+PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://alexandrvainshtok.page.gd/ at 1c05e9104ff33878068f041db2d203d670e824bb, tag tsis-01-release, kk, ru, en
+PASS   D8   checker numbers add up                                                      pass + fail + error = 26
+PASS   D9   checker numbers match a run made now                                        declared 26/0/0, a run now gives 26/0/0
+PASS   D10  checker.commit                                                              checker.commit: d907fb6
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: []
+PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
+PASS   D13  review_findings: three, each naming what it is about                        3 review findings
+PASS   D14  honesty block answered                                                      honesty block answered
+------------------------------------------------------------------------------
+SUMMARY pass=14 fail=0 error=0   (14 checks)

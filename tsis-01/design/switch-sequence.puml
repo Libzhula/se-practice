@@ -1,0 +1,9 @@
+@startuml
+actor Visitor
+participant Browser
+participant "Static host" as Host
+Visitor -> Browser: Select Kazakh on Russian Work
+Browser -> Host: GET /kk/work.html
+Host --> Browser: Kazakh Work HTML with metadata
+Browser --> Visitor: Display same page in Kazakh
+@enduml

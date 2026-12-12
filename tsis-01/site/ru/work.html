@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Шесть проектов и исследовательских направлений, от инфраструктуры данных до прикладного ИИ.">
+  <title>Проекты · Александр Вайншток</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../locale.js" defer></script>
+  <script src="../filter.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="top">
+    <span class="monogram" aria-hidden="true">AV</span>
+    <nav aria-label="Основная навигация"><a href="index.html">Главная</a>
+<a href="work.html" aria-current="page">Проекты</a>
+<a href="contact.html">Контакты</a>
+<a href="index.html#about">Обо мне</a>
+<a href="index.html#research">Исследовательские интересы</a>
+<a href="index.html#beyond">Вне кода</a></nav>
+    <nav class="locales" data-sections="coursework" aria-label="Язык"><a href="../kk/work.html" lang="kk" hreflang="kk">Қазақша</a>
+<a href="../ru/work.html" lang="ru" hreflang="ru" aria-current="true">Русский</a>
+<a href="../en/work.html" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+
+<section class="hero">
+  <h1>Проекты</h1>
+  <p class="intro">Шесть проектов и исследовательских направлений, от инфраструктуры данных до прикладного ИИ.</p>
+</section>
+<section class="band">
+  <form id="filter" hidden novalidate
+        data-invalid="Введите не более 60 символов." data-none="По этому запросу проектов нет."
+        data-some="Найдены подходящие проекты.">
+    <label for="query">Поиск по проектам</label>
+    <div class="controls">
+      <input type="search" id="query" aria-describedby="filter-status" autocomplete="off">
+      <button type="submit">Фильтровать</button>
+    </div>
+  </form>
+  <p id="filter-status" role="status"></p>
+  <div class="cards"><article><p class="status">Прототип в разработке</p><h2>BUDET. / БУДЕТ.</h2><p>Разрабатываю ранний прототип внешнего технологического отдела, который объединяет автоматизацию бизнеса, ИИ-агентов и интеграцию систем. Цель — охватить работу от требований до эксплуатации.</p><p class="stack">Python · FastAPI · Next.js · PostgreSQL · Docker</p></article>
+<article><p class="status">Созданный прототип</p><h2>PolyTracker</h2><p>Создал прототип для сбора и анализа данных рынков прогнозов. Работал над асинхронной загрузкой данных, классификацией рынков, идемпотентными конвейерами и интерфейсами для веба и Telegram.</p><p class="stack">Python · PostgreSQL · Redis · Docker · Next.js</p></article>
+<article><p class="status">Исследовательская концепция</p><h2>JARVIS</h2><p>Исследую концепцию персонального ИИ-помощника, который сохраняет контекст между задачами. Долговременная память, проактивная помощь и интеграции остаются направлениями исследования.</p></article>
+<article><p class="status">Исследовательская концепция</p><h2>Energy Intelligence</h2><p>Изучаю, как графовые модели, цифровые двойники и оптимизация могут помочь анализировать электросети и энергопотребление дата-центров.</p></article>
+<article><p class="status">Личный проект</p><h2>Tempo</h2><p>Создал личный трекер времени, чтобы изучать закономерности повседневной активности. Сосредоточился на надёжном хранении событий, идемпотентной обработке и ежедневных отчётах.</p><p class="stack">Python · SQLite · JavaScript</p></article>
+<article><p class="status">Учебный проект</p><h2>Cryptography Suite</h2><p>В учебных экспериментах изучал аутентифицированное шифрование, хеширование, аутентификацию сообщений и выработку ключей.</p><p class="stack">AES-GCM · SHA-256 · HMAC · PBKDF2</p></article></div>
+</section>
+<section class="band" id="coursework">
+  <h2>Избранные учебные работы</h2>
+  <section><h3>Разработка требований</h3><p>Для задачи о бронировании учебных комнат я описал пользовательские истории, критерии приёмки и связи между ними.</p></section>
+<section><h3>Моделирование на UML</h3><p>На диаграммах вариантов использования и классов я показал, кто взаимодействует с системой и как связаны её части.</p></section>
+</section>
+  </main>
+  <footer>
+    <span>Александр Вайншток</span>
+    <a href="contact.html#privacy">Конфиденциальность</a>
+  </footer>
+</body>
+</html>

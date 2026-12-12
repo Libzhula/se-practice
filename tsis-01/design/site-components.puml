@@ -1,0 +1,13 @@
+@startuml
+component "Locale records" as Copy
+component "Python page generator" as Generator
+component "Static HTML routes" as Pages
+component "Shared CSS" as CSS
+component "Local search script" as JS
+component "InfinityFree static host" as Host
+Generator ..> Copy : reads
+Generator --> Pages : writes
+Pages ..> CSS : loads
+Pages ..> JS : Work only
+Host --> Pages : serves
+@enduml
