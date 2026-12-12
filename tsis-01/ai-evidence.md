@@ -2,7 +2,7 @@
 
 Six genuine numbered exchanges from the Codex history, with the owner-provided ChatGPT supplement preserved separately. The official phases are planning, implementation, testing, debugging, refactoring and review. Requirements and design appear together in Exchange 1, and content work appears in Exchange 5. Conversational outputs are complete final replies. Independent review outputs are complete final agent replies. Human evaluations, when present, are quoted exactly. Outcome and evidence rows record what happened, without substituting for personal evaluation.
 
-[Supplementary ChatGPT transcripts](evidence/chatgpt-transcripts.md) preserve the implementation guidance and testing interpretation verbatim. Their nested code fences are parsed incompletely by the official checker, so numbered exchanges 2 and 3 use the genuine Codex implementation and deployed testing exchanges instead. The original ChatGPT testing reply attributed the feedback to Po. The owner later clarified that a human supplied the observations through Telegram and Po organized them. See [report §7.4](report.md#74-manual-user-test). Proposed personal evaluations are in [the approval draft](evidence/a1-evaluation-drafts.md).
+[Supplementary ChatGPT transcripts](evidence/chatgpt-transcripts.md) preserve the implementation guidance and testing interpretation verbatim. Their nested code fences are parsed incompletely by the official checker, so numbered exchanges 2 and 3 use the genuine Codex implementation and deployed testing exchanges instead. The original ChatGPT testing reply attributed the feedback to Po. The owner later clarified that a human supplied the observations through Telegram and Po organized them. See [report §7.4](report.md#74-manual-user-test). The approved personal evaluations are also archived in [the approval record](evidence/a1-evaluation-drafts.md).
 
 ## Supplementary AI evidence and approved owner evaluations
 
@@ -68,7 +68,7 @@ CP1–CP4 сохранены в фактическом порядке. Перв�
 
 ### My evaluation
 
-<!-- Owner evaluation pending. Minimum 20 words. -->
+I accept the checkpoint-based approach because it preserves the official assignment structure and separates the local implementation from deployment. I also value the explicit acknowledgement that the work was completed after the deadline.
 
 ## Exchange 2
 
@@ -143,7 +143,7 @@ Retest the anchor issue after the updated deployment.
 
 ### My evaluation
 
-<!-- Owner evaluation pending. Minimum 20 words. -->
+I accept the implementation guidance because preserving known anchors improves navigation while the ordinary link fallback keeps the website usable without JavaScript. I agree that the change must be followed by regression testing and deployment verification.
 
 ## Exchange 3
 
@@ -194,7 +194,7 @@ Preserve previous checkpoint commits.
 
 ### My evaluation
 
-<!-- Owner evaluation pending. Minimum 20 words. -->
+I accept the functional observations but correct the initial attribution of the feedback. The original human observations came through Telegram and were structured using AI. Mobile behavior was not confirmed by this particular feedback and must not be claimed as verified by it.
 
 ## Exchange 4
 
@@ -226,7 +226,7 @@ This review did not verify GitHub reachability, screen reader behavior, translat
 
 ### My evaluation
 
-<!-- Owner evaluation pending. Minimum 20 words. -->
+I accept the three filter findings because they identify reproducible problems with result messages, Unicode input validation and keyboard focus. The fixes address existing requirements without adding unrelated functionality, and the reported local tests provide additional verification.
 
 ## Exchange 5
 
@@ -265,7 +265,7 @@ Student ID взял из корневого README и внёс только в `
 
 ### My evaluation
 
-<!-- Owner evaluation pending. Minimum 20 words. -->
+I accept the localized content update because it uses my personal brief instead of generic portfolio text, preserves factual project statuses, and keeps the student identifier out of the website. Personal claims and translations still need human verification.
 
 ## Exchange 6
 
@@ -298,6 +298,4 @@ Two copy refinements are optional: revise the localized “Learning portfolio”
 
 ### My evaluation
 
-Accepted. The recommendations improve navigation without introducing unnecessary data collection.
-
-<!-- Owner wording retained. Less than the 20-word minimum. -->
+I approve the proposed modification to language navigation and reject unnecessary search analytics. These decisions improve usability while preserving a lightweight client-side architecture and avoiding collection of data that the portfolio does not need.

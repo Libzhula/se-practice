@@ -447,7 +447,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | Six genuine exchanges are documented using Codex history and the owner-provided ChatGPT supplement. The proposed personal evaluations await explicit owner approval. Previously approved short assessments remain separate. |
+| none | The official assignment checker reports no failed checks. |
 
 ---
 

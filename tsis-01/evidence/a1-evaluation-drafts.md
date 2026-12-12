@@ -1,6 +1,6 @@
-# A1 personal evaluations awaiting owner approval
+# A1 personal evaluations approved by the owner
 
-These are proposed first-person evaluations based on the supplied project history, not historical quotations or already-approved owner statements. The owner should approve or edit each before Codex records them as personal evaluations.
+The owner explicitly approved all six presented evaluations. They have been entered verbatim in ai-evidence.md.
 
 1. **Planning — original Codex Exchange 1:** I accept the checkpoint-based approach because it preserves the official assignment structure and separates the local implementation from deployment. I also value the explicit acknowledgement that the work was completed after the deadline.
 2. **Implementation — Exchange 2 and supplementary ChatGPT guidance:** I accept the implementation guidance because preserving known anchors improves navigation while the ordinary link fallback keeps the website usable without JavaScript. I agree that the change must be followed by regression testing and deployment verification.
