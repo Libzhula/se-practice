@@ -6,21 +6,23 @@ const locale = document.documentElement.lang;
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const term = query.value.trim().normalize("NFC").toLocaleLowerCase(locale);
-  if ([...term].length > 60) {
+  const input = query.value.trim().normalize("NFC");
+  if ([...input].length > 60) {
     query.setAttribute("aria-invalid", "true");
     status.textContent = form.dataset.invalid;
+    query.focus();
     return;
   }
 
   query.removeAttribute("aria-invalid");
-  let matches = 0;
+  const term = input.toLocaleLowerCase(locale);
+  let hasMatches = false;
   for (const card of cards) {
     const text = card.textContent.normalize("NFC").toLocaleLowerCase(locale);
     card.hidden = !text.includes(term);
-    if (!card.hidden) matches += 1;
+    if (!card.hidden) hasMatches = true;
   }
-  status.textContent = [form.dataset.none, form.dataset.one, form.dataset.all][matches];
+  status.textContent = hasMatches ? form.dataset.some : form.dataset.none;
 });
 
 form.hidden = false;

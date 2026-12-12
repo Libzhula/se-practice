@@ -20,12 +20,11 @@
     "submit": "Filter",
     "invalid": "Enter up to 60 characters.",
     "none": "No coursework matches that search.",
-    "one": "One matching example.",
-    "all": "Two matching examples.",
     "contactIntro": "Find my public profile on GitHub.",
     "profile": "Open GitHub profile",
     "privacy": "Privacy",
-    "privacyText": "This site has no accounts, analytics or contact form. Searches stay in your browser. GitHub applies its own policy if you follow the link."
+    "privacyText": "This site has no accounts, analytics or contact form. Searches stay in your browser. GitHub applies its own policy if you follow the link.",
+    "some": "Matching coursework found."
   },
   "ru": {
     "name": "Александр Вайншток",
@@ -48,12 +47,11 @@
     "submit": "Фильтровать",
     "invalid": "Введите не более 60 символов.",
     "none": "По этому запросу учебных работ нет.",
-    "one": "Найдена одна работа.",
-    "all": "Найдены две работы.",
     "contactIntro": "Мой публичный профиль доступен на GitHub.",
     "profile": "Открыть профиль GitHub",
     "privacy": "Конфиденциальность",
-    "privacyText": "На сайте нет учётных записей, аналитики и формы связи. Поисковые запросы остаются в браузере. При переходе по ссылке действуют правила GitHub."
+    "privacyText": "На сайте нет учётных записей, аналитики и формы связи. Поисковые запросы остаются в браузере. При переходе по ссылке действуют правила GitHub.",
+    "some": "Найдены подходящие учебные работы."
   },
   "kk": {
     "name": "Александр Вайншток",
@@ -76,11 +74,10 @@
     "submit": "Сүзу",
     "invalid": "60 таңбадан артық енгізбеңіз.",
     "none": "Бұл сұрауға сәйкес оқу жұмысы табылмады.",
-    "one": "Бір жұмыс табылды.",
-    "all": "Екі жұмыс табылды.",
     "contactIntro": "Менің ашық профилім GitHub желісінде қолжетімді.",
     "profile": "GitHub профилін ашу",
     "privacy": "Құпиялық",
-    "privacyText": "Сайтта тіркелгі, талдау құралы және байланыс нысаны жоқ. Іздеу сұраулары браузерде қалады. Сілтемені ашсаңыз, GitHub ережелері қолданылады."
+    "privacyText": "Сайтта тіркелгі, талдау құралы және байланыс нысаны жоқ. Іздеу сұраулары браузерде қалады. Сілтемені ашсаңыз, GitHub ережелері қолданылады.",
+    "some": "Сәйкес оқу жұмыстары табылды."
   }
 }

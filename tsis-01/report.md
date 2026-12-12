@@ -33,7 +33,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Target audience | Classmates, instructors and visitors interested in the coursework. |
 | User goals | Find education, inspect real coursework, read in a preferred language and find a public contact. |
 | Scope | A localized learning portfolio with home, work and contact pages. |
-| Constraints | Free InfinityFree and HTTPS, KK/RU/EN, owner approved public facts only. |
+| Constraints | No private data, staged CP order, no remote actions and preserve official scripts. |
 | Risks | Translation drift, broken deep links, unverified biography and SSL setup delays. |
 | Exclusions | Private records, accounts, analytics and message collection. School, major, hobbies and career plans need owner facts before inclusion. |
 
@@ -94,9 +94,9 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Routes and copy | FR-01–06, FR-08 | must | 1 | planned |
-| Local coursework filter | FR-07 | should | 1 | planned |
-| Browser quality and release evidence | NFR-01–06 | must | 2 | planned |
+| Routes and copy | FR-01–06, FR-08 | must | 1 | local implementation |
+| Local coursework filter | FR-07 | should | 1 | local implementation |
+| Browser quality and release evidence | NFR-01–06 | must | 2 | local tests run, deployment pending |
 
 ### 2.5 Checkpoints
 
@@ -108,7 +108,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-12 | 1c920e6 (local) | Owner approved confirmed public facts and confirmed no purchases. | Requirements and content, before site code. After deadline. |
 | CP2 Design | 2026-12-12 | b687e60 (local) | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
 | CP3 Prototype | 2026-12-12 | 475366f (local) | Owner said to continue. | First source snapshot unchanged; risks were translation accuracy, JS failure and hosting. |
-| CP4 Quality | | | | |
+| CP4 Quality | 2026-12-12 | See local CP4 commit | Separate Codex reviewer, see evidence/agent-review.md | 17 browser cases, traceability, filter fixes and checker evidence. |
 | CP5 Launch | | | | |
 
 ---
@@ -122,11 +122,11 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Home, identity and KBTU context | planned | planned | planned | Owner and repository README; course brief | Owner authorized use of confirmed facts |
-| Work, requirements engineering | planned | planned | planned | Owner coursework in week-03 | Original summaries, no copied course prompt |
-| Work, UML modeling | planned | planned | planned | Owner coursework in week-04 | Original summaries, no copied course prompt |
-| Contact and privacy | planned | planned | planned | Owner GitHub handle in repository README | Owner authorized public profile link |
-| Navigation, filter messages and metadata | planned | planned | planned | New interface copy | Original for this project |
+| Home, identity and KBTU context | yes | yes | yes | Owner and repository README; course brief | Owner authorized use of confirmed facts |
+| Work, requirements engineering | yes | yes | yes | Owner coursework in week-03 | Original summaries, no copied course prompt |
+| Work, UML modeling | yes | yes | yes | Owner coursework in week-04 | Original summaries, no copied course prompt |
+| Contact and privacy | yes | yes | yes | Owner GitHub handle in repository README | Owner authorized public profile link |
+| Navigation, filter messages and metadata | yes | yes | yes | New interface copy | Original for this project |
 | Photographs, documents, icon sets | n/a | n/a | n/a | None | None |
 
 ### 3.2 Personal details
@@ -240,11 +240,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Review found result indexing coupled to exactly two cards. Replaced it with generic feedback. |
+| Placeholder text | Checked the three catalogs and generated pages; no filler text found. |
+| Fabricated claims | Compared copy with coursework and owner confirmation; omitted unconfirmed biographical facts. |
+| Exposed secrets | Reviewed the generated upload manifest and ran official W2 and W3. |
+| Unnecessary packages | No runtime dependencies or third party UI libraries in site/. |
 
 ---
 
@@ -257,23 +257,25 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home | navigation | Басты бет | Главная | Home |
+| Work | navigation | Оқу жұмыстары | Учебные работы | Coursework |
+| Contact | navigation | Байланыс | Контакты | Contact |
+| Filter | button | Сүзу | Фильтровать | Filter |
+| Overlong search | validation | 60 таңбадан артық енгізбеңіз. | Введите не более 60 символов. | Enter up to 60 characters. |
+| No results | validation | Бұл сұрауға сәйкес оқу жұмысы табылмады. | По этому запросу учебных работ нет. | No coursework matches that search. |
+| Home description | metadata | ҚБТУ-дағы жасанды интеллект көмегімен бағдарламалық жасақтама әзірлеу курсынан таңдалған жұмыстар. | Избранные работы по курсу разработки программного обеспечения с ИИ в КБТУ. | Selected work from the AI-Driven Software Engineering course at KBTU. |
+| Work description | metadata | Тапсырма сипаттамасынан тексеруге болатын жобаға өтудің екі мысалы. | Два примера того, как перейти от описания задачи к проекту, который можно проверить. | Two exercises in turning a brief into a design that can be checked. |
+| Contact description | metadata | Менің ашық профилім GitHub желісінде қолжетімді. | Мой публичный профиль доступен на GitHub. | Find my public profile on GitHub. |
+| Privacy | content | Сайтта тіркелгі, талдау құралы және байланыс нысаны жоқ. Іздеу сұраулары браузерде қалады. Сілтемені ашсаңыз, GitHub ережелері қолданылады. | На сайте нет учётных записей, аналитики и формы связи. Поисковые запросы остаются в браузере. При переходе по ссылке действуют правила GitHub. | This site has no accounts, analytics or contact form. Searches stay in your browser. GitHub applies its own policy if you follow the link. |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Codex drafted translations. Student review pending. |
+| How the switch keeps the visitor on the same page | Every locale link targets the current filename in the new locale. |
+| `lang` attribute per language | kk, ru and en; verified in T-03. |
+| UTF-8 and Kazakh letters checked on the deployed site | Chromium reported UTF-8 locally in T-04. Public Kazakh rendering pending. |
 
 ---
 
@@ -285,12 +287,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 | T-01 | PASS |
+| AC-02 | FR-02, FR-03 | T-02, T-09, T-15 | PASS |
+| AC-03 | FR-04, FR-05 | T-03, T-04 | PASS |
+| AC-04 | NFR-01 | T-05, T-06 | PASS |
+| AC-05 | FR-06, NFR-04 | T-08 (profile URL only; HTTPS deployment pending) | PASS |
+| AC-06 | FR-07, NFR-03 | T-09, T-10, T-11, T-12 | PASS |
 
 ### 7.2 Executed tests
 
@@ -300,18 +302,23 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Open the root and inspect the title heading and education section | Identity and KBTU education appear | Identity and KBTU context are visible | PASS | Chromium 156.0.8078.4, local file |
+| T-02 | navigation | Use main navigation from every localized page | All main routes open and mark the current page | 27 route transitions passed | PASS | Chromium 156.0.8078.4, local file |
+| T-03 | language switching | Follow every locale link from each page in each locale | The main page stays the same and lang changes correctly | 27 locale transitions reached the expected page and language | PASS | Chromium 156.0.8078.4, local file |
+| T-04 | language switching | Read HTML title, description and charset on every route | Unique localized metadata and UTF-8 across locales | Each main page has three distinct titles and descriptions | PASS | Chromium 156.0.8078.4, local file |
+| T-05 | responsive layout | Open all nine pages at 320 CSS px | No horizontal overflow | All nine pages fit | PASS | Chromium 156.0.8078.4, local file |
+| T-06 | responsive layout | Open all nine pages at 1440 CSS px | No horizontal overflow | All nine pages fit | PASS | Chromium 156.0.8078.4, local file |
+| T-07 | links | Resolve every local href and fragment in shipped HTML | Every target exists | 94 local references resolved | PASS | Chromium 156.0.8078.4, local file |
+| T-08 | links | Inspect GitHub and privacy in each Contact page | Profile URL is exact and privacy section is present | Three contact pages point to the intended HTTPS profile | PASS | Chromium 156.0.8078.4, local file |
+| T-09 | forms | Filter Work by a known matching topic in each locale | One article remains and the localized status is visible | One matching article in each locale | PASS | Chromium 156.0.8078.4, local file |
+| T-10 | error handling | Submit no-match, overlong and empty searches in each locale | Distinct messages, invalid state and complete recovery | All three languages show the correct state transitions | PASS | Chromium 156.0.8078.4, local file |
+| T-11 | forms | Check the Unicode length boundary and invalid-field focus | 60 letters pass, 61 fail and focus returns to the invalid input | Unicode boundary and invalid focus verified | PASS | Chromium 156.0.8078.4, local file |
+| T-12 | forms | Observe requests while submitting searches | No request and no change to the URL | No requests and unchanged URL | PASS | Chromium 156.0.8078.4, local file |
+| T-13 | accessibility | Use Tab then Enter from a fresh load | The visible skip link gives focus to main | Skip link showed focus and moved it to main | PASS | Chromium 156.0.8078.4, local file |
+| T-14 | accessibility | Inspect semantic landmarks, filter label and status | Named navigation, one main and heading, labelled search, status region | Landmarks, heading, label and live status verified | PASS | Chromium 156.0.8078.4, local file |
+| T-15 | error handling | Open Work and follow a locale link with JavaScript disabled | Examples remain, the search form is hidden, locale changes | Static content and language links work without JS | PASS | Chromium 156.0.8078.4, local file |
+| T-16 | browser compatibility | Load and filter Work using Chromium in kk, ru and en | No unhandled JS errors and two visible articles after reset | Chromium passed; other engines not exercised by this case | PASS | Chromium 156.0.8078.4, local file |
+| T-17 | performance | Measure each route and its same-origin assets | Every initial load is under 100 KB | Largest uncompressed page and assets: 6512 bytes | PASS | Chromium 156.0.8078.4, local file |
 
 ### 7.3 Automated checks
 
@@ -319,10 +326,12 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Playwright with Chromium | Navigation, locale routing, metadata, responsive layout, links, filter and accessibility | 17 PASS, 0 FAIL. See evidence/local-browser.jsonl. |
+| Node syntax checker | Filter JavaScript syntax | PASS, exit 0 |
+| Official checker and validator | Structural checks, counts and declaration | See evidence/check-tsis.txt and evidence/validate-submission.txt |
 
 ```text
-(paste here)
+Playwright Chromium 156.0.8078.4: 17 tests passed. T-07 resolved 94 local references. T-17 maximum 6512 bytes. See JSONL for full case output.
 ```
 
 ### 7.4 Manual user test
@@ -337,12 +346,12 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Pending | User controls InfinityFree deployment and certificate. |
+| Input validation | Local | T-10 and T-11 verify localized invalid response and Unicode boundary. |
+| Secret handling | Local | Only HTML, CSS and JS in upload package. W2 scans repository site files. |
+| Authentication (`none`, or the threat model) | none | Public page content only. |
+| Graceful failure | Local | T-15 checks Work content and locale links with JavaScript disabled. |
+| Backup of source files | Local committed tree | First snapshot 475366f, later fixes in CP4. No remote backup from this run. |
 
 ---
 
@@ -354,10 +363,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
+| Requirements | Official template plus CP1 requirements and public-content decisions. |
+| Repository map | Local Libzhula/se-practice, then only the new assignment path. |
 | Constraints | |
-| Relevant files | |
+| Relevant files | Coursework sources for factual summaries, CP2 artifacts and CP3 source for review. |
 
 ### 8.2 The agentic review
 
@@ -365,7 +374,7 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Read-only CP4 agentic review. Review /home/alexandr/Apps/codex/se-practice/tsis-01/site at the first prototype commit 475366f against report.md CP1 requirements, privacy/security, accessibility and maintainability. Give concrete findings with file references, severity, practical fixes and verified strengths. Separate local verifications from live or student checks. Do not edit files, publish, or access private records.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -374,11 +383,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Use a localized result message independent of card count | accepted | Codex applied it to remove coupling between card count and translations. | T-09 and T-10, data-some in generated Work pages |
+| 2 | Check input length before case folding | accepted | Codex applied it so length reflects the normalized input rather than its expanded casing. | T-11 exercises 60 and 61 Unicode letters |
+| 3 | Return focus to invalid search field | accepted | Codex applied it so keyboard users can immediately correct input. | T-11 checks activeElement after button activation |
+
+Student review decisions are pending. The three entries above are assistant implementation choices. No corrected or rejected student suggestion is claimed. See the original agent response in evidence/agent-review.md.
 
 ---
 
@@ -392,8 +401,8 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | Final commit | |
 | Release tag | |
 | Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Hosting limitations | Free InfinityFree account and actual TLS provisioning pending. Upload only runtime files. |
+| Known limitations | Biography, live accessibility and multi-engine checks require owner follow-up; no published URL or tag. |
 
 ### 9.2 Checks on the deployed site
 

@@ -46,7 +46,7 @@ def content(page, t, prefix):
 <section class="band">
   <form id="filter" hidden novalidate
         data-invalid="{t['invalid']}" data-none="{t['none']}"
-        data-one="{t['one']}" data-all="{t['all']}">
+        data-some="{t['some']}">
     <label for="query">{t['search']}</label>
     <div class="controls">
       <input type="search" id="query" aria-describedby="filter-status" autocomplete="off">
