@@ -109,7 +109,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-12 | b687e60 (local) | No instructor exchange | Sitemap, two wireframes, UML sequence and component sources. |
 | CP3 Prototype | 2026-12-12 | 475366f (local) | Owner said to continue. | First source snapshot unchanged; risks were translation accuracy, JS failure and hosting. |
 | CP4 Quality | 2026-12-12 | be66377 (local) | Separate Codex reviewer, see evidence/agent-review.md | 17 browser cases, traceability, filter fixes and checker evidence. |
-| CP5 Launch | 2026-12-12 | CP5 evidence commit pending | Owner supplied public URL. | Verified public TLS, matched deployed payloads to source, captured five screenshots and tagged the release. |
+| CP5 Launch | 2026-12-12 | 0a6d2c6 (local) | Owner supplied public URL. | Verified public TLS, matched deployed payloads to source, captured five screenshots and tagged the release. |
 
 ---
 
