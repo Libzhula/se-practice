@@ -448,7 +448,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 ---
 
-The owner authorized entry of the student ID in the declaration only. It remains outside site/ and the upload ZIP. 
+The owner authorized entry of the student ID in the declaration only. It remains outside site/ and the upload ZIP.
 
 ## 10. Reflection
 
